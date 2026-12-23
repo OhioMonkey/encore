@@ -2466,13 +2466,13 @@
     "interests": ["college"],
     "needs": "apply",
     "task": "Apply online and to your own country's partner office, with transcripts and a motivation letter.",
-    "officialUrl": "https://stipendiumhungaricum.hu/apply/",
+    "officialUrl": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
     "deadline": {
-      "date": "2027-01-15",
-      "time": "14:00",
-      "timeZone": "Europe/Budapest",
-      "quote": "15 January 2027, 2 p.m. (Central European Time)",
-      "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+      "date": "2027-02-01",
+      "time": null,
+      "timeZone": null,
+      "quote": "must be submitted to the online application system by all applicants by 1 February 2027, 2 p.m.",
+      "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc",
       "then": "Your country's partner office can have its own, different deadline."
     },
     "rules": {
@@ -2482,24 +2482,24 @@
         "min": 18,
         "max": null,
         "asOf": "2027-08-31",
-        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+        "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc"
       },
       "grade": {
         "known": true,
         "quote": "copy of the secondary school graduation certificate",
         "allowed": ["12", "none"],
-        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+        "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc"
       },
       "country": {
         "known": true,
-        "quote": "Applicants are eligible to apply for scholarship types and study fields determined in the educational cooperation programmes in effect between Hungary and the specific Sending Partner.",
+        "quote": "Sending Partners can only nominate applicants with the same citizenship as the Sending Partner.",
         "allowed": "any",
         "except": [],
-        "url": "https://stipendiumhungaricum.hu/partners/"
+        "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc"
       },
       "team": {
         "known": true,
-        "quote": "only the nominated applicants can proceed with their applications",
+        "quote": "Applications will only be considered if the applicant is nominated.",
         "min": 1,
         "max": 1
       },
@@ -2510,13 +2510,13 @@
         "id": "partner",
         "ask": "Is the country you're a citizen of on their list of sending partners?",
         "quote": "Applicants with citizenship different from the sending country/territory.",
-        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+        "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc"
       },
       {
         "id": "not-hungarian",
         "ask": "Is it true that you're not a Hungarian citizen, refugee or long-term resident there?",
         "quote": "Hungarian citizens (including those with dual citizenships)",
-        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+        "url": "https://apply.stipendiumhungaricum.hu/contents/content/18-call-applications---babsc-mamsc"
       }
     ]
   },
@@ -4805,6 +4805,1048 @@
         "quote": "People of all abilities are welcome.",
         "min": 1,
         "max": null
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": {
+      "date": "2027-01-25",
+      "quote": "Our Spring 2027 cycle will open on Monday, January 25, 2027"
+    },
+    "lastChecked": "2026-12-23",
+    "id": "karma-for-cara-spring-2027",
+    "name": "Karma for Cara microgrant, spring 2027",
+    "organizer": "Karma for Cara Foundation",
+    "kind": "grant",
+    "summary": "Small grants for service projects that students plan and run, like a garden, a playground fix or helping seniors.",
+    "prize": "$250 to $1,000",
+    "topics": [
+      {
+        "name": "helping a community",
+        "keywords": [
+          "community",
+          "neighborhood",
+          "neighbor",
+          "volunteer",
+          "local",
+          "food bank",
+          "nonprofit",
+          "donate",
+          "donation",
+          "charity",
+          "shelter",
+          "club",
+          "senior",
+          "veteran"
+        ]
+      }
+    ],
+    "interests": ["helping", "nature"],
+    "needs": "apply",
+    "task": "Plan a service project with other students and ask for the money to run it.",
+    "officialUrl": "https://karmaforcara.org/microgrant-application",
+    "deadline": {
+      "date": "2027-04-01",
+      "time": "23:59",
+      "timeZone": "America/New_York",
+      "quote": "will accept applications until the end of day on Thursday, April 1, 2027"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Students 18 years of age and under may apply for funds between $250 and $1,000",
+        "min": null,
+        "max": 18,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Students 18 years of age and under may apply",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "to complete service projects in their communities throughout the United States",
+        "allowed": ["US"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": true,
+        "quote": "please designate a maximum of three student leaders to be the main points of contact",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "youth",
+        "ask": "Will other young people help run the project?",
+        "quote": "In general, projects must include other youth, in addition to the youth lead."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "sodexo-youth-grants-2027",
+    "name": "Sodexo Stop Hunger Youth Grants 2027",
+    "organizer": "Youth Service America",
+    "kind": "grant",
+    "summary": "Grants for projects led by young people that fight childhood hunger in their own community this spring.",
+    "prize": "$1,000",
+    "topics": [
+      {
+        "name": "helping a community",
+        "keywords": [
+          "community",
+          "neighborhood",
+          "neighbor",
+          "volunteer",
+          "local",
+          "food bank",
+          "nonprofit",
+          "donate",
+          "donation",
+          "charity",
+          "shelter",
+          "club",
+          "senior",
+          "veteran"
+        ]
+      }
+    ],
+    "interests": ["helping"],
+    "needs": "apply",
+    "task": "Plan a hunger project for April 9 to May 9 and apply for the money to run it.",
+    "officialUrl": "https://ysa.org/days/gysd/sodexo/",
+    "deadline": {
+      "date": "2027-01-24",
+      "time": null,
+      "timeZone": null,
+      "quote": "Application Deadline: Sunday, January 24, 2027"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "project grants to youth changemakers – ages 5 to 25",
+        "min": 5,
+        "max": 25,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "project grants to youth changemakers – ages 5 to 25",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "Youth applicants must live in the United States",
+        "allowed": ["US"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": true,
+        "quote": "Proposed projects must be youth-led",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "volunteers",
+        "ask": "Could you get at least 50 other young people to help out?",
+        "quote": "projects that engage at least 50 – 100 other youth as volunteers"
+      },
+      {
+        "id": "dates",
+        "ask": "Can your project happen between April 9 and May 9, 2027?",
+        "quote": "Projects must take place during Youth Service Month (April 9 – May 9, 2027)"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "awesome-foundation",
+    "name": "Awesome Foundation grant",
+    "organizer": "The Awesome Foundation",
+    "kind": "grant",
+    "summary": "Volunteers in cities around the world pool their own money and give a grant to one idea, usually every month. No strings attached.",
+    "prize": "About $1,000",
+    "topics": [
+      {
+        "name": "helping a community",
+        "keywords": [
+          "community",
+          "neighborhood",
+          "neighbor",
+          "volunteer",
+          "local",
+          "food bank",
+          "nonprofit",
+          "donate",
+          "donation",
+          "charity",
+          "shelter",
+          "club",
+          "senior",
+          "veteran"
+        ]
+      },
+      {
+        "name": "art, music and writing",
+        "keywords": [
+          "art",
+          "painting",
+          "drawing",
+          "photo",
+          "poem",
+          "poetry",
+          "story",
+          "writing",
+          "music",
+          "song",
+          "dance",
+          "animation",
+          "sculpture",
+          "comic"
+        ]
+      }
+    ],
+    "interests": ["helping", "art", "business", "nature"],
+    "needs": "apply",
+    "task": "Fill out a short form about your idea and pick a chapter near you.",
+    "officialUrl": "https://www.awesomefoundation.org/en/faq",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "Most chapters meet monthly to review applications",
+      "rolling": true
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "If you can fill out the application form, you can apply.",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "If you can fill out the application form, you can apply.",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "Anyone is eligible for a grant",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "individuals, groups, and organizations alike",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "community",
+        "ask": "Is your idea good for your community, not just for you?",
+        "quote": "typically ones that are personal and limited in their community impact"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "medici-project",
+    "name": "1517 Medici Project",
+    "organizer": "1517 Fund",
+    "kind": "grant",
+    "summary": "Small grants for students and dropouts building something they can't stop thinking about. The fund says it takes no ownership.",
+    "prize": "At least $1,000",
+    "topics": [
+      {
+        "name": "apps and websites",
+        "keywords": [
+          "app",
+          "website",
+          "web app",
+          "web",
+          "code",
+          "coding",
+          "software",
+          "javascript",
+          "python",
+          "swift",
+          "chatbot",
+          "ai",
+          "extension"
+        ]
+      },
+      {
+        "name": "science and engineering",
+        "keywords": [
+          "science",
+          "experiment",
+          "research",
+          "sensor",
+          "data",
+          "engineering",
+          "biology",
+          "chemistry",
+          "physics",
+          "medical",
+          "health",
+          "robot",
+          "arduino",
+          "prototype",
+          "device"
+        ]
+      },
+      {
+        "name": "hardware",
+        "keywords": [
+          "robot",
+          "arduino",
+          "raspberry pi",
+          "micro bit",
+          "sensor",
+          "3d printed",
+          "circuit",
+          "drone",
+          "gadget"
+        ]
+      },
+      {
+        "name": "art, music and writing",
+        "keywords": [
+          "art",
+          "painting",
+          "drawing",
+          "photo",
+          "poem",
+          "poetry",
+          "story",
+          "writing",
+          "music",
+          "song",
+          "dance",
+          "animation",
+          "sculpture",
+          "comic"
+        ]
+      }
+    ],
+    "interests": ["coding", "science", "business", "art", "math"],
+    "needs": "apply",
+    "task": "Email them a five-minute video about you and your project.",
+    "officialUrl": "https://www.1517fund.com/medici",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The page we read doesn't list an age. If you're under 18, ask a parent before you send a video."
+      },
+      "grade": {
+        "known": true,
+        "quote": "works with high school, college students, and dropouts to launch projects",
+        "allowed": ["9", "10", "11", "12", "college", "none"]
+      },
+      "country": {
+        "known": true,
+        "quote": "we are unable to issue grants to teams based outside of North America",
+        "allowed": ["US", "CA", "MX"],
+        "except": [],
+        "unsure": [
+          "GT",
+          "BZ",
+          "HN",
+          "SV",
+          "NI",
+          "CR",
+          "PA",
+          "CU",
+          "DO",
+          "HT",
+          "JM",
+          "BS",
+          "TT",
+          "BB",
+          "AS",
+          "GU",
+          "MP",
+          "PR",
+          "VI"
+        ]
+      },
+      "team": {
+        "known": true,
+        "quote": "you and your collaborators will be granted a minimum $1K stipend",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "own-project",
+        "ask": "Is it your own project, not something for school or a college application?",
+        "quote": "These projects should not be for school, a grade, admissions to other programs, etc."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "thiel-fellowship",
+    "name": "Thiel Fellowship",
+    "organizer": "The Thiel Foundation",
+    "kind": "grant",
+    "summary": "A two-year grant for young people building something new. You'd have to leave school to accept it, so talk it over with your family first.",
+    "prize": "$250,000 over two years",
+    "topics": [
+      {
+        "name": "a business idea",
+        "keywords": [
+          "business",
+          "startup",
+          "sell",
+          "customer",
+          "product",
+          "market",
+          "profit",
+          "entrepreneur",
+          "store",
+          "brand"
+        ]
+      },
+      {
+        "name": "apps and websites",
+        "keywords": [
+          "app",
+          "website",
+          "web app",
+          "web",
+          "code",
+          "coding",
+          "software",
+          "javascript",
+          "python",
+          "swift",
+          "chatbot",
+          "ai",
+          "extension"
+        ]
+      },
+      {
+        "name": "science and engineering",
+        "keywords": [
+          "science",
+          "experiment",
+          "research",
+          "sensor",
+          "data",
+          "engineering",
+          "biology",
+          "chemistry",
+          "physics",
+          "medical",
+          "health",
+          "robot",
+          "arduino",
+          "prototype",
+          "device"
+        ]
+      }
+    ],
+    "interests": ["business"],
+    "needs": "apply",
+    "task": "Apply with real progress on something you're building.",
+    "officialUrl": "https://thielfellowship.org/faq",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "we accept applications year round",
+      "rolling": true
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Anyone aged 22 or younger (and without a university degree) is eligible to apply.",
+        "min": null,
+        "max": 22,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Can I apply to the Fellowship if I’m still in school?",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "Thiel Fellows are based all over the world.",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "we review and accept applicants as individuals",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "leave-school",
+        "ask": "Would you be ready to leave school if you were picked?",
+        "quote": "if you’re selected you’ll need to drop out in order to accept the Fellowship"
+      },
+      {
+        "id": "no-degree",
+        "ask": "Is it true that you don't have a university degree?",
+        "quote": "Anyone aged 22 or younger (and without a university degree) is eligible to apply."
+      },
+      {
+        "id": "progress",
+        "ask": "Have you made real progress on what you're building?",
+        "quote": "you’ll need to demonstrate meaningful progress toward a concrete vision"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "national-geographic-grants",
+    "name": "National Geographic Society grants",
+    "organizer": "National Geographic Society",
+    "kind": "grant",
+    "summary": "Grants for science, conservation, storytelling and teaching projects. Each call has its own topic, rules and deadline.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "the environment",
+        "keywords": [
+          "environment",
+          "climate",
+          "recycle",
+          "recycling",
+          "waste",
+          "energy",
+          "solar",
+          "garden",
+          "water",
+          "nature",
+          "pollution",
+          "ocean",
+          "conservation",
+          "compost",
+          "wildlife",
+          "tree"
+        ]
+      },
+      {
+        "name": "science and engineering",
+        "keywords": [
+          "science",
+          "experiment",
+          "research",
+          "sensor",
+          "data",
+          "engineering",
+          "biology",
+          "chemistry",
+          "physics",
+          "medical",
+          "health",
+          "robot",
+          "arduino",
+          "prototype",
+          "device"
+        ]
+      },
+      {
+        "name": "film",
+        "keywords": ["film", "video", "documentary", "interview"]
+      }
+    ],
+    "interests": ["nature", "science", "film"],
+    "needs": "apply",
+    "task": "Pick an open call and send a project plan with a budget.",
+    "officialUrl": "https://www.nationalgeographic.org/explore/grants-investments",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "You must be 18 or older to apply for a National Geographic Society grant.",
+        "min": 18,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": false,
+        "note": "It depends on the call you pick."
+      },
+      "country": {
+        "known": false,
+        "note": "It depends on the call you pick."
+      },
+      "team": {
+        "known": true,
+        "quote": "The individual responsible for carrying out the project should write the application",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "y-combinator-spring-2027",
+    "name": "Y Combinator, spring 2027",
+    "organizer": "Y Combinator",
+    "kind": "accelerator",
+    "summary": "A well-known startup accelerator. It invests in new companies and works with them in San Francisco for three months, in return for part of the company.",
+    "prize": "$500,000 investment",
+    "topics": [
+      {
+        "name": "a business idea",
+        "keywords": [
+          "business",
+          "startup",
+          "sell",
+          "customer",
+          "product",
+          "market",
+          "profit",
+          "entrepreneur",
+          "store",
+          "brand"
+        ]
+      },
+      {
+        "name": "apps and websites",
+        "keywords": [
+          "app",
+          "website",
+          "web app",
+          "web",
+          "code",
+          "coding",
+          "software",
+          "javascript",
+          "python",
+          "swift",
+          "chatbot",
+          "ai",
+          "extension"
+        ]
+      }
+    ],
+    "interests": ["business"],
+    "needs": "apply",
+    "task": "Apply online with your startup idea, even if it's early.",
+    "officialUrl": "https://www.ycombinator.com/apply",
+    "deadline": {
+      "date": "2027-02-22",
+      "time": "20:00",
+      "timeZone": "America/Los_Angeles",
+      "quote": "The deadline to apply on time is February 22 at 8pm PT"
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The pages we read don't list an age. Ask them if you're under 18."
+      },
+      "grade": {
+        "known": true,
+        "quote": "You can certainly apply when you are a full-time student or employee",
+        "allowed": "any",
+        "url": "https://www.ycombinator.com/faq"
+      },
+      "country": {
+        "known": true,
+        "quote": "If we accept your application, we'll help you get visas and incorporate.",
+        "allowed": "any",
+        "except": [],
+        "url": "https://www.ycombinator.com/faq"
+      },
+      "team": {
+        "known": true,
+        "quote": "We regularly accept solo founders.",
+        "min": 1,
+        "max": null,
+        "url": "https://www.ycombinator.com/faq"
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "full-time",
+        "ask": "Could you work on it full time in San Francisco from March to June 2027?",
+        "quote": "we expect the founders to commit to working full-time on their company during the batch",
+        "url": "https://www.ycombinator.com/faq"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "venturewell-e-team-spring-2027",
+    "name": "VentureWell E-Team, spring 2027",
+    "organizer": "VentureWell",
+    "kind": "accelerator",
+    "summary": "Grants, training and mentors for college teams with a science or engineering invention that helps people or the planet.",
+    "prize": "Up to $25,000",
+    "topics": [
+      {
+        "name": "science and engineering",
+        "keywords": [
+          "science",
+          "experiment",
+          "research",
+          "sensor",
+          "data",
+          "engineering",
+          "biology",
+          "chemistry",
+          "physics",
+          "medical",
+          "health",
+          "robot",
+          "arduino",
+          "prototype",
+          "device"
+        ]
+      },
+      {
+        "name": "hardware",
+        "keywords": [
+          "robot",
+          "arduino",
+          "raspberry pi",
+          "micro bit",
+          "sensor",
+          "3d printed",
+          "circuit",
+          "drone",
+          "gadget"
+        ]
+      },
+      {
+        "name": "the environment",
+        "keywords": [
+          "environment",
+          "climate",
+          "recycle",
+          "recycling",
+          "waste",
+          "energy",
+          "solar",
+          "garden",
+          "water",
+          "nature",
+          "pollution",
+          "ocean",
+          "conservation",
+          "compost",
+          "wildlife",
+          "tree"
+        ]
+      }
+    ],
+    "interests": ["science", "business", "nature"],
+    "needs": "apply",
+    "task": "Apply with a teammate, a faculty advisor and your invention.",
+    "officialUrl": "https://venturewell.org/e-team-program/",
+    "deadline": {
+      "date": "2027-01-25",
+      "time": null,
+      "timeZone": null,
+      "quote": "Application Deadline: January 25, 2027"
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The page we read doesn't list an age."
+      },
+      "grade": {
+        "known": true,
+        "quote": "at least two active and enrolled students at a college or university",
+        "allowed": ["college"],
+        "url": "https://venturewell.org/student-grants/e-team-program-frequently-asked-questions/"
+      },
+      "country": {
+        "known": true,
+        "quote": "open to all applicants who are currently enrolled at a U.S.-based institution",
+        "allowed": ["US"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": false,
+        "note": "You need a team of two or more students and a faculty advisor."
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "invention",
+        "ask": "Is it a science or engineering invention?",
+        "quote": "Science- and Engineering-Based Inventions"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "startup-school",
+    "name": "Startup School",
+    "organizer": "Y Combinator",
+    "kind": "program",
+    "summary": "A free online course on starting a company, taught by the people who run Y Combinator. It takes about seven weeks at an hour or two a week.",
+    "prize": "Free",
+    "topics": [
+      {
+        "name": "a business idea",
+        "keywords": [
+          "business",
+          "startup",
+          "sell",
+          "customer",
+          "product",
+          "market",
+          "profit",
+          "entrepreneur",
+          "store",
+          "brand"
+        ]
+      }
+    ],
+    "interests": ["business", "coding"],
+    "needs": "do",
+    "task": "Sign up and work through the lessons online.",
+    "officialUrl": "https://www.startupschool.org/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "Go at your own pace.",
+      "rolling": true
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The page we read doesn't list an age."
+      },
+      "grade": {
+        "known": true,
+        "quote": "anyone curious to learn about becoming a founder",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "anyone curious to learn about becoming a founder",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "find your co-founder",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "launchx-summer-2027",
+    "name": "LaunchX summer 2027",
+    "organizer": "LaunchX",
+    "kind": "program",
+    "summary": "High schoolers start a real company with a team. It isn't free: summer programs cost $2,495 to $13,495, plus a fee to apply. You can ask for aid.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "a business idea",
+        "keywords": [
+          "business",
+          "startup",
+          "sell",
+          "customer",
+          "product",
+          "market",
+          "profit",
+          "entrepreneur",
+          "store",
+          "brand"
+        ]
+      }
+    ],
+    "interests": ["business"],
+    "needs": "apply",
+    "task": "Apply online, and apply for aid at the same time if you need it.",
+    "officialUrl": "https://www.launchx.com/faqs",
+    "deadline": {
+      "date": "2027-03-31",
+      "time": null,
+      "timeZone": null,
+      "label": "Final deadline",
+      "quote": "Summer Final Deadline: March 31, 2027",
+      "then": "To ask for financial aid, apply by March 4, 2027."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "All programs are designed for high school students ages 14–18.",
+        "min": 14,
+        "max": 18,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "All programs are designed for high school students ages 14–18.",
+        "allowed": ["9", "10", "11", "12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "if you are not from the United States",
+        "allowed": "any",
+        "except": [],
+        "url": "https://www.launchx.com/admissions/cost"
+      },
+      "team": {
+        "known": true,
+        "quote": "All programs are designed for high school students ages 14–18.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "planeteer-alliance",
+    "name": "Planeteer Alliance",
+    "organizer": "Captain Planet Foundation",
+    "kind": "program",
+    "summary": "A worldwide group for young people working on climate and the environment, with training. Its campaigns can get grants.",
+    "prize": "Grants for some campaigns",
+    "topics": [
+      {
+        "name": "the environment",
+        "keywords": [
+          "environment",
+          "climate",
+          "recycle",
+          "recycling",
+          "waste",
+          "energy",
+          "solar",
+          "garden",
+          "water",
+          "nature",
+          "pollution",
+          "ocean",
+          "conservation",
+          "compost",
+          "wildlife",
+          "tree"
+        ]
+      },
+      {
+        "name": "helping a community",
+        "keywords": [
+          "community",
+          "neighborhood",
+          "neighbor",
+          "volunteer",
+          "local",
+          "food bank",
+          "nonprofit",
+          "donate",
+          "donation",
+          "charity",
+          "shelter",
+          "club",
+          "senior",
+          "veteran"
+        ]
+      }
+    ],
+    "interests": ["nature", "helping"],
+    "needs": "apply",
+    "task": "Apply to join online.",
+    "officialUrl": "https://captainplanetfoundation.org/resources/grants/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Young People aged 10-25 can join the Planeteer Alliance",
+        "min": 10,
+        "max": 25,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Young People aged 10-25 can join the Planeteer Alliance",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "a global community of young people around the world",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Young People aged 10-25 can join the Planeteer Alliance",
+        "min": 1,
+        "max": 1
       },
       "reuse": null
     },

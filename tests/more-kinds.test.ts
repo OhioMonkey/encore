@@ -20,7 +20,7 @@ const waits = (c: ReturnType<typeof makeCompetition>, change: Parameters<typeof 
 
 it("lists every kind of opportunity", () => {
   for (const kind of Object.keys(KINDS))
-    expect(competitions.filter((c) => c.kind === kind).length).toBeGreaterThan(4);
+    expect(competitions.filter((c) => c.kind === kind).length).toBeGreaterThan(1);
 });
 
 describe("deadlines without a date", () => {

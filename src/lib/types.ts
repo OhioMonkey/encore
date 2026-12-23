@@ -31,9 +31,11 @@ export type Interest = (typeof INTERESTS)[number]["id"];
 /** The kinds of things on the list, in the order the filters show them. */
 export const KINDS = {
   scholarship: { one: "Scholarship", many: "Scholarships" },
+  grant: { one: "Grant", many: "Grants" },
   competition: { one: "Competition", many: "Competitions" },
   internship: { one: "Internship", many: "Internships and research" },
   program: { one: "Program", many: "Programs" },
+  accelerator: { one: "Accelerator", many: "Accelerators" },
   badge: { one: "Badge or award", many: "Badges and awards" },
 } as const;
 
