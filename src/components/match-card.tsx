@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { useNow } from "@/lib/browser-store";
+import {
+  deadlineState,
+  formatDate,
+  formatDaysLeft,
+  formatDeadline,
+  formatDeadlineLocal,
+} from "@/lib/deadline";
+import { pickQuote } from "@/lib/eligibility";
+import { fitLabel, type Fit } from "@/lib/ranking";
+import type { Competition } from "@/lib/schema";
+import type { Verdict } from "@/lib/types";
+import { CompareButton, SaveButton } from "./actions";
+import { ClosingSoonBadge, SampleBadge, StatusBadge } from "./badges";
+import { Icon } from "./icons";
+
+/** The deadline in the contest's time zone, then on the student's own clock. */
+export function DeadlineText({ c }: { c: Competition }) {
+  const now = useNow();
+  const state = now && deadlineState(c.deadline, now);
+  const local = now && formatDeadlineLocal(c.deadline);
+  return (
+    <>
+      <span className="font-semibold">{formatDeadline(c.deadline)}</span>
+      {local && <span className="block text-soft">Your time: {local}</span>}
+      {state?.state === "closed" && <span className="block font-semibold">Closed</span>}
+      {state?.daysLeft != null && (
+        <span className={`block ${state.closingSoon ? "font-semibold text-closing" : "text-soft"}`}>
+          {state.state === "unsure" ? "At least " : ""}
+          {state.state === "unsure"
+            ? formatDaysLeft(state.daysLeft)?.toLowerCase()
+            : formatDaysLeft(state.daysLeft)}
+        </span>
+      )}
+    </>
+  );
+}
+
+export function OfficialLink({ c }: { c: Competition }) {
+  return (
+    <a href={c.officialUrl} target="_blank" rel="noopener noreferrer" className="btn">
+      Official page
+      <Icon name="out" />
+      <span className="sr-only"> for {c.name}, opens in a new tab</span>
+    </a>
+  );
+}
+
+export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdict; fit?: Fit }) {
+  const quote = pickQuote(c, verdict ?? null);
+  const open = verdict?.checks.filter((k) => k.result === "unknown") ?? [];
+  const now = useNow();
+  const closing = verdict ? verdict.closingSoon : !!now && deadlineState(c.deadline, now).closingSoon;
+  return (
+    <article className="card flex flex-col gap-4 p-4 sm:p-5" aria-labelledby={`${c.id}-name`}>
+      <div>
+        <div className="mb-2 flex flex-wrap gap-2">
+          {verdict && <StatusBadge status={verdict.status} />}
+          {closing && <ClosingSoonBadge />}
+          {c.sample && <SampleBadge />}
+        </div>
+        <h3 id={`${c.id}-name`} className="text-xl">
+          <Link href={`/browse/${c.id}`} className="hover:underline">
+            {c.name}
+          </Link>
+        </h3>
+        <p className="text-soft">
+          {c.kind === "scholarship" ? "Scholarship" : "Competition"} by {c.organizer}
+          {c.prize && ` · ${c.prize}`}
+        </p>
+      </div>
+
+      {open.length > 0 && (
+        <div className="rounded-input border-l-4 border-check bg-page p-3">
+          <p className="font-semibold">Find out first:</p>
+          <ul className="mt-1 list-disc pl-5">
+            {open.map((k) => (
+              <li key={k.rule}>
+                {k.label}: {k.message}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <dl className="grid gap-3">
+        {fit ? (
+          <div>
+            <dt className="text-sm font-semibold text-soft">
+              Why it fits ({fitLabel(fit.score).toLowerCase()})
+            </dt>
+            <dd>{fit.reason}</dd>
+          </div>
+        ) : (
+          <div>
+            <dt className="text-sm font-semibold text-soft">What it is</dt>
+            <dd>{c.summary}</dd>
+          </div>
+        )}
+        <div>
+          <dt className="text-sm font-semibold text-soft">Deadline</dt>
+          <dd>
+            <DeadlineText c={c} />
+          </dd>
+        </div>
+        {quote && (
+          <div>
+            <dt className="text-sm font-semibold text-soft">From the rules</dt>
+            <dd>
+              <q>{quote}</q>
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      <div className="mt-auto flex flex-wrap gap-2">
+        <OfficialLink c={c} />
+        <SaveButton c={c} />
+        <CompareButton c={c} />
+      </div>
+      <p className="text-sm text-soft">Rules last checked {formatDate(c.lastChecked)}</p>
+    </article>
+  );
+}
+
+export function SampleNotice() {
+  return (
+    <p className="panel mb-6">
+      <strong>These are made up.</strong> Every contest here is a fake sample for testing the site. You
+      can&apos;t enter them. We&apos;ll add real ones after checking each by hand.
+    </p>
+  );
+}
