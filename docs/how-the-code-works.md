@@ -21,7 +21,9 @@ The list of contests is one JSON file. Your answers stay in your browser, where 
 | `src/lib/eligibility.ts` | Decides who can enter |
 | `src/lib/deadline.ts` | Time zones and countdowns |
 | `src/lib/ranking.ts` | Keyword matching, and safety checks on AI answers |
-| `src/lib/ai-rank.ts` | The one place that calls AI |
+| `src/lib/ai-rank.ts` | Asks AI to rank themes |
+| `src/lib/helper.ts` | The owl's answers without AI, and safety checks on its AI ones |
+| `src/lib/ai-helper.ts` | Asks AI a question typed to the owl |
 | `src/lib/browser-store.ts` | Remembers things in the browser |
 
 ## Questions a judge might ask

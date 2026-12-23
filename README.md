@@ -51,11 +51,13 @@ To deploy, import the repo in Vercel. Add `ANTHROPIC_API_KEY` there if you want 
 - **Bad data can't ship.** The build stops if a real entry is missing its official link, a rule quote or the date it was last checked.
 - **Old data loses trust.** If nobody has checked a contest's rules for more than 60 days, it drops to "Check first".
 
+- **The owl answers from the same data.** `src/lib/helper.ts` looks up contests, deadlines and the student's own results with plain code. With an API key, Claude can answer other typed questions, but never whether someone can enter.
+
 There's a longer walk through the code in [docs/how-the-code-works.md](docs/how-the-code-works.md).
 
 ## Privacy
 
-Encore has no accounts and no database. It doesn't ask for names, emails or schools. Answers stay in the browser tab, and the saved list stays on the device. With AI ranking on, the project description is sent to Anthropic's Claude. The site says so next to the text box, and students can turn it off there.
+Encore has no accounts and no database. It doesn't ask for names, emails or schools. Answers stay in the browser tab, and the saved list stays on the device. With AI ranking on, the project description is sent to Anthropic's Claude. So are questions typed to the owl. The site says so next to each text box, and students can turn it off there.
 
 ## Add a real competition
 
@@ -70,7 +72,8 @@ Encore has no accounts and no database. It doesn't ask for names, emails or scho
 ## AI tools used
 
 - **Claude Code** (Anthropic) wrote the code, tests and this documentation from Matthias's plan, which set the features, rules, privacy limits and wording style. It also read the official contest pages, filled in `competitions.json`, and redrew the logo from a friend's sketch.
-- **Claude Haiku 5.5** (Anthropic's API) is built into the site as the optional theme ranking described above.
+- **Claude Haiku 5.5** (Anthropic's API) is built into the site as the optional theme ranking and owl answers described above.
+- The logo sketch and owl mascot images came from Matthias and a friend.
 
 ## Built with
 
