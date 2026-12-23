@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "check:data": "tsx scripts/check-data.ts",
+    "check:quotes": "tsx scripts/check-quotes.mts",
     "format": "prettier --write src scripts tests"
   },
   "dependencies": {
@@ -30,6 +31,7 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5",
+    "unpdf": "^3.1.0",
     "vitest": "^5.1.2"
   }
 }
