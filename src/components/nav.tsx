@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { savedStore } from "@/lib/browser-store";
+import { savedStore, useHasResults } from "@/lib/browser-store";
 import { Icon } from "./icons";
 
 const links = [
@@ -16,6 +16,7 @@ const links = [
 export function Nav() {
   const path = usePathname();
   const saved = savedStore.use().length;
+  const hasResults = useHasResults();
   return (
     <nav
       aria-label="Main"
@@ -27,7 +28,7 @@ export function Nav() {
           return (
             <li key={l.href} className="flex-1">
               <Link
-                href={l.href}
+                href={l.href === "/" && hasResults ? "/results" : l.href}
                 aria-current={here ? "page" : undefined}
                 className={`flex min-h-14 flex-col items-center justify-center text-sm font-semibold hover:bg-quiet sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-btn sm:px-3 sm:text-base ${here ? "text-ink underline decoration-amber decoration-4 underline-offset-4" : "text-soft"}`}
               >

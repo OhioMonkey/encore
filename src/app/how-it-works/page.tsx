@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StatusBadge } from "@/components/badges";
 import { ClearButton } from "@/components/clear-button";
 import { aiIsOn } from "@/lib/ai-rank";
 import { STALE_AFTER_DAYS } from "@/lib/eligibility";
@@ -9,6 +10,25 @@ export default function HowItWorks() {
   return (
     <div className="mx-auto grid max-w-2xl gap-8">
       <h1>How it works and privacy</h1>
+      <section aria-labelledby="marks" className="panel">
+        <h2 id="marks">What the marks mean</h2>
+        <dl className="mt-3 grid gap-3">
+          <div>
+            <dt>
+              <StatusBadge status="enter" />
+            </dt>
+            <dd className="mt-1">Every rule fits, going by your answers.</dd>
+          </div>
+          <div>
+            <dt>
+              <StatusBadge status="check" />
+            </dt>
+            <dd className="mt-1">
+              Something isn&apos;t confirmed. Answer a quick check or read what to find out.
+            </dd>
+          </div>
+        </dl>
+      </section>
       <section className="grid gap-3">
         <h2>Who decides if you can enter</h2>
         <p>
@@ -52,9 +72,10 @@ export default function HowItWorks() {
           leave them out of your description.
         </p>
         <p>
-          Your interests, description and answers stay in this browser tab until you close it. Your saved list
-          stays on this device until you clear it. Our web host can see basic technical details, like your IP
-          address, as with any website.
+          Your interests, description and answers stay in this browser tab until you close it. If you check
+          “Remember me on this device”, they stay on it until you clear them. Your saved list stays on this
+          device until you clear it. Our web host can see basic technical details, like your IP address, as
+          with any website.
         </p>
         <p>Encore is for students 13 and older.</p>
         <div>

@@ -39,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="flex items-center gap-2">
             <Nav />
             <SearchDialog />
+            <Helper aiOn={aiIsOn()} />
           </div>
         </header>
         <main
@@ -56,7 +57,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
           </p>
         </footer>
-        <Helper aiOn={aiIsOn()} />
         <Toaster />
         <Intro />
       </body>

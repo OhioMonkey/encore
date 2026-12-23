@@ -62,7 +62,7 @@ There's a longer walk through the code in [docs/how-the-code-works.md](docs/how-
 
 ## Privacy
 
-Encore has no accounts and no database. It doesn't ask for names, emails or schools. Answers stay in the browser tab, and the saved list stays on the device. With AI ranking on, the project description is sent to Anthropic's Claude. So are questions typed to the owl. The site says so next to each text box, and students can turn it off there.
+Encore has no accounts and no database. It doesn't ask for names, emails or schools. Answers stay in the browser tab unless the student checks "Remember me on this device", and the saved list stays on the device. With AI ranking on, the project description is sent to Anthropic's Claude. So are questions typed to the owl. The site says so next to each text box, and students can turn it off there.
 
 ## Add a real competition
 

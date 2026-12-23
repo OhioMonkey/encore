@@ -13,7 +13,7 @@ import {
 import { pickQuote } from "@/lib/eligibility";
 import { fitLabel, type Fit } from "@/lib/ranking";
 import type { Competition } from "@/lib/schema";
-import { KINDS, NEEDS, type Verdict } from "@/lib/types";
+import { KINDS, type Verdict } from "@/lib/types";
 import { CompareButton, SaveButton } from "./actions";
 import { ClosingSoonBadge, OpensBadge, SampleBadge, StatusBadge } from "./badges";
 import { Icon } from "./icons";
@@ -56,15 +56,16 @@ export function OfficialLink({ c }: { c: Competition }) {
   );
 }
 
+/** Short on purpose: what it is, when it closes and what to do next. The rest is one tap away. */
 export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdict; fit?: Fit }) {
   const quote = pickQuote(c, verdict ?? null);
   const open = verdict?.checks.filter((k) => k.result === "unknown" && !k.question) ?? [];
   const now = useNow();
   const closing = verdict ? verdict.closingSoon : !!now && deadlineState(c.deadline, now).closingSoon;
   return (
-    <article className="card flex flex-col gap-4 p-4 sm:p-5" aria-labelledby={`${c.id}-name`}>
+    <article className="card flex flex-col gap-3 p-4 sm:p-5" aria-labelledby={`${c.id}-name`}>
       <div>
-        <div className="mb-2 flex flex-wrap gap-2">
+        <div className="mb-2 flex flex-wrap gap-2 empty:hidden">
           {verdict && <StatusBadge status={verdict.status} />}
           {closing && <ClosingSoonBadge />}
           {c.opens && now && notOpenYet(c, now) && <OpensBadge date={c.opens.date} />}
@@ -76,66 +77,90 @@ export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdi
           </Link>
         </h3>
         <p className="text-soft">
-          {KINDS[c.kind].one} by {c.organizer}
+          {KINDS[c.kind].one}
           {c.prize && ` · ${c.prize}`}
         </p>
-        <p className="mt-2">
-          <span className="font-semibold">{NEEDS[c.needs]}.</span> {c.task}
-        </p>
       </div>
+      <p>{c.task}</p>
+      <ShortDeadline c={c} />
 
-      {open.length > 0 && (
-        <div className="rounded-input border-l-4 border-check bg-page p-3">
-          <p className="font-semibold">Find out first:</p>
-          <ul className="mt-1 list-disc pl-5">
-            {open.map((k) => (
-              <li key={k.id}>
-                {k.label}: {k.message}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {verdict && <QuickChecks c={c} verdict={verdict} />}
-
-      <dl className="grid gap-3">
-        {fit ? (
-          <div>
-            <dt className="text-sm font-semibold text-soft">
-              Why it fits ({fitLabel(fit.score).toLowerCase()})
-            </dt>
-            <dd>{fit.reason}</dd>
-          </div>
-        ) : (
-          <div>
-            <dt className="text-sm font-semibold text-soft">What it is</dt>
-            <dd>{c.summary}</dd>
-          </div>
-        )}
-        <div>
-          <dt className="text-sm font-semibold text-soft">{c.deadline.label ?? "Deadline"}</dt>
-          <dd>
-            <DeadlineText c={c} />
-          </dd>
-        </div>
-        {quote && (
-          <div>
-            <dt className="text-sm font-semibold text-soft">From the rules</dt>
-            <dd>
-              <q>{quote}</q>
-            </dd>
-          </div>
-        )}
-      </dl>
+      {verdict && <QuickChecks verdict={verdict} />}
 
       <div className="mt-auto flex flex-wrap gap-2">
-        <OfficialLink c={c} />
         <SaveButton c={c} />
-        <CompareButton c={c} />
+        <OfficialLink c={c} />
       </div>
-      <p className="text-sm text-soft">Rules last checked {formatDate(c.lastChecked)}</p>
+      <details>
+        <summary className="flex min-h-11 items-center font-semibold text-soft">
+          {open.length > 0 ? `${open.length} to find out, and more` : "Rules and details"}
+          <span className="sr-only"> for {c.name}</span>
+        </summary>
+        <div className="grid gap-3 pt-1">
+          {open.length > 0 && (
+            <div className="rounded-input border-l-4 border-check bg-page p-3">
+              <p className="font-semibold">Find out first:</p>
+              <ul className="mt-1 list-disc pl-5">
+                {open.map((k) => (
+                  <li key={k.id}>
+                    {k.label}: {k.message}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <dl className="grid gap-3">
+            {fit && <Row name={`Why it fits (${fitLabel(fit.score).toLowerCase()})`}>{fit.reason}</Row>}
+            <Row name="What it is">
+              {c.summary} It&apos;s run by {c.organizer}.
+            </Row>
+            <Row name={c.deadline.label ?? "Deadline"}>
+              <DeadlineText c={c} />
+            </Row>
+            {quote && (
+              <Row name="From the rules">
+                <q>{quote}</q>
+              </Row>
+            )}
+          </dl>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href={`/browse/${c.id}`} className="btn">
+              All the rules<span className="sr-only"> for {c.name}</span>
+            </Link>
+            <CompareButton c={c} />
+          </div>
+          <p className="text-sm text-soft">Rules last checked {formatDate(c.lastChecked)}</p>
+        </div>
+      </details>
     </article>
+  );
+}
+
+const Row = ({ name, children }: { name: string; children: React.ReactNode }) => (
+  <div>
+    <dt className="text-sm font-semibold text-soft">{name}</dt>
+    <dd>{children}</dd>
+  </div>
+);
+
+/** One line: the deadline with its time zone, and how long is left. */
+function ShortDeadline({ c }: { c: Competition }) {
+  const now = useNow();
+  const state = now && deadlineState(c.deadline, now);
+  const left = state?.daysLeft != null ? formatDaysLeft(state.daysLeft) : null;
+  return (
+    <p className="flex items-start gap-2">
+      <Icon name="clock" />
+      <span>
+        {c.deadline.label && `${c.deadline.label}: `}
+        <span suppressHydrationWarning>{formatDeadline(c.deadline)}</span>
+        {left && (
+          <span className={`block font-semibold ${state?.closingSoon ? "text-closing" : "text-tan"}`}>
+            {state?.state === "unsure" ? `At least ${left.toLowerCase()}` : left}
+          </span>
+        )}
+        {state?.state === "closed" && c.deadline.date && <span className="block font-semibold">Closed</span>}
+      </span>
+    </p>
   );
 }
 

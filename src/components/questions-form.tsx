@@ -8,7 +8,9 @@ import {
   confirmedStore,
   descriptionStore,
   interestsStore,
+  setRemember,
   useInBrowser,
+  useRemember,
 } from "@/lib/browser-store";
 import { COUNTRIES } from "@/lib/countries";
 import { GRADES, type Answers, type YesNoUnsure } from "@/lib/types";
@@ -64,6 +66,7 @@ function Form() {
   const router = useRouter();
   const hasProject = descriptionStore.use().trim() !== "";
   const interests = interestsStore.use();
+  const remember = useRemember();
   const summary = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [attempts, setAttempts] = useState(0);
@@ -254,10 +257,26 @@ function Form() {
         />
       )}
 
+      <label className="flex min-h-11 items-start gap-3">
+        <input
+          type="checkbox"
+          className="mt-0.5 size-5 shrink-0 accent-cyan"
+          checked={remember}
+          onChange={(e) => setRemember(e.target.checked)}
+        />
+        <span>
+          <span className="font-semibold">Remember me on this device</span>
+          <span className="block text-soft">Skip this next time. Leave it off on a shared computer.</span>
+        </span>
+      </label>
+
       <div>
         <button className="btn btn-main w-full text-lg sm:w-auto sm:px-6">Show my matches</button>
         <p className="mt-3 text-sm text-soft">
-          These answers stay in this browser tab. They&apos;re never sent to us or to AI.
+          {remember
+            ? "Your answers stay on this device until you clear them."
+            : "Your answers are forgotten when you close this tab."}{" "}
+          They&apos;re never sent to us or to AI.
         </p>
       </div>
     </form>

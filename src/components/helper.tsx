@@ -69,9 +69,9 @@ export function Helper({ aiOn }: { aiOn: boolean }) {
     <>
       <button
         onClick={() => dialog.current?.showModal()}
-        className={`no-print fixed right-3 z-20 rounded-full border-2 border-cyan bg-card p-1.5 shadow-lg hover:bg-quiet sm:right-5 ${comparing ? "bottom-52 sm:bottom-24" : "bottom-20 sm:bottom-5"}`}
+        className={`no-print shrink-0 rounded-full border-2 border-cyan bg-card p-0.5 hover:bg-quiet sm:fixed sm:right-5 sm:z-20 sm:p-1.5 sm:shadow-lg ${comparing ? "sm:bottom-24" : "sm:bottom-5"}`}
       >
-        <Image src="/owl.webp" alt="" width={584} height={594} sizes="56px" className="size-12 sm:size-14" />
+        <Image src="/owl.webp" alt="" width={584} height={594} sizes="56px" className="size-9 sm:size-14" />
         <span className="sr-only">Ask the owl</span>
       </button>
 

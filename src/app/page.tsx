@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { StartForm } from "@/components/start-form";
-import { StatusBadge } from "@/components/badges";
 import { ClosingNext } from "@/components/closing-next";
 import { aiIsOn } from "@/lib/ai-rank";
 
@@ -14,6 +13,7 @@ export default function Home() {
             Scholarships, contests, internships, programs and badges. Tell us what you&apos;re into and
             we&apos;ll check the rules for you.
           </p>
+          <p className="mt-2 font-semibold text-tan">Free. No sign-up. A few quick questions.</p>
         </div>
         <Image
           src="/owl.webp"
@@ -28,25 +28,6 @@ export default function Home() {
       <div className="h-6" />
       <StartForm aiOn={aiIsOn()} />
       <ClosingNext />
-      <section aria-labelledby="marks" className="panel mt-8">
-        <h2 id="marks">What the marks mean</h2>
-        <dl className="mt-3 grid gap-3">
-          <div>
-            <dt>
-              <StatusBadge status="enter" />
-            </dt>
-            <dd className="mt-1">Every rule fits, going by your answers.</dd>
-          </div>
-          <div>
-            <dt>
-              <StatusBadge status="check" />
-            </dt>
-            <dd className="mt-1">
-              Something isn&apos;t confirmed. Answer a quick check or read what to find out.
-            </dd>
-          </div>
-        </dl>
-      </section>
     </div>
   );
 }

@@ -4,9 +4,19 @@ import { useSyncExternalStore } from "react";
 import { z } from "zod";
 import { GRADES, INTERESTS, type Answers, type Confirmed, type Interest } from "./types";
 
+const REMEMBER = "encore.remember";
+/** Did the student ask us to keep their answers on this device? */
+function isRemembering() {
+  try {
+    return window.localStorage.getItem(REMEMBER) === "yes";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Small pieces of memory that live only in the student's browser.
- * "session" is forgotten when the tab closes. "local" stays until it's cleared.
+ * "session" is forgotten when the tab closes, unless the student asks us to remember it. "local" stays until it's cleared.
  */
 function createStore<T>(key: string, where: "session" | "local", schema: z.ZodType<T>, empty: T) {
   let cached: T | undefined;
@@ -16,7 +26,13 @@ function createStore<T>(key: string, where: "session" | "local", schema: z.ZodTy
   function read(): T {
     if (cached !== undefined) return cached;
     try {
-      const parsed = schema.safeParse(JSON.parse(storage().getItem(key) ?? "null"));
+      const parsed = schema.safeParse(
+        JSON.parse(
+          storage().getItem(key) ??
+            (where === "session" && isRemembering() ? window.localStorage.getItem(key) : null) ??
+            "null",
+        ),
+      );
       cached = parsed.success ? parsed.data : empty;
     } catch {
       cached = empty; // Storage can be blocked, for example in private browsing.
@@ -28,6 +44,7 @@ function createStore<T>(key: string, where: "session" | "local", schema: z.ZodTy
     cached = value;
     try {
       storage().setItem(key, JSON.stringify(value));
+      if (where === "session" && isRemembering()) window.localStorage.setItem(key, JSON.stringify(value));
     } catch {
       // It still works until the page is reloaded.
     }
@@ -52,6 +69,7 @@ function createStore<T>(key: string, where: "session" | "local", schema: z.ZodTy
     write(empty);
     try {
       storage().removeItem(key);
+      window.localStorage.removeItem(key);
     } catch {
       // Nothing was saved.
     }
@@ -61,6 +79,11 @@ function createStore<T>(key: string, where: "session" | "local", schema: z.ZodTy
     read,
     write,
     clear,
+    /** Keeps a copy that outlives the tab, or takes it away again. */
+    keep(on: boolean) {
+      if (on) window.localStorage.setItem(key, JSON.stringify(read()));
+      else window.localStorage.removeItem(key);
+    },
     use: () => useSyncExternalStore(subscribe, read, () => empty),
   };
 }
@@ -106,7 +129,40 @@ export const confirmedStore = createStore<Confirmed>(
 export const compareStore = createStore("encore.compare", "session", z.array(z.string()).max(3), []);
 export const savedStore = createStore<SavedItem[]>("encore.saved", "local", savedSchema, []);
 
+const remembered = [descriptionStore, interestsStore, useAiStore, answersStore, confirmedStore];
+const rememberListeners = new Set<() => void>();
+
+/** Turns "remember my answers on this device" on or off. */
+export function setRemember(on: boolean) {
+  try {
+    if (on) window.localStorage.setItem(REMEMBER, "yes");
+    else window.localStorage.removeItem(REMEMBER);
+    remembered.forEach((s) => s.keep(on));
+  } catch {
+    // Storage is blocked, so there's nothing to keep.
+  }
+  rememberListeners.forEach((l) => l());
+}
+export const useRemember = () =>
+  useSyncExternalStore(
+    (l) => {
+      rememberListeners.add(l);
+      return () => rememberListeners.delete(l);
+    },
+    isRemembering,
+    () => false,
+  );
+
+/** True once there's enough to show results. */
+export function useHasResults() {
+  const answers = answersStore.use();
+  const hasProject = descriptionStore.use().trim() !== "";
+  const interested = interestsStore.use().length > 0;
+  return !!answers && (hasProject ? answers.hasProject : interested);
+}
+
 export function clearEverything() {
+  setRemember(false);
   [
     descriptionStore,
     interestsStore,

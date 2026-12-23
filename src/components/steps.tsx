@@ -1,4 +1,4 @@
-const STEPS = ["What you're into", "Quick questions", "Results"];
+const STEPS = ["What you're into", "Quick questions", "Your matches"];
 
 export function Steps({ now }: { now: 1 | 2 | 3 }) {
   return (

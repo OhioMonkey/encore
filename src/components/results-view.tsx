@@ -18,9 +18,13 @@ import { combineFits, rankByInterests, rankByKeywords, type Fit } from "@/lib/ra
 import { GRADES, INTERESTS, KINDS, NEEDS, type Answers } from "@/lib/types";
 import { CompareTray } from "./compare-tray";
 import { MatchCard, SampleNotice } from "./match-card";
+import { QuickRound } from "./quick-round";
 
 /** Below this, a contest has nothing to do with what the student picked or made. */
 const MIN_FIT = 15;
+
+/** How many cards to show before "Show more". */
+const FIRST = 8;
 
 type Show = "all" | "enter" | "check" | "soon";
 type AiState = { text: string; fits: Fit[] | null };
@@ -105,10 +109,18 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
   const [kind, setKind] = useState("any");
   const [needs, setNeeds] = useState("any");
   const [sort, setSort] = useState("fit");
+  const [limit, setLimit] = useState(FIRST);
+  // Cards keep their places while you answer one, so it doesn't jump away from under your thumb.
+  const [settled, setSettled] = useState(confirmed);
+  const resort = () => {
+    setSettled(confirmedStore.read());
+    setLimit(FIRST);
+  };
 
   const all = competitions.map((c) => ({
     c,
     verdict: judge(c, answers, now, confirmed),
+    first: judge(c, answers, now, settled).status === "enter",
     fit: fits.find((f) => f.id === c.id)!,
   }));
   const possible = all.filter((m) => m.verdict.status !== "no");
@@ -139,9 +151,12 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
       sort === "deadline"
         ? closes(a) - closes(b)
         : Number(needsMissingProject(a)) - Number(needsMissingProject(b)) ||
-          Number(b.verdict.status === "enter") - Number(a.verdict.status === "enter") ||
+          Number(b.first) - Number(a.first) ||
           b.fit.score - a.fit.score,
     );
+
+  const ready = matches.filter(passes.enter).length;
+  const filtered = kind !== "any" || needs !== "any" || sort !== "fit";
 
   const chips: [Show, string][] = [
     ["all", "All"],
@@ -167,84 +182,98 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
 
   return (
     <>
-      <div className="card mb-6 p-4">
-        {interests.length > 0 && (
-          <p>
-            <span className="font-semibold">You&apos;re into:</span>{" "}
-            {INTERESTS.filter((i) => interests.includes(i.id))
-              .map((i) => i.label)
-              .join(", ")}
-          </p>
-        )}
-        {answers.hasProject && (
-          <p className="mt-1 line-clamp-2">
-            <span className="font-semibold">Your project:</span> {description}
-          </p>
-        )}
-        <p className="mt-1 text-soft">{facts.join(" · ")}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Link href="/" className="btn">
+      <h1>
+        {ready > 0
+          ? `You can go for ${ready} right now`
+          : matches.length > 0
+            ? `${matches.length} could fit you`
+            : "Nothing fits right now"}
+      </h1>
+      <p className="mb-5 mt-2 text-soft">
+        {[
+          ...INTERESTS.filter((i) => interests.includes(i.id)).map((i) => i.label),
+          ...(answers.hasProject ? ["Your project"] : []),
+          ...facts,
+        ].join(" · ")}{" "}
+        <span className="whitespace-nowrap">
+          <Link href="/" className="link inline-flex min-h-9 items-center text-ink">
             Edit interests
-          </Link>
-          <Link href="/questions" className="btn">
+          </Link>{" "}
+          <Link href="/questions" className="link ml-2 inline-flex min-h-9 items-center text-ink">
             Edit answers
           </Link>
-        </div>
-      </div>
-      {all.some((m) => m.c.sample) && <SampleNotice />}
-
-      <p className="mb-6">
-        Answer the quick checks on a card and it turns into a yes or a no. Most take a few seconds.
+        </span>
       </p>
+      {all.some((m) => m.c.sample) && <SampleNotice />}
+      <QuickRound matches={matches} onAnswer={resort} />
 
-      <div className="no-print mb-3 flex flex-wrap items-end gap-3">
-        <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
-          {chips.map(([id, text]) => (
-            <button key={id} className="btn" aria-pressed={show === id} onClick={() => setShow(id)}>
+      <div role="group" aria-label="Show" className="no-print mb-3 flex flex-wrap gap-2">
+        {chips
+          .filter(([id]) => id === "all" || id === show || matches.some(passes[id]))
+          .map(([id, text]) => (
+            <button
+              key={id}
+              className="btn px-3"
+              aria-pressed={show === id}
+              onClick={() => {
+                setShow(id);
+                resort();
+              }}
+            >
               {text} ({matches.filter(passes[id]).length})
             </button>
           ))}
-        </div>
-        <label className="text-sm font-semibold">
-          Type
-          <select className="input mt-1 font-normal" value={kind} onChange={(e) => setKind(e.target.value)}>
-            <option value="any">Everything</option>
-            {Object.entries(KINDS).map(([id, k]) => (
-              <option key={id} value={id}>
-                {k.many}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm font-semibold">
-          What it takes
-          <select className="input mt-1 font-normal" value={needs} onChange={(e) => setNeeds(e.target.value)}>
-            <option value="any">Anything</option>
-            {Object.entries(NEEDS).map(([id, text]) => (
-              <option key={id} value={id}>
-                {text}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm font-semibold">
-          Sort by
-          <select className="input mt-1 font-normal" value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="fit">Best fit</option>
-            <option value="deadline">Closing first</option>
-          </select>
-        </label>
       </div>
+      <details className="no-print mb-3">
+        <summary className="flex min-h-11 items-center font-semibold">
+          Filter and sort{filtered ? " (on)" : ""}
+        </summary>
+        <div className="grid gap-3 pt-1 sm:grid-cols-3">
+          <label className="text-sm font-semibold">
+            Type
+            <select className="input mt-1 font-normal" value={kind} onChange={(e) => setKind(e.target.value)}>
+              <option value="any">Everything</option>
+              {Object.entries(KINDS).map(([id, k]) => (
+                <option key={id} value={id}>
+                  {k.many}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm font-semibold">
+            What it takes
+            <select
+              className="input mt-1 font-normal"
+              value={needs}
+              onChange={(e) => setNeeds(e.target.value)}
+            >
+              <option value="any">Anything</option>
+              {Object.entries(NEEDS).map(([id, text]) => (
+                <option key={id} value={id}>
+                  {text}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm font-semibold">
+            Sort by
+            <select className="input mt-1 font-normal" value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="fit">Best fit</option>
+              <option value="deadline">Closing first</option>
+            </select>
+          </label>
+        </div>
+      </details>
       <p role="status" id="results-count" tabIndex={-1} className="mb-4 text-soft">
-        Showing {shown.length} of {matches.length}. {note}
+        Showing {Math.min(limit, shown.length)} of {shown.length}. {note}
       </p>
 
       <h2 className="sr-only">Matches</h2>
       {shown.length > 0 ? (
         <ul className="grid gap-4 md:grid-cols-2">
-          {shown.map((m) => (
+          {shown.slice(0, limit).map((m) => (
             <li key={m.c.id} className="grid">
-              <MatchCard {...m} />
+              <MatchCard c={m.c} verdict={m.verdict} fit={m.fit} />
             </li>
           ))}
         </ul>
@@ -270,6 +299,12 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
             </button>
           )}
         </div>
+      )}
+
+      {shown.length > limit && (
+        <button className="btn mt-4 w-full" onClick={() => setLimit(limit + FIRST)}>
+          Show {Math.min(FIRST, shown.length - limit)} more
+        </button>
       )}
 
       {later.length > 0 && (

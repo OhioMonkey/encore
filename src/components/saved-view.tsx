@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PROGRESS, savedStore, useInBrowser, type SavedItem } from "@/lib/browser-store";
+import { savedStore, useInBrowser, type SavedItem } from "@/lib/browser-store";
 import { getCompetition } from "@/lib/competitions";
 import { deadlineWindow } from "@/lib/deadline";
 import type { Competition } from "@/lib/schema";
@@ -74,6 +74,7 @@ export function SavedView() {
 
 function SavedCard({ item, c }: { item: SavedItem; c: Competition }) {
   const done = TODO.filter(([id]) => item.done.includes(id)).length;
+  const next = TODO.find(([id]) => !item.done.includes(id));
   return (
     <article aria-labelledby={`${c.id}-saved`} className="card grid gap-4 p-4 sm:grid-cols-2 sm:p-5">
       <div className="grid content-start gap-3">
@@ -91,18 +92,23 @@ function SavedCard({ item, c }: { item: SavedItem; c: Competition }) {
           )}
           <DeadlineText c={c} />
         </p>
-        <label className="font-semibold">
-          Where are you with it?
-          <select
-            className="input mt-1 font-normal"
-            value={item.progress}
-            onChange={(e) => update(c.id, { progress: e.target.value as SavedItem["progress"] })}
-          >
-            {PROGRESS.map((p) => (
-              <option key={p}>{p}</option>
-            ))}
-          </select>
-        </label>
+        <div>
+          <p className="font-semibold">
+            {next ? (
+              <>
+                <span className="text-cyan">Next step:</span> {next[1]}
+              </>
+            ) : (
+              <span className="text-enter">Done. Nice work.</span>
+            )}
+          </p>
+          <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-quiet">
+            <div
+              className="h-full rounded-full bg-cyan transition-[width] duration-300"
+              style={{ width: `${(100 * done) / TODO.length}%` }}
+            />
+          </div>
+        </div>
       </div>
       <fieldset>
         <legend className="font-semibold">
