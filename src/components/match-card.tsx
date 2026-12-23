@@ -24,7 +24,10 @@ export function DeadlineText({ c }: { c: Competition }) {
   const local = now && formatDeadlineLocal(c.deadline);
   return (
     <>
-      <span className="font-semibold">{formatDeadline(c.deadline)}</span>
+      {/* The server and browser can word a date slightly differently. Both are right, so keep either. */}
+      <span className="font-semibold" suppressHydrationWarning>
+        {formatDeadline(c.deadline)}
+      </span>
       {local && <span className="block text-soft">Your time: {local}</span>}
       {state?.state === "closed" && <span className="block font-semibold">Closed</span>}
       {state?.daysLeft != null && (

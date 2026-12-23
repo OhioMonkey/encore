@@ -111,10 +111,10 @@ export function countryName(code: string) {
 function checkCountry(rule: Rules["country"], a: Answers): Outcome {
   if (!rule.known) return unknown(rule.note);
   const name = countryName(a.country);
-  if (rule.except.includes(a.country)) return fail(`It isn't open to students in ${name}.`);
+  if (rule.except.includes(a.country)) return fail(`It isn't open to your country (${name}).`);
   if (rule.allowed === "any") return pass("It's open to students in your country.");
-  if (rule.allowed.includes(a.country)) return pass(`It's open to students in ${name}.`);
-  return fail(`It's only open to students in ${rule.allowed.map(countryName).join(", ")}.`);
+  if (rule.allowed.includes(a.country)) return pass(`It's open to your country (${name}).`);
+  return fail(`It's only open to these countries: ${rule.allowed.map(countryName).join(", ")}.`);
 }
 
 function checkTeam(rule: Rules["team"], a: Answers): Outcome {

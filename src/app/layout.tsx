@@ -22,7 +22,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${headline.variable} ${body.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col pb-20 sm:pb-0">
-        <a href="#main" className="btn btn-main fixed left-4 top-2 z-50 -translate-y-20 focus:translate-y-0">
+        <a
+          href="#main"
+          className="btn btn-main sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-50 focus:px-4"
+        >
           Skip to content
         </a>
         <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3">

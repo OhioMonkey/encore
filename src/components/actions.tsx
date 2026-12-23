@@ -7,7 +7,7 @@ import { Icon } from "./icons";
 import { toast } from "./toast";
 
 /** Every button names its contest for screen readers, because lists repeat the same buttons. */
-const For = ({ c }: { c: Competition }) => <span className="sr-only">: {c.name}</span>;
+const For = ({ c }: { c: Competition }) => <span className="sr-only"> {c.name}</span>;
 
 export function SaveButton({ c }: { c: Competition }) {
   const saved = savedStore.use();
