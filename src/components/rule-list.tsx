@@ -49,7 +49,7 @@ export function RuleList({ c }: { c: Competition }) {
                   <span>
                     The rules say: <q>{k.question.quote}</q>
                   </span>
-                  <YesNo c={c} id={k.id} ask={k.label} said={confirmed[`${c.id}.${k.id}`]} />
+                  <YesNo ask={k.label} said={confirmed[`${c.id}.${k.id}`]} />
                 </span>
               ) : (
                 <span className="block">{k.message}</span>

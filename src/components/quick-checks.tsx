@@ -1,28 +1,39 @@
 "use client";
 
 import { useRef } from "react";
-import { answersStore, confirmedStore } from "@/lib/browser-store";
+import { confirmedStore, readAnswers } from "@/lib/browser-store";
+import { competitions } from "@/lib/competitions";
 import { judge } from "@/lib/eligibility";
 import type { Competition } from "@/lib/schema";
+import { applyAnswer } from "@/lib/shared-checks";
 import type { Verdict } from "@/lib/types";
 import { toast } from "./toast";
 
-/** Saves one yes or no, and tells the student if it changed their result. */
-export function answerCheck(c: Competition, id: string, said: "yes" | "no") {
+/** Saves a yes or no for every contest that asks the same thing, and says what it changed. */
+export function saveAnswer(ask: string, said: "yes" | "no", all: Competition[], onScreen?: string[]) {
   const before = confirmedStore.read();
-  const after = { ...before, [`${c.id}.${id}`]: said };
+  const after = applyAnswer(before, ask, said, all);
   confirmedStore.write(after);
-  const answers = answersStore.read();
-  if (!answers) return;
-  const was = judge(c, answers, new Date(), before).status;
-  const is = judge(c, answers, new Date(), after).status;
   const undo = () => confirmedStore.write(before);
-  if (is === "enter" && was !== "enter") toast(`Every rule fits. You can enter ${c.name}.`, undo);
-  else if (is === "no" && was !== "no") toast(`${c.name} moved to Not a match.`, undo);
+  const answers = readAnswers();
+  if (!answers) return toast(`Got it: ${said}`, undo);
+  const now = new Date();
+  const moved = all.flatMap((c) => {
+    // Only count what the student can see, so the message agrees with the page.
+    if (onScreen && !onScreen.includes(c.id)) return [];
+    const is = judge(c, answers, now, after).status;
+    return is === judge(c, answers, now, before).status ? [] : [{ c, is }];
+  });
+  const enter = moved.filter((m) => m.is === "enter");
+  const out = moved.filter((m) => m.is === "no");
+  if (enter.length === 1) toast(`You can enter ${enter[0].c.name}.`, undo);
+  else if (enter.length > 1) toast(`Nice. You can enter ${enter.length} more.`, undo);
+  else if (out.length === 1) toast(`${out[0].c.name} isn't a match, so we moved it down.`, undo);
+  else if (out.length > 1) toast(`${out.length} aren't a match, so we moved them down.`, undo);
   else toast(`Got it: ${said}`, undo);
 }
 
-export function YesNo(p: { c: Competition; id: string; ask: string; said?: "yes" | "no" }) {
+export function YesNo(p: { ask: string; said?: "yes" | "no" }) {
   return (
     <div role="group" aria-label={p.ask} className="flex gap-2">
       {(["yes", "no"] as const).map((value) => (
@@ -30,7 +41,7 @@ export function YesNo(p: { c: Competition; id: string; ask: string; said?: "yes"
           key={value}
           className="btn min-w-20"
           aria-pressed={p.said === value}
-          onClick={() => answerCheck(p.c, p.id, value)}
+          onClick={() => saveAnswer(p.ask, value, competitions)}
         >
           {value === "yes" ? "Yes" : "No"}
         </button>
@@ -40,7 +51,7 @@ export function YesNo(p: { c: Competition; id: string; ask: string; said?: "yes"
 }
 
 /** Asks the contest's own questions one at a time, right on the card. */
-export function QuickChecks({ c, verdict }: { c: Competition; verdict: Verdict }) {
+export function QuickChecks({ verdict }: { verdict: Verdict }) {
   const box = useRef<HTMLDivElement>(null);
   const all = verdict.checks.filter((k) => k.question);
   const left = all.filter((k) => k.result === "unknown");
@@ -68,7 +79,7 @@ export function QuickChecks({ c, verdict }: { c: Competition; verdict: Verdict }
           <p aria-live="polite" className="mb-2 mt-1 font-semibold">
             {next.label}
           </p>
-          <YesNo c={c} id={next.id} ask={next.label} />
+          <YesNo ask={next.label} />
         </>
       ) : (
         <p className="font-semibold text-enter">Quick checks done</p>

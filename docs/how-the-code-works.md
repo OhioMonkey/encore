@@ -39,6 +39,9 @@ The entry says `"known": false`, and that forces "Check first". No setting turns
 **What are the quick checks?**
 Some rules only fit one contest, like "a teacher must sponsor you". Those are `conditions` in the data. `checkConditions()` counts each one as unknown until the student says yes or no, so a card can't say "You can enter" too early.
 
+**Why don't I have to say I'm a US citizen on every card?**
+`src/lib/shared-checks.ts` finds questions that several matches share and asks each one once at the top. Some answers settle others: a US citizen is always "a US citizen or permanent resident". Only links that have to be true are in there.
+
 **How do you know the rules are real?**
 Every rule keeps the exact words from the official page. `scripts/check-quotes.mts` opens each page and looks for them.
 
