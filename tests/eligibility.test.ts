@@ -165,3 +165,74 @@ describe("the quote on the card", () => {
     expect(pickQuote(c, judge(c, makeAnswers({ age: 18 }), NOW))).toBe("Ages 13 to 18.");
   });
 });
+
+describe("a contest's own questions", () => {
+  const withQuestion = (onlyIfEnteredBefore?: boolean) =>
+    makeCompetition((c) => {
+      c.conditions = [
+        {
+          id: "sponsor",
+          ask: "Can a teacher sponsor you?",
+          quote: "A teacher must sponsor you.",
+          onlyIfEnteredBefore,
+        },
+      ];
+    });
+  const key = (c: { id: string }) => `${c.id}.sponsor`;
+
+  it("says check first until the student answers", () => {
+    const c = withQuestion();
+    expect(judge(c, makeAnswers(), NOW).status).toBe("check");
+    expect(judge(c, makeAnswers(), NOW, { [key(c)]: "yes" }).status).toBe("enter");
+    expect(judge(c, makeAnswers(), NOW, { [key(c)]: "no" }).status).toBe("no");
+  });
+
+  it("ignores an answer meant for another contest", () => {
+    expect(judge(withQuestion(), makeAnswers(), NOW, { "other.sponsor": "yes" }).status).toBe("check");
+  });
+
+  it("only asks about past entries when there might be one", () => {
+    const asked = (enteredBefore: "yes" | "no" | "unsure") =>
+      judge(withQuestion(true), makeAnswers({ enteredBefore }), NOW).checks.some((k) => k.question);
+    expect([asked("yes"), asked("unsure"), asked("no")]).toEqual([true, true, false]);
+  });
+
+  it("a yes can't rescue a rule that fails", () => {
+    const c = withQuestion();
+    expect(judge(c, makeAnswers({ age: 30 }), NOW, { [key(c)]: "yes" }).status).toBe("no");
+  });
+});
+
+describe("rules that differ by place", () => {
+  it("uses a country's own lowest age", () => {
+    const c = makeCompetition((c) => {
+      c.rules.country = { known: true, quote: "Open worldwide.", allowed: "any", except: [] };
+      c.rules.age = {
+        known: true,
+        quote: "13, or 16 in Germany.",
+        min: 13,
+        max: null,
+        asOf: null,
+        minByCountry: { DE: 16 },
+      };
+    });
+    expect(result("age", c, makeAnswers({ age: 14, country: "DE" }))).toBe("fail");
+    expect(result("age", c, makeAnswers({ age: 14, country: "US" }))).toBe("pass");
+  });
+
+  it("says check first where the rule isn't clear", () => {
+    const c = makeCompetition((c) => {
+      c.rules.country = {
+        known: true,
+        quote: "Residents of the US.",
+        allowed: ["US"],
+        except: [],
+        unsure: ["PR"],
+      };
+      c.rules.team = { known: true, quote: "One applicant.", min: 1, max: null, unsureAbove: 1 };
+    });
+    expect(result("country", c, makeAnswers({ country: "PR" }))).toBe("unknown");
+    expect(result("team", c, makeAnswers({ teamSize: 2 }))).toBe("unknown");
+    expect(result("team", c, makeAnswers())).toBe("pass");
+  });
+});

@@ -30,14 +30,23 @@ const isoDate = z
 /** The exact words from the official page. */
 const quote = z.string().trim().min(8, "Copy the rule's exact words").max(300, "Keep the quote short");
 
+/** Only needed when the quote is on a different page from officialUrl. */
+const url = z.url({ protocol: /^https$/ }).optional();
+
 /** Used for any rule the official page doesn't settle. */
 const unknownRule = z.strictObject({ known: z.literal(false), note: z.string().trim().min(5) });
 
 const ageRule = z.strictObject({
   known: z.literal(true),
   quote,
+  url,
+  /** null for both means the page lists no age limit. */
   min: z.number().int().nullable(),
   max: z.number().int().nullable(),
+  /** A different lowest age in some countries. */
+  minByCountry: z.record(z.string().regex(/^[A-Z]{2}$/), z.number().int()).optional(),
+  /** Countries where the age limit doesn't apply. */
+  notIn: z.array(z.string().regex(/^[A-Z]{2}$/)).optional(),
   /** The day your age is measured. null means the official page doesn't say. */
   asOf: isoDate.nullable(),
 });
@@ -45,30 +54,48 @@ const ageRule = z.strictObject({
 const gradeRule = z.strictObject({
   known: z.literal(true),
   quote,
+  url,
   allowed: z.union([z.literal("any"), z.array(z.enum(gradeIds)).min(1)]),
 });
 
 const countryRule = z.strictObject({
   known: z.literal(true),
   quote,
+  url,
   allowed: z.union([z.literal("any"), z.array(z.string().regex(/^[A-Z]{2}$/)).min(1)]),
   except: z.array(z.string().regex(/^[A-Z]{2}$/)),
+  /** Places the rule doesn't clearly cover, such as US territories. */
+  unsure: z.array(z.string().regex(/^[A-Z]{2}$/)).optional(),
 });
 
 const teamRule = z.strictObject({
   known: z.literal(true),
   quote,
+  url,
   min: z.number().int().min(1),
   max: z.number().int().min(1).nullable(),
+  /** Teams bigger than this aren't clearly allowed or banned. */
+  unsureAbove: z.number().int().min(1).optional(),
 });
 
 const reuseRule = z.strictObject({
   known: z.literal(true),
   quote,
+  url,
   /** Can you enter something you had already made? */
   existingProject: z.enum(["yes", "no", "unknown"]),
   /** Can you enter something that was already in another competition? */
   enteredBefore: z.enum(["yes", "no", "unknown"]),
+});
+
+/** A rule our questions page doesn't cover, so the card asks the student. "Yes" must mean it fits. */
+const condition = z.strictObject({
+  id: z.string().regex(/^[a-z-]+$/),
+  ask: z.string().trim().min(10).endsWith("?"),
+  quote,
+  url,
+  /** Only ask students who may have entered the project before. */
+  onlyIfEnteredBefore: z.boolean().optional(),
 });
 
 const rule = <T extends z.ZodObject>(known: T) => z.discriminatedUnion("known", [known, unknownRule]);
@@ -97,7 +124,15 @@ export const competitionSchema = z
         .nullable(),
       timeZone: z.string().refine(isTimeZone, "Use a name like America/New_York").nullable(),
       quote: quote.nullable(),
+      url,
+      /** What has to be done by then, if it isn't the full entry. */
+      label: z.string().min(3).optional(),
+      /** Any later step, in plain words. */
+      then: z.string().min(10).optional(),
     }),
+    /** The day entries open, if that's still ahead. */
+    opens: z.strictObject({ date: isoDate, quote, url }).nullable(),
+    conditions: z.array(condition),
     rules: z.strictObject({
       age: rule(ageRule),
       grade: rule(gradeRule),

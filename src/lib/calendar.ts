@@ -39,7 +39,7 @@ export function makeCalendarFile(c: Competition, now: Date): string | null {
       `DTSTAMP:${stamp(now.getTime())}`,
       `DTSTART:${stamp(end - 30 * 60_000)}`,
       `DTEND:${stamp(end)}`,
-      `SUMMARY:${escapeText(`Due: ${c.name}`)}`,
+      `SUMMARY:${escapeText(`${c.deadline.label ?? "Due"}: ${c.name}`)}`,
       `DESCRIPTION:${escapeText(`Read the official rules before you enter: ${c.officialUrl}`)}`,
       `URL:${c.officialUrl}`,
       ...alarm(7),

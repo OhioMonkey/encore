@@ -82,6 +82,10 @@ export function deadlineState(d: Deadline, now: Date): DeadlineState {
   };
 }
 
+/** True until the day entries open. */
+export const notOpenYet = (c: Competition, now: Date) =>
+  !!c.opens && now.getTime() < Date.parse(`${c.opens.date}T00:00:00Z`);
+
 /** "Saturday, January 30, 2027 at 11:59 PM CST", in the contest's own time zone. */
 export function formatDeadline(d: Deadline) {
   if (!d.date) return "Deadline not confirmed";
@@ -99,7 +103,7 @@ export function formatDeadline(d: Deadline) {
     }).format(window.latest);
   const missing = !d.time && !d.timeZone ? "time and time zone" : d.time ? "time zone" : "time";
   const at = d.time ? ` at ${formatClock(d.time)}` : "";
-  return `${formatDate(d.date)}${at} (${missing} not stated)`;
+  return `${formatDate(d.date)}${at} (${missing} not confirmed)`;
 }
 
 /** The same deadline on the student's own clock, or null when that wouldn't help. */

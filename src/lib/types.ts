@@ -31,15 +31,23 @@ export type Answers = {
 /** One rule we checked can pass, fail, or be something we can't confirm. */
 export type CheckResult = "pass" | "fail" | "unknown";
 
-export type RuleName = "deadline" | "age" | "grade" | "country" | "team" | "reuse" | "freshness";
+export type RuleName =
+  "deadline" | "age" | "grade" | "country" | "team" | "reuse" | "condition" | "freshness";
 
 export type Check = {
+  /** Unique within one contest. */
+  id: string;
   rule: RuleName;
   label: string;
   result: CheckResult;
   /** A plain sentence the student can read. */
   message: string;
+  /** Set when the student can settle this with a yes or no. */
+  question?: { ask: string; quote: string };
 };
+
+/** Yes/no answers to a contest's own questions, keyed "contest-id.question-id". */
+export type Confirmed = Record<string, "yes" | "no">;
 
 export type Status = "enter" | "check" | "no";
 

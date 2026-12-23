@@ -22,6 +22,8 @@ export function makeCompetition(change: (c: Competition) => void = () => {}): Co
       timeZone: "America/New_York",
       quote: "Closes Feb 1 at 5 PM ET.",
     },
+    opens: null,
+    conditions: [],
     rules: {
       age: { known: true, quote: "Ages 13 to 18.", min: 13, max: 18, asOf: "2027-02-01" },
       grade: { known: true, quote: "Grades 9 to 12.", allowed: ["9", "10", "11", "12"] },

@@ -1,6 +1,6 @@
-import { deadlineState, deadlineWindow, formatDate, formatDeadline, DAY } from "./deadline";
+import { deadlineState, notOpenYet, deadlineWindow, formatDate, formatDeadline, DAY } from "./deadline";
 import type { Competition } from "./schema";
-import { GRADES, type Answers, type Check, type Verdict } from "./types";
+import { GRADES, type Answers, type Check, type Confirmed, type Verdict } from "./types";
 
 /**
  * Decides who can enter what. Plain code only: no AI is involved here.
@@ -26,9 +26,9 @@ function checkDeadline(c: Competition, now: Date): Outcome {
   if (state === "closed") return fail(`This closed on ${formatDate(c.deadline.date!)}.`);
   if (!c.deadline.date) return unknown("We couldn't confirm the deadline.");
   if (state === "unsure")
-    return unknown(
-      "The official page doesn't give an exact closing time and time zone. Ask, or enter early.",
-    );
+    return unknown("We couldn't confirm the exact minute it closes. Enter at least a day early.");
+  if (notOpenYet(c, now))
+    return pass(`Opens ${formatDate(c.opens!.date)} and closes ${formatDeadline(c.deadline)}.`);
   return pass(`Open until ${formatDeadline(c.deadline)}.`);
 }
 
@@ -63,8 +63,10 @@ function describeAges(min: number | null, max: number | null) {
 
 function checkAge(rule: Rules["age"], c: Competition, a: Answers, now: Date): Outcome {
   if (!rule.known) return unknown(rule.note);
-  const { min, max, asOf } = rule;
-  if (min === null && max === null) return pass("There's no age limit.");
+  const { max, asOf } = rule;
+  const min = rule.minByCountry?.[a.country] ?? rule.min;
+  if (min === null && max === null) return pass("No age limit is listed.");
+  if (rule.notIn?.includes(a.country)) return pass("The age limit doesn't apply in your country.");
 
   let youngest: number;
   let oldest: number;
@@ -91,7 +93,7 @@ function checkAge(rule: Rules["age"], c: Competition, a: Answers, now: Date): Ou
 
 function checkGrade(rule: Rules["grade"], a: Answers): Outcome {
   if (!rule.known) return unknown(rule.note);
-  if (rule.allowed === "any") return pass("Any grade can enter.");
+  if (rule.allowed === "any") return pass("No grade limit is listed.");
   const names = GRADES.filter((g) => rule.allowed.includes(g.id)).map((g) => g.label);
   const list = names.length > 2 ? `${names[0]} to ${names.at(-1)}` : names.join(" or ");
   // Only say "X to Y" when there's no gap in the middle.
@@ -112,6 +114,8 @@ function checkCountry(rule: Rules["country"], a: Answers): Outcome {
   if (!rule.known) return unknown(rule.note);
   const name = countryName(a.country);
   if (rule.except.includes(a.country)) return fail(`It isn't open to your country (${name}).`);
+  if (rule.unsure?.includes(a.country))
+    return unknown(`The rules don't clearly say if your country or territory (${name}) counts. Ask them.`);
   if (rule.allowed === "any") return pass("It's open to students in your country.");
   if (rule.allowed.includes(a.country)) return pass(`It's open to your country (${name}).`);
   return fail(`It's only open to these countries: ${rule.allowed.map(countryName).join(", ")}.`);
@@ -127,6 +131,8 @@ function checkTeam(rule: Rules["team"], a: Answers): Outcome {
         ? "It's for solo entries only."
         : `Teams can have up to ${max} people. You said ${a.teamSize}.`,
     );
+  if (rule.unsureAbove !== undefined && a.teamSize > rule.unsureAbove)
+    return unknown("The page only talks about one person entering. Ask if a team can.");
   return pass(a.teamSize === 1 ? "You can enter solo." : `A team of ${a.teamSize} is fine.`);
 }
 
@@ -159,13 +165,35 @@ function checkFreshness(c: Competition, now: Date): Outcome {
   return pass(`We read these rules on ${formatDate(c.lastChecked)}.`);
 }
 
-export function judge(c: Competition, a: Answers, now: Date): Verdict {
+/** The contest's own questions. No answer yet means unknown, so it can't turn into "You can enter". */
+function checkConditions(c: Competition, a: Answers, confirmed: Confirmed): Check[] {
+  return c.conditions
+    .filter((q) => !q.onlyIfEnteredBefore || a.enteredBefore !== "no")
+    .map((q) => {
+      const said = confirmed[`${c.id}.${q.id}`];
+      const outcome =
+        said === "yes"
+          ? pass("You said yes.")
+          : said === "no"
+            ? fail("You said no.")
+            : unknown("Only you can answer this.");
+      return {
+        id: q.id,
+        rule: "condition",
+        label: q.ask,
+        question: { ask: q.ask, quote: q.quote },
+        ...outcome,
+      };
+    });
+}
+
+export function judge(c: Competition, a: Answers, now: Date, confirmed: Confirmed = {}): Verdict {
   const { age, grade, country, team, reuse } = c.rules;
   const ageLimited = age.known && (age.min !== null || age.max !== null);
   const gradeLimited = grade.known && grade.allowed !== "any";
   const countryLimited = country.known && (country.allowed !== "any" || country.except.length > 0);
 
-  const checks: Check[] = [
+  const basics: Omit<Check, "id">[] = [
     { rule: "deadline", label: "Deadline", ...checkDeadline(c, now) },
     { rule: "age", label: "Age", ...forWholeTeam(checkAge(age, c, a, now), ageLimited, a) },
     { rule: "grade", label: "Grade", ...forWholeTeam(checkGrade(grade, a), gradeLimited, a) },
@@ -174,6 +202,7 @@ export function judge(c: Competition, a: Answers, now: Date): Verdict {
     { rule: "reuse", label: "Reusing work", ...checkReuse(reuse, a) },
     { rule: "freshness", label: "Last checked", ...checkFreshness(c, now) },
   ];
+  const checks: Check[] = [...basics.map((k) => ({ id: k.rule, ...k })), ...checkConditions(c, a, confirmed)];
 
   const status = checks.some((k) => k.result === "fail")
     ? "no"
@@ -184,19 +213,23 @@ export function judge(c: Competition, a: Answers, now: Date): Verdict {
   return { status, closingSoon: status !== "no" && deadlineState(c.deadline, now).closingSoon, checks };
 }
 
-/** The most useful official quote to show: the first rule that isn't settled, or else the deadline. */
+/** The most useful official quote to show: the first rule that fails or isn't settled. */
 export function pickQuote(c: Competition, verdict: Verdict | null): string | null {
-  const quoteFor = (rule: Check["rule"]) => {
-    if (rule === "freshness") return null;
+  const quoteFor = (rule: "deadline" | keyof Rules) => {
     if (rule === "deadline") return c.deadline.quote;
     const r = c.rules[rule];
     return r.known ? r.quote : null;
   };
-  const order = [
-    ...(verdict?.checks.filter((k) => k.result === "fail") ?? []),
-    ...(verdict?.checks.filter((k) => k.result === "unknown") ?? []),
-  ].map((k) => k.rule);
-  for (const rule of [...order, "reuse", "age", "grade", "country", "team", "deadline"] as const) {
+  const checks = verdict?.checks ?? [];
+  for (const k of [
+    ...checks.filter((k) => k.result === "fail"),
+    ...checks.filter((k) => k.result === "unknown"),
+  ]) {
+    if (k.rule === "freshness") continue;
+    const found = k.rule === "condition" ? k.question!.quote : quoteFor(k.rule);
+    if (found) return found;
+  }
+  for (const rule of ["reuse", "age", "grade", "country", "team", "deadline"] as const) {
     const found = quoteFor(rule);
     if (found) return found;
   }

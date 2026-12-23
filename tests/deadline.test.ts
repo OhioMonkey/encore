@@ -63,7 +63,7 @@ describe("unknown deadlines", () => {
     expect(deadlineState(noZone, at("2027-02-02T04:59:00Z")).state).toBe("unsure");
     expect(deadlineState(noZone, at("2027-02-02T05:00:00Z")).state).toBe("closed");
     expect(formatDeadline(noZone)).toBe(
-      "Feb 1, 2027 at 5:00 PM (time zone not stated)".replace(" PM", " PM"),
+      "Feb 1, 2027 at 5:00 PM (time zone not confirmed)".replace(" PM", " PM"),
     );
   });
 
