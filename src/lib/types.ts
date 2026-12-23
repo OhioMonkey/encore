@@ -1,0 +1,50 @@
+/** Every grade a student can pick, in order. */
+export const GRADES = [
+  { id: "6", label: "6th grade" },
+  { id: "7", label: "7th grade" },
+  { id: "8", label: "8th grade" },
+  { id: "9", label: "9th grade" },
+  { id: "10", label: "10th grade" },
+  { id: "11", label: "11th grade" },
+  { id: "12", label: "12th grade" },
+  { id: "college", label: "College or university" },
+  { id: "none", label: "Not in school right now" },
+] as const;
+
+export type Grade = (typeof GRADES)[number]["id"];
+export type YesNoUnsure = "yes" | "no" | "unsure";
+
+/** What the student tells us on the questions page. */
+export type Answers = {
+  age: number;
+  /** "unsure" is for students whose school doesn't use US grades. */
+  grade: Grade | "unsure";
+  /** Two-letter country code, for example "US". */
+  country: string;
+  /** 1 means solo. */
+  teamSize: number;
+  /** Do all teammates share the student's age, grade and country? Ignored when solo. */
+  teammatesMatch: YesNoUnsure;
+  enteredBefore: YesNoUnsure;
+};
+
+/** One rule we checked can pass, fail, or be something we can't confirm. */
+export type CheckResult = "pass" | "fail" | "unknown";
+
+export type RuleName = "deadline" | "age" | "grade" | "country" | "team" | "reuse" | "freshness";
+
+export type Check = {
+  rule: RuleName;
+  label: string;
+  result: CheckResult;
+  /** A plain sentence the student can read. */
+  message: string;
+};
+
+export type Status = "enter" | "check" | "no";
+
+export type Verdict = {
+  status: Status;
+  closingSoon: boolean;
+  checks: Check[];
+};

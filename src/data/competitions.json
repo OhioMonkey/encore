@@ -1,0 +1,419 @@
+[
+  {
+    "sample": true,
+    "lastChecked": "2026-12-22",
+    "id": "sample-community-app-cup",
+    "name": "Sample: Community App Cup",
+    "organizer": "Made-up organizer A",
+    "kind": "competition",
+    "summary": "A made-up contest for apps and websites that help a school, neighborhood or local group.",
+    "prize": "Pretend prize: $500",
+    "topics": [
+      {
+        "name": "apps and websites",
+        "keywords": [
+          "app",
+          "website",
+          "web",
+          "code",
+          "software",
+          "javascript",
+          "python"
+        ]
+      },
+      {
+        "name": "community",
+        "keywords": [
+          "community",
+          "neighborhood",
+          "neighbor",
+          "volunteer",
+          "local",
+          "club",
+          "food bank"
+        ]
+      },
+      {
+        "name": "student life",
+        "keywords": [
+          "student",
+          "school",
+          "classmates",
+          "homework",
+          "lunch",
+          "tutoring"
+        ]
+      }
+    ],
+    "officialUrl": "https://example.com/community-app-cup",
+    "deadline": {
+      "date": "2027-01-30",
+      "time": "23:59",
+      "timeZone": "America/Chicago",
+      "quote": "Fake rule: Submit by January 30, 2027 at 11:59 PM Central."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Fake rule: Entrants must be 13 to 18 on the deadline.",
+        "min": 13,
+        "max": 18,
+        "asOf": "2027-01-30"
+      },
+      "grade": {
+        "known": true,
+        "quote": "Fake rule: Open to grades 6 through 12.",
+        "allowed": [
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      "country": {
+        "known": true,
+        "quote": "Fake rule: Students in any country may enter.",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Fake rule: Enter alone or with up to 4 people.",
+        "min": 1,
+        "max": 4
+      },
+      "reuse": {
+        "known": true,
+        "quote": "Fake rule: Existing projects are welcome, even if entered elsewhere.",
+        "existingProject": "yes",
+        "enteredBefore": "yes"
+      }
+    }
+  },
+  {
+    "sample": true,
+    "lastChecked": "2026-12-22",
+    "id": "sample-green-ideas-scholarship",
+    "name": "Sample: Green Ideas Scholarship",
+    "organizer": "Made-up organizer B",
+    "kind": "scholarship",
+    "summary": "A made-up scholarship for students whose project saves energy, cuts waste or protects nature.",
+    "prize": "Pretend award: $1,000",
+    "topics": [
+      {
+        "name": "environment",
+        "keywords": [
+          "environment",
+          "climate",
+          "recycle",
+          "recycling",
+          "waste",
+          "energy",
+          "solar",
+          "garden",
+          "water",
+          "nature",
+          "plants",
+          "pollution"
+        ]
+      },
+      {
+        "name": "science",
+        "keywords": [
+          "science",
+          "experiment",
+          "sensor",
+          "data",
+          "research"
+        ]
+      }
+    ],
+    "officialUrl": "https://example.com/green-ideas-scholarship",
+    "deadline": {
+      "date": "2027-01-03",
+      "time": "17:00",
+      "timeZone": "America/New_York",
+      "quote": "Fake rule: Applications close January 3, 2027 at 5 PM Eastern."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Fake rule: There is no age limit.",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Fake rule: For high school students in grades 9 to 12.",
+        "allowed": [
+          "9",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      "country": {
+        "known": true,
+        "quote": "Fake rule: You must live in the United States.",
+        "allowed": [
+          "US"
+        ],
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Fake rule: Individual applicants only.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": {
+        "known": true,
+        "quote": "Fake rule: You may describe a project you have already finished.",
+        "existingProject": "yes",
+        "enteredBefore": "yes"
+      }
+    }
+  },
+  {
+    "sample": true,
+    "lastChecked": "2026-12-22",
+    "id": "sample-young-makers-fair",
+    "name": "Sample: Young Makers Fair",
+    "organizer": "Made-up organizer C",
+    "kind": "competition",
+    "summary": "A made-up online fair for robots, gadgets, crafts and anything else you built with your hands.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "hardware",
+        "keywords": [
+          "robot",
+          "robotics",
+          "arduino",
+          "sensor",
+          "3d print",
+          "3d printed",
+          "circuit",
+          "machine",
+          "hardware",
+          "device"
+        ]
+      },
+      {
+        "name": "making things",
+        "keywords": [
+          "built",
+          "wood",
+          "craft",
+          "sew",
+          "prototype",
+          "invention",
+          "design"
+        ]
+      }
+    ],
+    "officialUrl": "https://example.com/young-makers-fair",
+    "deadline": {
+      "date": "2027-02-28",
+      "time": null,
+      "timeZone": null,
+      "quote": "Fake rule: Entries are due February 28, 2027."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Fake rule: Makers must be 13 or older.",
+        "min": 13,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Fake rule: All grade levels are welcome.",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "Fake rule: Open worldwide.",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Fake rule: Teams may have up to 6 makers.",
+        "min": 1,
+        "max": 6
+      },
+      "reuse": {
+        "known": false,
+        "note": "The page doesn't say if a project that was entered elsewhere can enter."
+      }
+    }
+  },
+  {
+    "sample": true,
+    "lastChecked": "2026-12-22",
+    "id": "sample-story-and-media-prize",
+    "name": "Sample: Story and Media Prize",
+    "organizer": "Made-up organizer D",
+    "kind": "competition",
+    "summary": "A made-up prize for films, podcasts, photos, games and writing by students.",
+    "prize": "Pretend prize: $250",
+    "topics": [
+      {
+        "name": "film and audio",
+        "keywords": [
+          "film",
+          "video",
+          "podcast",
+          "music",
+          "song",
+          "documentary",
+          "animation"
+        ]
+      },
+      {
+        "name": "writing",
+        "keywords": [
+          "story",
+          "essay",
+          "poem",
+          "writing",
+          "book",
+          "novel",
+          "article"
+        ]
+      },
+      {
+        "name": "art and games",
+        "keywords": [
+          "game",
+          "art",
+          "photo",
+          "photography",
+          "drawing",
+          "comic"
+        ]
+      }
+    ],
+    "officialUrl": "https://example.com/story-and-media-prize",
+    "deadline": {
+      "date": "2027-03-15",
+      "time": "12:00",
+      "timeZone": "Europe/London",
+      "quote": "Fake rule: The prize closes at noon UK time on March 15, 2027."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Fake rule: Open to students aged 14 to 19.",
+        "min": 14,
+        "max": 19,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Fake rule: You do not need to be in a certain grade.",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "Fake rule: Open to the US, Canada, the UK and Ireland.",
+        "allowed": [
+          "US",
+          "CA",
+          "GB",
+          "IE"
+        ],
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Fake rule: Work alone or in a pair.",
+        "min": 1,
+        "max": 2
+      },
+      "reuse": {
+        "known": true,
+        "quote": "Fake rule: Work that has won or entered another prize cannot be submitted.",
+        "existingProject": "yes",
+        "enteredBefore": "no"
+      }
+    }
+  },
+  {
+    "sample": true,
+    "lastChecked": "2026-12-22",
+    "id": "sample-weekend-build-sprint",
+    "name": "Sample: Weekend Build Sprint",
+    "organizer": "Made-up organizer E",
+    "kind": "competition",
+    "summary": "A made-up weekend hackathon where every project has to be started from zero.",
+    "prize": "Pretend prize: $300",
+    "topics": [
+      {
+        "name": "coding",
+        "keywords": [
+          "code",
+          "app",
+          "website",
+          "software",
+          "python",
+          "javascript",
+          "ai",
+          "hackathon"
+        ]
+      },
+      {
+        "name": "games",
+        "keywords": [
+          "game",
+          "roblox",
+          "unity"
+        ]
+      }
+    ],
+    "officialUrl": "https://example.com/weekend-build-sprint",
+    "deadline": {
+      "date": "2027-02-14",
+      "time": "18:00",
+      "timeZone": "America/Los_Angeles",
+      "quote": "Fake rule: Building stops February 14, 2027 at 6 PM Pacific."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Fake rule: Builders must be 13 to 22.",
+        "min": 13,
+        "max": 22,
+        "asOf": null
+      },
+      "grade": {
+        "known": false,
+        "note": "The page doesn't say which grades can enter."
+      },
+      "country": {
+        "known": true,
+        "quote": "Fake rule: Open to all countries.",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Fake rule: Teams of 1 to 4.",
+        "min": 1,
+        "max": 4
+      },
+      "reuse": {
+        "known": true,
+        "quote": "Fake rule: All work must be created during the weekend.",
+        "existingProject": "no",
+        "enteredBefore": "no"
+      }
+    }
+  }
+]

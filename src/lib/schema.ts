@@ -1,0 +1,160 @@
+import { z } from "zod";
+import { GRADES } from "./types";
+
+/**
+ * The shape of one entry in src/data/competitions.json, and the checks that
+ * stop a badly researched entry from reaching the site.
+ */
+
+const gradeIds = GRADES.map((g) => g.id) as [string, ...string[]];
+
+function isRealDate(value: string) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
+function isTimeZone(value: string) {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: value });
+    return value.includes("/") || value === "UTC";
+  } catch {
+    return false;
+  }
+}
+
+const isoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Use the form 2027-01-31")
+  .refine(isRealDate, "That date does not exist");
+
+/** The exact words from the official page. */
+const quote = z.string().trim().min(8, "Copy the rule's exact words").max(300, "Keep the quote short");
+
+/** Used for any rule the official page doesn't settle. */
+const unknownRule = z.strictObject({ known: z.literal(false), note: z.string().trim().min(5) });
+
+const ageRule = z.strictObject({
+  known: z.literal(true),
+  quote,
+  min: z.number().int().nullable(),
+  max: z.number().int().nullable(),
+  /** The day your age is measured. null means the official page doesn't say. */
+  asOf: isoDate.nullable(),
+});
+
+const gradeRule = z.strictObject({
+  known: z.literal(true),
+  quote,
+  allowed: z.union([z.literal("any"), z.array(z.enum(gradeIds)).min(1)]),
+});
+
+const countryRule = z.strictObject({
+  known: z.literal(true),
+  quote,
+  allowed: z.union([z.literal("any"), z.array(z.string().regex(/^[A-Z]{2}$/)).min(1)]),
+  except: z.array(z.string().regex(/^[A-Z]{2}$/)),
+});
+
+const teamRule = z.strictObject({
+  known: z.literal(true),
+  quote,
+  min: z.number().int().min(1),
+  max: z.number().int().min(1).nullable(),
+});
+
+const reuseRule = z.strictObject({
+  known: z.literal(true),
+  quote,
+  /** Can you enter something you had already made? */
+  existingProject: z.enum(["yes", "no", "unknown"]),
+  /** Can you enter something that was already in another competition? */
+  enteredBefore: z.enum(["yes", "no", "unknown"]),
+});
+
+const rule = <T extends z.ZodObject>(known: T) => z.discriminatedUnion("known", [known, unknownRule]);
+
+export const competitionSchema = z
+  .strictObject({
+    id: z.string().regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers and dashes"),
+    /** true for made-up entries that only exist to build the screens. */
+    sample: z.boolean(),
+    name: z.string().trim().min(3),
+    organizer: z.string().trim().min(2),
+    kind: z.enum(["competition", "scholarship"]),
+    summary: z.string().trim().min(20),
+    prize: z.string().trim().min(2).nullable(),
+    topics: z
+      .array(z.strictObject({ name: z.string().min(2), keywords: z.array(z.string().min(2)).min(1) }))
+      .min(1),
+    officialUrl: z.url({ protocol: /^https$/, error: "An official https link is required" }),
+    /** The day a person last read the official page. */
+    lastChecked: isoDate,
+    deadline: z.strictObject({
+      date: isoDate.nullable(),
+      time: z
+        .string()
+        .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use 24-hour time, for example 23:59")
+        .nullable(),
+      timeZone: z.string().refine(isTimeZone, "Use a name like America/New_York").nullable(),
+      quote: quote.nullable(),
+    }),
+    rules: z.strictObject({
+      age: rule(ageRule),
+      grade: rule(gradeRule),
+      country: rule(countryRule),
+      team: rule(teamRule),
+      reuse: rule(reuseRule),
+    }),
+  })
+  .superRefine((entry, ctx) => {
+    const fail = (path: (string | number)[], message: string) =>
+      ctx.addIssue({ code: "custom", path, message });
+
+    const host = URL.canParse(entry.officialUrl) ? new URL(entry.officialUrl).hostname : "";
+    const isPlaceholder = /(^|\.)example\.(com|org|net)$|\.(test|invalid|example)$|^localhost$/.test(host);
+
+    if (entry.sample) {
+      // Fake entries have to look fake, so nobody mistakes one for a real contest.
+      if (!isPlaceholder) fail(["officialUrl"], "A sample must link to example.com");
+      if (!entry.name.startsWith("Sample:")) fail(["name"], 'A sample\'s name must start with "Sample:"');
+    } else {
+      if (isPlaceholder) fail(["officialUrl"], "A real entry needs its real official link");
+      if (/sample|fake/i.test(entry.name)) fail(["name"], "A real entry can't be named like a sample");
+      const quotes = Object.values(entry.rules).filter((r) => r.known);
+      if (quotes.length === 0) fail(["rules"], "A real entry needs at least one quoted rule");
+    }
+
+    if (entry.deadline.date && !entry.deadline.quote)
+      fail(["deadline", "quote"], "Quote the words that give the deadline");
+
+    const { age, team } = entry.rules;
+    if (age.known && age.min !== null && age.max !== null && age.min > age.max)
+      fail(["rules", "age"], "The lowest age is above the highest age");
+    if (team.known && team.max !== null && team.min > team.max)
+      fail(["rules", "team"], "The smallest team is above the largest team");
+  });
+
+export type Competition = z.infer<typeof competitionSchema>;
+
+/** Checks the whole file. Returns readable problems, or an empty list when it's fine. */
+export function findDataProblems(data: unknown, now: Date): string[] {
+  if (!Array.isArray(data)) return ["The file must hold a list of competitions."];
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  // Tomorrow in UTC, because "today" may already have started in another time zone.
+  const latestCheck = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+  data.forEach((entry, index) => {
+    const name = typeof entry?.id === "string" ? entry.id : `entry ${index + 1}`;
+    const result = competitionSchema.safeParse(entry);
+    if (!result.success) {
+      for (const issue of result.error.issues)
+        problems.push(`${name}: ${issue.path.join(".") || "entry"}: ${issue.message}`);
+      return;
+    }
+    if (seen.has(name)) problems.push(`${name}: this id is used twice`);
+    seen.add(name);
+    if (result.data.lastChecked > latestCheck) problems.push(`${name}: lastChecked is in the future`);
+  });
+  return problems;
+}
