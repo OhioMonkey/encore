@@ -1,0 +1,91 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CalendarButton, CompareButton, SaveButton, ShareButton } from "@/components/actions";
+import { SampleBadge } from "@/components/badges";
+import { CompareTray } from "@/components/compare-tray";
+import { DeadlineText, OfficialLink } from "@/components/match-card";
+import { RuleList } from "@/components/rule-list";
+import { competitions, getCompetition } from "@/lib/competitions";
+import { formatDate } from "@/lib/deadline";
+
+type Props = { params: Promise<{ id: string }> };
+
+export const generateStaticParams = () => competitions.map((c) => ({ id: c.id }));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const c = getCompetition((await params).id);
+  return c ? { title: c.name, description: c.summary } : {};
+}
+
+const RULE_NAMES = {
+  age: "Age",
+  grade: "Grade",
+  country: "Country",
+  team: "Team size",
+  reuse: "Reusing work",
+} as const;
+
+export default async function CompetitionPage({ params }: Props) {
+  const c = getCompetition((await params).id);
+  if (!c) notFound();
+  return (
+    <div className="mx-auto max-w-3xl">
+      <Link href="/browse" className="link inline-flex min-h-11 items-center">
+        Browse everything
+      </Link>
+      <div className="mb-2 mt-2">{c.sample && <SampleBadge />}</div>
+      <h1>{c.name}</h1>
+      <p className="mt-2 text-soft">
+        {c.kind === "scholarship" ? "Scholarship" : "Competition"} by {c.organizer}
+        {c.prize && ` · ${c.prize}`}
+      </p>
+      <p className="mt-4 text-lg">{c.summary}</p>
+      <p className="mt-4">
+        <span className="block text-sm font-semibold text-soft">Deadline</span>
+        <DeadlineText c={c} />
+      </p>
+      <div className="mt-5 flex flex-wrap gap-2">
+        <OfficialLink c={c} />
+        <SaveButton c={c} />
+        <CalendarButton c={c} />
+        <CompareButton c={c} />
+        <ShareButton c={c} />
+      </div>
+
+      <section aria-labelledby="you" className="card mt-8 p-4 sm:p-6">
+        <h2 id="you" className="mb-3">
+          Can you enter?
+        </h2>
+        <RuleList c={c} />
+      </section>
+
+      <section aria-labelledby="rules" className="card mt-4 p-4 sm:p-6">
+        <h2 id="rules" className="mb-3">
+          What the rules say
+        </h2>
+        <dl className="grid gap-4">
+          {c.deadline.quote && (
+            <div>
+              <dt className="font-semibold">Deadline</dt>
+              <dd>
+                <q>{c.deadline.quote}</q>
+              </dd>
+            </div>
+          )}
+          {Object.entries(RULE_NAMES).map(([key, name]) => {
+            const rule = c.rules[key as keyof typeof RULE_NAMES];
+            return (
+              <div key={key}>
+                <dt className="font-semibold">{name}</dt>
+                <dd>{rule.known ? <q>{rule.quote}</q> : <>Not confirmed. {rule.note}</>}</dd>
+              </div>
+            );
+          })}
+        </dl>
+        <p className="mt-4 text-sm text-soft">Rules last checked {formatDate(c.lastChecked)}</p>
+      </section>
+      <CompareTray />
+    </div>
+  );
+}
