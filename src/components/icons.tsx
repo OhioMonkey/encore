@@ -1,5 +1,6 @@
 /** Small line icons. They always sit beside text, so screen readers skip them. */
 const paths = {
+  chat: "M4 5h16v11H11l-4 4v-4H4z",
   check: "M5 12.5l4.5 4.5L19 7.5",
   question: "M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.01",
   clock: "M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",

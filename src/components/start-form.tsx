@@ -13,7 +13,6 @@ import {
 import { competitions } from "@/lib/competitions";
 import { MAX_DESCRIPTION } from "@/lib/ranking";
 import { INTERESTS, type Interest } from "@/lib/types";
-import { Icon } from "./icons";
 
 const EXAMPLES: { picked: Interest[]; project: string }[] = [
   { picked: ["writing", "civics"], project: "" },
@@ -70,24 +69,24 @@ export function StartForm({ aiOn }: { aiOn: boolean }) {
   return (
     <>
       {hasResults && (
-        <p className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-cyan bg-card p-3 pl-4">
+        <p className="mb-4 flex flex-wrap items-center justify-between gap-3 card p-3 pl-4">
           <span className="font-semibold">Your matches are ready.</span>
           <Link href="/results" className="btn btn-main">
             See my matches
           </Link>
         </p>
       )}
-      <form onSubmit={submit} noValidate className="card p-4 sm:p-6">
+      <form onSubmit={submit} noValidate>
         <fieldset aria-describedby={error ? "interests-error" : "interests-hint"}>
-          <legend className="font-head text-xl font-bold">What are you into?</legend>
+          <legend className="text-lg font-semibold">What are you into?</legend>
           <p id="interests-hint" className="mt-1 text-soft">
             Pick as many as you like.
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="mt-4 flex flex-wrap gap-2">
             {INTERESTS.map((i, n) => (
               <label
                 key={i.id}
-                className={`btn relative min-h-24 flex-col text-pretty has-checked:border-cyan has-checked:bg-quiet has-checked:text-cyan has-checked:shadow-[inset_0_0_0_1px_var(--color-cyan)] has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-cyan ${n === INTERESTS.length - 1 ? "max-sm:col-span-2" : ""}`}
+                className="btn relative px-3.5 has-checked:border-ink has-checked:bg-ink has-checked:text-page has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-cyan"
               >
                 <input
                   ref={n === 0 ? first : undefined}
@@ -96,15 +95,7 @@ export function StartForm({ aiOn }: { aiOn: boolean }) {
                   checked={picked.includes(i.id)}
                   onChange={() => toggle(i.id)}
                 />
-                <span className="[&>svg]:size-7">
-                  <Icon name={i.id === "college" ? "grant" : i.id} />
-                </span>
                 {i.label}
-                {picked.includes(i.id) && (
-                  <span className="absolute right-2 top-2">
-                    <Icon name="check" />
-                  </span>
-                )}
               </label>
             ))}
           </div>
@@ -116,11 +107,11 @@ export function StartForm({ aiOn }: { aiOn: boolean }) {
         </fieldset>
 
         <details
-          className="mt-5 rounded-input border border-line/40 p-3"
+          className="mt-6 border-y border-line/30 py-2.5"
           open={open || text !== ""}
           onToggle={(e) => setOpen(e.currentTarget.open)}
         >
-          <summary className="min-h-8 font-semibold">Already made something? Add it (optional)</summary>
+          <summary className="min-h-8 font-semibold">Already made something? Add it</summary>
           <label htmlFor="project" className="mt-2 block font-semibold">
             What did you make?
           </label>
@@ -157,15 +148,15 @@ export function StartForm({ aiOn }: { aiOn: boolean }) {
           )}
         </details>
 
-        <button type="button" className="link mt-4 min-h-11" onClick={tryExample}>
-          {example === 0 ? "Try an example" : "Try another example"}
-        </button>
         {/* Stays in reach on phones once something's picked. */}
         <div
-          className={`-mx-4 -mb-4 mt-2 flex items-center gap-4 rounded-b-card bg-card p-4 sm:static sm:m-0 sm:p-0 sm:pt-2 ${picked.length > 0 ? "sticky bottom-14 z-10 max-sm:border-t max-sm:border-line/40" : ""}`}
+          className={`-mx-4 mt-3 flex items-center gap-4 bg-page px-4 py-3 sm:static sm:mx-0 sm:px-0 ${picked.length > 0 ? "sticky bottom-14 z-10" : ""}`}
         >
-          <button className="btn btn-main min-h-12 flex-1 text-lg sm:flex-none sm:px-10">Next</button>
-          <p role="status" className="font-semibold text-soft empty:hidden">
+          <button className="btn btn-main px-8 max-sm:flex-1">Next</button>
+          <button type="button" className="link min-h-11 text-soft" onClick={tryExample}>
+            {example === 0 ? "Try an example" : "Try another example"}
+          </button>
+          <p role="status" className="sr-only">
             {picked.length > 0 && `${picked.length} picked`}
           </p>
         </div>

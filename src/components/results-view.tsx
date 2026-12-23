@@ -284,9 +284,9 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
 
       <h2 className="sr-only">Matches</h2>
       {shown.length > 0 ? (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="card rows">
           {shown.slice(0, limit).map((m) => (
-            <li key={m.c.id} className="grid">
+            <li key={m.c.id}>
               <MatchCard c={m.c} verdict={m.verdict} fit={m.fit} />
             </li>
           ))}

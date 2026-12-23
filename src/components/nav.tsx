@@ -31,9 +31,11 @@ export function Nav() {
               <Link
                 href={l.href === "/" && hasResults ? "/results" : l.href}
                 aria-current={here ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center text-sm font-semibold hover:bg-quiet sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-btn sm:px-3 sm:text-base ${here ? "text-ink underline decoration-amber decoration-4 underline-offset-4" : "text-soft"}`}
+                className={`flex min-h-14 flex-col items-center justify-center text-xs font-medium hover:bg-quiet sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-btn sm:px-3 sm:text-[0.95rem] ${here ? "text-ink sm:underline sm:decoration-amber sm:decoration-2 sm:underline-offset-8" : "text-soft"}`}
               >
-                <Icon name={l.icon} />
+                <span className={`sm:hidden ${here ? "text-amber" : ""}`}>
+                  <Icon name={l.icon} />
+                </span>
                 <span>
                   {l.label}
                   {l.href === "/saved" && saved > 0 && ` (${saved})`}

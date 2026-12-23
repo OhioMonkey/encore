@@ -251,9 +251,9 @@ function Group(p: { id: string; title: string; about: string; matches: Match[] }
       {p.matches.length === 0 ? (
         <p className="panel">Nothing here fits right now. Check the plan-for-later list below.</p>
       ) : (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="card rows">
           {p.matches.slice(0, limit).map((m) => (
-            <li key={m.c.id} className="grid">
+            <li key={m.c.id}>
               <MatchCard {...m} />
             </li>
           ))}
@@ -279,7 +279,7 @@ function Wins({ wins }: { wins: Win[] }) {
     <ul className="grid gap-4">
       {AREAS.filter((a) => wins.some((w) => w.area === a.id)).map((a) => (
         <li key={a.id}>
-          <h3 className="text-cyan">{a.label}</h3>
+          <h3>{a.label}</h3>
           <ul>
             {wins
               .filter((w) => w.area === a.id)
@@ -308,13 +308,16 @@ function Interests() {
   const picked = interestsStore.use();
   return (
     <fieldset>
-      <legend className="mb-2 font-head text-lg font-bold">What you&apos;re into</legend>
+      <legend className="mb-2 text-lg font-semibold">What you&apos;re into</legend>
       <div className="flex flex-wrap gap-2">
         {INTERESTS.map((i) => (
-          <label key={i.id} className="btn has-checked:border-cyan has-checked:bg-quiet">
+          <label
+            key={i.id}
+            className="btn relative px-3.5 has-checked:border-ink has-checked:bg-ink has-checked:text-page has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-cyan"
+          >
             <input
               type="checkbox"
-              className="size-4 accent-cyan"
+              className="absolute inset-0 cursor-pointer opacity-0"
               checked={picked.includes(i.id)}
               onChange={(e) =>
                 interestsStore.write(

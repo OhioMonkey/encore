@@ -13,7 +13,7 @@ export function FilterChips({
     <ul aria-label="Filters that are on" className="no-print mb-3 flex flex-wrap items-center gap-2">
       {on.map((f) => (
         <li key={f.text}>
-          <button className="btn rounded-full border-cyan px-3 text-cyan" onClick={f.off}>
+          <button className="btn px-3" onClick={f.off}>
             <span className="sr-only">Remove filter: </span>
             {f.text}
             <Icon name="cross" />

@@ -9,7 +9,7 @@ import { Toaster } from "@/components/toast";
 import { aiIsOn } from "@/lib/ai-rank";
 import "./globals.css";
 
-const headline = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["600", "700"] });
+const headline = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: "600" });
 const body = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -31,7 +31,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-3">
-          <Link href="/" className="flex min-h-11 items-center gap-2.5 font-head text-2xl font-semibold">
+          <Link
+            href="/"
+            className="flex min-h-11 items-center gap-2.5 font-logo text-xl font-semibold tracking-tight"
+          >
             <Logo />
             encore
           </Link>

@@ -104,7 +104,7 @@ export function Questions(p: { hasProject: boolean; grade?: Grade | null; onDone
     <button
       key={text}
       type="button"
-      className={`btn min-h-14 text-lg ${wide ? "col-span-full" : ""}`}
+      className={`btn min-h-12 ${wide ? "col-span-full" : ""}`}
       aria-pressed={on}
       onClick={pick}
     >
@@ -119,16 +119,22 @@ export function Questions(p: { hasProject: boolean; grade?: Grade | null; onDone
 
   return (
     <div>
-      <p className="text-sm font-semibold text-cyan">
+      <p className="text-sm text-soft">
         Question {at + 1} of {steps.length}
       </p>
-      <h1 id="question" tabIndex={-1} className="mb-5 mt-1">
+      <div aria-hidden="true" className="mb-8 mt-2 h-0.5 bg-quiet">
+        <div
+          className="h-full bg-ink transition-[width]"
+          style={{ width: `${((at + 1) / steps.length) * 100}%` }}
+        />
+      </div>
+      <h1 id="question" tabIndex={-1} className="mb-5 text-2xl">
         {TITLES[step]}
       </h1>
 
       {step === "age" && (
         <>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-2">
             {[13, 14, 15, 16, 17, 18].map((n) =>
               tile(String(n), draft.age === n && !older, () => {
                 setOlder(false);
@@ -136,7 +142,7 @@ export function Questions(p: { hasProject: boolean; grade?: Grade | null; onDone
               }),
             )}
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="mt-2 grid grid-cols-2 gap-2">
             {tile("12 or younger", false, () => {
               setOlder(false);
               setError("Encore is for students 13 and older. Come back when you're 13.");
@@ -166,7 +172,7 @@ export function Questions(p: { hasProject: boolean; grade?: Grade | null; onDone
               Your graduation year says {GRADES.find((g) => g.id === p.grade)?.label}. Tap the right one.
             </p>
           )}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2">
             {GRADES.map((g) =>
               tile(g.label, draft.grade === g.id, () => answer({ grade: g.id }), g.id === "none"),
             )}
@@ -185,7 +191,7 @@ export function Questions(p: { hasProject: boolean; grade?: Grade | null; onDone
       )}
 
       {step === "solo" && (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2">
           {tile("Solo", draft.solo === true, () => answer({ solo: true }))}
           {tile("Team", draft.solo === false, () => answer({ solo: false }))}
         </div>
@@ -272,14 +278,14 @@ function NumberAnswer(p: {
         input.current?.focus();
       }}
     >
-      <label htmlFor="number" className="mb-1.5 block text-lg font-semibold">
+      <label htmlFor="number" className="mb-1.5 block font-semibold">
         {p.label}
       </label>
       <div className="flex gap-3">
         <input
           ref={input}
           id="number"
-          className="input max-w-28 text-lg"
+          className="input max-w-28"
           inputMode="numeric"
           autoComplete="off"
           maxLength={2}
@@ -318,7 +324,7 @@ function CountryAnswer(p: {
           if (other) p.onAnswer(other);
         }}
       >
-        <label htmlFor="country" className="mb-1.5 block text-lg font-semibold">
+        <label htmlFor="country" className="mb-1.5 block font-semibold">
           Somewhere else
         </label>
         <div className="flex gap-3">

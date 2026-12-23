@@ -61,50 +61,54 @@ export function OfficialLink({ c, main = false }: { c: Competition; main?: boole
   );
 }
 
-/** Short on purpose: what it is, when it closes and what to do next. The rest is one tap away. */
+/** One row in a list. Short on purpose: what it is, when it closes and what to do next. The rest is one tap away. */
 export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdict; fit?: Fit }) {
   const quote = pickQuote(c, verdict ?? null);
   const open = verdict?.checks.filter((k) => k.result === "unknown" && !k.question) ?? [];
   const now = useNow();
   const closing = verdict ? verdict.closingSoon : !!now && deadlineState(c.deadline, now).closingSoon;
   return (
-    <article className="card flex flex-col gap-3 p-4 sm:p-5" aria-labelledby={`${c.id}-name`}>
-      <div className="flex items-start justify-between gap-3">
+    <article className="grid gap-3 px-4 py-4 sm:px-5" aria-labelledby={`${c.id}-name`}>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 md:grid-cols-[minmax(0,1fr)_15rem_auto]">
         <div className="min-w-0">
-          <div className="mb-2 flex flex-wrap gap-2 empty:hidden">
+          <h3 id={`${c.id}-name`} className="text-lg">
+            <Link href={`/browse/${c.id}`} className="hover:underline">
+              {c.name}
+            </Link>
+          </h3>
+          <p className="text-soft">
+            {KINDS[c.kind].one}
+            {c.prize && (
+              <>
+                {" · "}
+                <span className="font-medium text-ink">{c.prize}</span>
+              </>
+            )}
+          </p>
+        </div>
+        <div className="text-sm max-md:order-1 max-md:col-span-2 md:row-span-2">
+          <div className="mb-0.5 flex flex-wrap gap-x-4 gap-y-0.5 empty:hidden">
             {verdict && <StatusBadge status={verdict.status} />}
             {closing && <ClosingSoonBadge />}
             {c.opens && now && notOpenYet(c, now) && <OpensBadge date={c.opens.date} />}
             {c.sample && <SampleBadge />}
           </div>
-          <h3 id={`${c.id}-name`} className="text-xl">
-            <Link href={`/browse/${c.id}`} className="hover:underline">
-              {c.name}
-            </Link>
-          </h3>
+          <ShortDeadline c={c} />
         </div>
         <SaveButton c={c} small />
+        <p className="max-w-2xl max-md:order-2 max-md:col-span-2">{c.task}</p>
       </div>
-      <p className="flex items-start gap-2 text-soft">
-        <Icon name={c.kind} />
-        <span>
-          {KINDS[c.kind].one}
-          {c.prize && <span className="font-semibold text-tan"> · {c.prize}</span>}
-        </span>
-      </p>
-      <p>{c.task}</p>
-      <ShortDeadline c={c} />
 
       {verdict && <QuickChecks verdict={verdict} />}
 
-      <details className="mt-auto">
-        <summary className="flex min-h-11 items-center font-semibold text-soft">
+      <details className="-my-2">
+        <summary className="flex min-h-11 items-center text-sm font-medium text-soft">
           {open.length > 0 ? `${open.length} to find out, and more` : "Rules and details"}
           <span className="sr-only"> for {c.name}</span>
         </summary>
-        <div className="grid gap-3 pt-1">
+        <div className="grid max-w-2xl gap-3 pb-3 pt-1">
           {open.length > 0 && (
-            <div className="rounded-input border-l-4 border-check bg-page p-3">
+            <div className="rounded-input bg-page p-3">
               <p className="font-semibold">Find out first:</p>
               <ul className="mt-1 list-disc pl-5">
                 {open.map((k) => (
@@ -158,7 +162,7 @@ export function TimeLeft({ c }: { c: Competition }) {
   if (state?.state === "closed") return <span className="font-semibold">Closed for now</span>;
   if (state?.daysLeft == null) return <span className="font-semibold">Check the deadline</span>;
   return (
-    <span className={`font-semibold ${state.closingSoon ? "text-closing" : "text-tan"}`}>
+    <span className={`font-semibold ${state.closingSoon ? "text-closing" : "text-ink"}`}>
       {formatDaysLeft(state.daysLeft)}
     </span>
   );
@@ -170,18 +174,17 @@ function ShortDeadline({ c }: { c: Competition }) {
   const state = now && deadlineState(c.deadline, now);
   const left = state?.daysLeft != null ? formatDaysLeft(state.daysLeft) : null;
   return (
-    <p className="flex items-start gap-2">
-      <Icon name="clock" />
-      <span>
-        {c.deadline.label && `${c.deadline.label}: `}
-        <span suppressHydrationWarning>{formatDeadline(c.deadline)}</span>
-        {left && (
-          <span className={`block font-semibold ${state?.closingSoon ? "text-closing" : "text-tan"}`}>
-            {state?.state === "unsure" ? `At least ${left.toLowerCase()}` : left}
-          </span>
-        )}
-        {state?.state === "closed" && c.deadline.date && <span className="block font-semibold">Closed</span>}
-      </span>
+    <p className="text-soft">
+      {left && (
+        <span className={`font-medium ${state?.closingSoon ? "text-closing" : "text-ink"}`}>
+          {state?.state === "unsure" ? `At least ${left.toLowerCase()}` : left}
+          <br className="max-md:hidden" />
+          <span className="md:hidden"> · </span>
+        </span>
+      )}
+      {c.deadline.label && `${c.deadline.label}: `}
+      <span suppressHydrationWarning>{formatDeadline(c.deadline)}</span>
+      {state?.state === "closed" && c.deadline.date && <span className="font-medium"> Closed</span>}
     </p>
   );
 }

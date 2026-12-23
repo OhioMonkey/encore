@@ -65,15 +65,10 @@ export function QuickChecks({ verdict }: { verdict: Verdict }) {
     });
   }
   return (
-    <div
-      ref={box}
-      tabIndex={-1}
-      onClick={keepFocus}
-      className="rounded-input border-l-4 border-cyan bg-page p-3"
-    >
+    <div ref={box} tabIndex={-1} onClick={keepFocus} className="rounded-input bg-page p-3">
       {next ? (
         <>
-          <p className="text-sm font-semibold text-cyan">
+          <p className="text-sm text-soft">
             Quick check {all.length - left.length + 1} of {all.length}
           </p>
           <p aria-live="polite" className="mb-2 mt-1 font-semibold">

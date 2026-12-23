@@ -8,8 +8,7 @@ const STATUS = {
   no: { text: "Not a match", icon: "cross", color: "text-soft" },
 } as const;
 
-const pill =
-  "inline-flex items-center gap-1 rounded-full border-2 border-current bg-card py-0.5 pl-1.5 pr-3 font-semibold";
+const pill = "inline-flex items-center gap-1.5 font-semibold";
 
 export function StatusBadge({ status }: { status: Status }) {
   const s = STATUS[status];

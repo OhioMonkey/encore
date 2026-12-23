@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { compareStore, confirmedStore, readAnswers, useAiStore } from "@/lib/browser-store";
+import { confirmedStore, readAnswers, useAiStore } from "@/lib/browser-store";
 import { competitions } from "@/lib/competitions";
+import { Icon } from "./icons";
 import { answerFromSite, asksIfTheyCanEnter, MAX_QUESTION, STARTERS, type Reply } from "@/lib/helper";
 
 type Line = { id: number; from: "you" | "owl"; reply: Reply; byAi?: boolean };
@@ -28,12 +29,11 @@ async function askAi(question: string): Promise<Reply | null> {
   }
 }
 
-/** The owl in the corner. It looks answers up in the contest list, and can use AI for the rest. */
+/** The owl behind the "Ask" button. It looks answers up in the contest list, and can use AI for the rest. */
 export function Helper({ aiOn }: { aiOn: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const useAi = useAiStore.use() && aiOn;
-  const comparing = compareStore.use().length > 0;
   const [lines, setLines] = useState([HELLO]);
   const [question, setQuestion] = useState("");
   const [thinking, setThinking] = useState(false);
@@ -67,12 +67,10 @@ export function Helper({ aiOn }: { aiOn: boolean }) {
 
   return (
     <>
-      <button
-        onClick={() => dialog.current?.showModal()}
-        className={`no-print shrink-0 rounded-full border-2 border-cyan bg-card p-0.5 hover:bg-quiet sm:fixed sm:right-5 sm:z-20 sm:p-1.5 sm:shadow-lg ${comparing ? "sm:bottom-24" : "sm:bottom-5"}`}
-      >
-        <Image src="/owl.webp" alt="" width={584} height={594} sizes="56px" className="size-9 sm:size-14" />
-        <span className="sr-only">Ask the owl</span>
+      <button onClick={() => dialog.current?.showModal()} className="btn no-print shrink-0 px-3">
+        <Icon name="chat" />
+        <span className="max-sm:sr-only">Ask</span>
+        <span className="sr-only"> the owl</span>
       </button>
 
       <dialog
@@ -83,7 +81,7 @@ export function Helper({ aiOn }: { aiOn: boolean }) {
       >
         <div className="flex max-h-[88dvh] flex-col sm:max-h-[36rem]">
           <div className="flex items-center gap-3 border-b border-line/40 p-3">
-            <Image src="/owl.webp" alt="" width={584} height={594} sizes="56px" className="size-14" />
+            <Image src="/owl.webp" alt="" width={584} height={594} sizes="40px" className="size-10" />
             <h2 id="owl-title" className="flex-1">
               Ask the owl
             </h2>

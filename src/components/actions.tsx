@@ -23,7 +23,11 @@ export function SaveButton({ c, small = false }: { c: Competition; small?: boole
     }
   }
   return (
-    <button className={small ? "btn size-11 shrink-0 p-0" : "btn"} aria-pressed={isSaved} onClick={toggle}>
+    <button
+      className={small ? "btn size-11 shrink-0 border-transparent p-0" : "btn"}
+      aria-pressed={isSaved}
+      onClick={toggle}
+    >
       <Icon name="save" fill={isSaved} />
       <span className={small ? "sr-only" : undefined}>{isSaved ? "Saved" : "Save"}</span>
       <For c={c} />

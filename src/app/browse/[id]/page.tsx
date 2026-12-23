@@ -44,6 +44,13 @@ function Quote({ text, url }: { text: string; url?: string }) {
   );
 }
 
+const Fact = ({ name, children }: { name: string; children: React.ReactNode }) => (
+  <div>
+    <dt className="text-sm text-soft">{name}</dt>
+    <dd className="font-medium">{children}</dd>
+  </div>
+);
+
 export default async function CompetitionPage({ params }: Props) {
   const c = getCompetition((await params).id);
   if (!c) notFound();
@@ -54,24 +61,19 @@ export default async function CompetitionPage({ params }: Props) {
       </Link>
       <div className="mb-2 mt-2">{c.sample && <SampleBadge />}</div>
       <h1>{c.name}</h1>
-      <p className="mt-2 text-soft">
-        {KINDS[c.kind].one} by {c.organizer}
-        {c.prize && ` · ${c.prize}`}
-      </p>
-      <p className="mt-4 text-lg">{c.summary}</p>
+      <p className="mt-2 text-soft">Run by {c.organizer}</p>
+      <dl className="mt-6 grid gap-x-8 gap-y-4 border-y border-line/30 py-4 sm:grid-cols-3">
+        <Fact name={c.deadline.label ?? "Deadline"}>
+          <DeadlineText c={c} />
+        </Fact>
+        {c.prize && <Fact name="What you get">{c.prize}</Fact>}
+        <Fact name="Type">{KINDS[c.kind].one}</Fact>
+        {c.opens && <Fact name="Entries open">{formatDate(c.opens.date)}</Fact>}
+      </dl>
+      <p className="mt-6 text-lg">{c.summary}</p>
       <p className="mt-3">
         <span className="font-semibold">{NEEDS[c.needs]}.</span> {c.task}
       </p>
-      <p className="mt-4">
-        <span className="block text-sm font-semibold text-soft">{c.deadline.label ?? "Deadline"}</span>
-        <DeadlineText c={c} />
-      </p>
-      {c.opens && (
-        <p className="mt-4">
-          <span className="block text-sm font-semibold text-soft">Entries open</span>
-          {formatDate(c.opens.date)}
-        </p>
-      )}
       <div className="mt-5 flex flex-wrap gap-2">
         <CalendarButton c={c} />
         <CompareButton c={c} />
@@ -118,7 +120,7 @@ export default async function CompetitionPage({ params }: Props) {
         <div className="max-sm:hidden">
           <CompareTray />
         </div>
-        <div className="mt-2 flex items-center justify-between gap-3 rounded-card border border-line/45 bg-quiet p-3 shadow-lg">
+        <div className="mt-2 flex items-center justify-between gap-3 rounded-card border border-line/45 bg-quiet p-2 pl-3">
           <p className="min-w-0 pl-1 text-sm">
             <TimeLeft c={c} />
           </p>

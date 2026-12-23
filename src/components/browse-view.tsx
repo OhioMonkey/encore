@@ -5,7 +5,6 @@ import { competitions } from "@/lib/competitions";
 import { INTERESTS, KINDS } from "@/lib/types";
 import { CompareTray } from "./compare-tray";
 import { FilterChips } from "./filter-chips";
-import { Icon } from "./icons";
 import { MatchCard, SampleNotice } from "./match-card";
 
 const FIRST = 12;
@@ -40,11 +39,10 @@ export function BrowseView() {
         ].map(([id, text]) => (
           <button
             key={id}
-            className="btn shrink-0 rounded-full"
+            className="btn shrink-0 px-3.5"
             aria-pressed={kind === id}
             onClick={() => setKind(id)}
           >
-            <Icon name={id === "any" ? "spark" : (id as keyof typeof KINDS)} />
             {text}
           </button>
         ))}
@@ -97,9 +95,9 @@ export function BrowseView() {
           : `${shown.length} ${shown.length === 1 ? "opportunity" : "opportunities"}`}
       </p>
       <h2 className="sr-only">Competitions and scholarships</h2>
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="card rows">
         {shown.slice(0, limit).map((c) => (
-          <li key={c.id} className="grid">
+          <li key={c.id}>
             <MatchCard c={c} />
           </li>
         ))}

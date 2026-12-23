@@ -32,12 +32,14 @@ export function QuickRound({
     <section
       ref={box}
       aria-labelledby="round"
-      className="mb-6 rounded-card border-2 border-cyan bg-card p-4 sm:p-5"
+      className="card mb-6 gap-x-8 p-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:px-5"
     >
-      <p className="text-sm font-semibold text-cyan">Answer once, and it counts for {next.helps} matches</p>
-      <h2 id="round" aria-live="polite" className="mb-3 mt-1">
-        {next.ask}
-      </h2>
+      <div className="max-sm:mb-3">
+        <h2 id="round" aria-live="polite" className="text-lg">
+          {next.ask}
+        </h2>
+        <p className="text-sm text-soft">Settles {next.helps} of your matches at once.</p>
+      </div>
       <div className="flex gap-2">
         {(["yes", "no"] as const).map((said) => (
           <button
