@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   answersStore,
   confirmedStore,
@@ -13,112 +13,36 @@ import {
   useRemember,
 } from "@/lib/browser-store";
 import { COUNTRIES } from "@/lib/countries";
-import { GRADES, type Answers, type YesNoUnsure } from "@/lib/types";
+import { GRADES, type Answers, type Grade, type YesNoUnsure } from "@/lib/types";
 
-export type Draft = {
-  age: string;
-  grade: string;
-  country: string;
-  entry: "" | "solo" | "team";
-  teamSize: string;
-  teammatesMatch: "" | YesNoUnsure;
-  enteredBefore: "" | YesNoUnsure;
+type Draft = Partial<Omit<Answers, "hasProject">> & { solo?: boolean };
+type Step = "age" | "grade" | "country" | "solo" | "teamSize" | "teammatesMatch" | "enteredBefore";
+
+const TITLES: Record<Step, string> = {
+  age: "How old are you today?",
+  grade: "What grade are you in?",
+  country: "What country do you live in?",
+  solo: "Did you make your project solo or as a team?",
+  teamSize: "How many people, counting you?",
+  teammatesMatch: "Do all your teammates have the same age, grade and country as you?",
+  enteredBefore: "Have you entered this project anywhere before?",
 };
-export type Errors = Partial<Record<keyof Draft, string>>;
 
-/** Returns the finished answers, or what still needs fixing. */
-export function readDraft(d: Draft, hasProject: boolean): { answers: Answers } | { errors: Errors } {
-  const errors: Errors = {};
-  const age = Number(d.age);
-  if (!/^\d+$/.test(d.age.trim()) || age < 1 || age > 99) errors.age = "Enter your age as a number, like 15.";
-  else if (age < 13) errors.age = "Encore is for students 13 and older.";
-  if (!d.grade) errors.grade = "Pick your grade, or say you're not sure.";
-  if (!d.country) errors.country = "Pick the country you live in.";
-  if (hasProject && !d.entry) errors.entry = "Pick solo or team.";
-  const size = Number(d.teamSize);
-  const team = hasProject && d.entry === "team";
-  if (team) {
-    if (!/^\d+$/.test(d.teamSize.trim()) || size < 2 || size > 50)
-      errors.teamSize = "Enter how many people, counting you (2 to 50).";
-    if (!d.teammatesMatch) errors.teammatesMatch = "Pick an answer about your teammates.";
-  }
-  if (hasProject && !d.enteredBefore) errors.enteredBefore = "Pick an answer about past entries.";
-  if (Object.keys(errors).length > 0) return { errors };
-  return {
-    answers: {
-      age,
-      grade: d.grade as Answers["grade"],
-      country: d.country,
-      hasProject,
-      teamSize: team ? size : 1,
-      teammatesMatch: team ? (d.teammatesMatch as YesNoUnsure) : "yes",
-      enteredBefore: hasProject ? (d.enteredBefore as YesNoUnsure) : "no",
-    },
-  };
-}
+const stepsFor = (d: Draft, hasProject: boolean): Step[] => [
+  "age",
+  "grade",
+  "country",
+  ...(hasProject ? (["solo"] as const) : []),
+  ...(hasProject && d.solo === false ? (["teamSize", "teammatesMatch"] as const) : []),
+  ...(hasProject ? (["enteredBefore"] as const) : []),
+];
 
 export function QuestionsForm() {
-  // Saved answers live in the browser, so wait for it before drawing the form.
-  return useInBrowser() ? <Form /> : <p className="text-soft">Loading the questions…</p>;
-}
-
-function Form() {
   const router = useRouter();
   const hasProject = descriptionStore.use().trim() !== "";
   const interests = interestsStore.use();
-  const remember = useRemember();
-  const summary = useRef<HTMLDivElement>(null);
-  const [errors, setErrors] = useState<Errors>({});
-  const [attempts, setAttempts] = useState(0);
-  const [draft, setDraft] = useState<Draft>(() => {
-    const a = answersStore.read();
-    if (!a)
-      return {
-        age: "",
-        grade: "",
-        country: "",
-        entry: "",
-        teamSize: "",
-        teammatesMatch: "",
-        enteredBefore: "",
-      };
-    const team = a.teamSize > 1;
-    return {
-      age: String(a.age),
-      grade: a.grade,
-      country: a.country,
-      entry: !a.hasProject ? "" : team ? "team" : "solo",
-      teamSize: team ? String(a.teamSize) : "",
-      teammatesMatch: team ? a.teammatesMatch : "",
-      enteredBefore: a.hasProject ? a.enteredBefore : "",
-    };
-  });
-
-  useEffect(() => {
-    if (attempts > 0) summary.current?.focus();
-  }, [attempts]);
-
-  const set = (change: Partial<Draft>) => {
-    setDraft({ ...draft, ...change });
-    const left = { ...errors };
-    for (const key of Object.keys(change)) delete left[key as keyof Draft];
-    setErrors(left);
-  };
-
-  function submit(e: React.FormEvent) {
-    e.preventDefault();
-    const result = readDraft(draft, hasProject);
-    if ("errors" in result) {
-      setErrors(result.errors);
-      setAttempts(attempts + 1);
-      return;
-    }
-    // "Is everyone a US citizen?" and the like need asking again if the people changed.
-    if (JSON.stringify(answersStore.read()) !== JSON.stringify(result.answers)) confirmedStore.clear();
-    answersStore.write(result.answers);
-    router.push("/results");
-  }
-
+  // Saved answers live in the browser, so wait for it before drawing the form.
+  if (!useInBrowser()) return <p className="text-soft">Loading the questions…</p>;
   if (!hasProject && interests.length === 0)
     return (
       <div className="panel">
@@ -128,158 +52,194 @@ function Form() {
         </Link>
       </div>
     );
+  return <Questions hasProject={hasProject} onDone={() => router.push("/results")} />;
+}
 
-  const errorList = Object.entries(errors);
+/** One question at a time. Most are a single tap, and the tap moves you on. */
+export function Questions(p: { hasProject: boolean; grade?: Grade | null; onDone?: () => void }) {
+  const remember = useRemember();
+  const [draft, setDraft] = useState<Draft>(() => {
+    const a = answersStore.read();
+    if (!a) return p.grade ? { grade: p.grade } : {};
+    if (!a.hasProject) return { age: a.age, grade: a.grade, country: a.country };
+    return { ...a, solo: a.teamSize === 1 };
+  });
+  const [step, setStep] = useState<Step>("age");
+  const [error, setError] = useState("");
+  const [older, setOlder] = useState(() => (draft.age ?? 0) > 18);
+  const steps = stepsFor(draft, p.hasProject);
+  const at = steps.indexOf(step);
+
+  function goTo(next: Step) {
+    setStep(next);
+    setError("");
+    window.scrollTo(0, 0);
+    // Move the keyboard and screen readers to the new question.
+    requestAnimationFrame(() => document.getElementById("question")?.focus());
+  }
+
+  function answer(change: Draft) {
+    const now = { ...draft, ...change };
+    setDraft(now);
+    const all = stepsFor(now, p.hasProject);
+    const next = all[all.indexOf(step) + 1];
+    if (next) return goTo(next);
+    const team = p.hasProject && now.solo === false;
+    const answers: Answers = {
+      age: now.age!,
+      grade: now.grade!,
+      country: now.country!,
+      hasProject: p.hasProject,
+      teamSize: team ? now.teamSize! : 1,
+      teammatesMatch: team ? now.teammatesMatch! : "yes",
+      enteredBefore: p.hasProject ? now.enteredBefore! : "no",
+    };
+    // "Is everyone a US citizen?" and the like need asking again if the people changed.
+    if (JSON.stringify(answersStore.read()) !== JSON.stringify(answers)) confirmedStore.clear();
+    answersStore.write(answers);
+    p.onDone?.();
+  }
+
+  const tile = (text: string, on: boolean, pick: () => void, wide = false) => (
+    <button
+      key={text}
+      type="button"
+      className={`btn min-h-14 text-lg ${wide ? "col-span-full" : ""}`}
+      aria-pressed={on}
+      onClick={pick}
+    >
+      {text}
+    </button>
+  );
+  const yesNo = (key: "teammatesMatch" | "enteredBefore") => (
+    <div className="grid gap-3">
+      {YES_NO.map(([value, text]) => tile(text, draft[key] === value, () => answer({ [key]: value })))}
+    </div>
+  );
+
   return (
-    <form onSubmit={submit} noValidate className="card grid gap-7 p-4 sm:p-6">
-      {errorList.length > 0 && (
-        <div ref={summary} tabIndex={-1} role="alert" className="rounded-input border-2 border-closing p-3">
-          <p className="font-semibold">
-            {errorList.length === 1 ? "One answer needs a fix:" : "A few answers need a fix:"}
-          </p>
-          <ul className="mt-1 list-disc pl-5">
-            {errorList.map(([key, message]) => (
-              <li key={key}>
-                <a className="link" href={`#${key}`}>
-                  {message}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+    <div>
+      <p className="text-sm font-semibold text-cyan">
+        Question {at + 1} of {steps.length}
+      </p>
+      <h1 id="question" tabIndex={-1} className="mb-5 mt-1">
+        {TITLES[step]}
+      </h1>
 
-      <Field
-        id="age"
-        label="How old are you today?"
-        hint="We ask for your age, not your birthday."
-        error={errors.age}
-      >
-        {(props) => (
-          <input
-            {...props}
-            className="input max-w-28"
-            inputMode="numeric"
-            autoComplete="off"
-            maxLength={2}
-            value={draft.age}
-            onChange={(e) => set({ age: e.target.value })}
-          />
-        )}
-      </Field>
-
-      <Field id="grade" label="What grade are you in?" error={errors.grade}>
-        {(props) => (
-          <select
-            {...props}
-            className="input"
-            value={draft.grade}
-            onChange={(e) => set({ grade: e.target.value })}
-          >
-            <option value="">Pick one</option>
-            {GRADES.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.label}
-              </option>
-            ))}
-            <option value="unsure">My school doesn&apos;t use these grades, or I&apos;m not sure</option>
-          </select>
-        )}
-      </Field>
-
-      <Field id="country" label="What country do you live in?" error={errors.country}>
-        {(props) => (
-          <select
-            {...props}
-            className="input"
-            value={draft.country}
-            onChange={(e) => set({ country: e.target.value })}
-          >
-            <option value="">Pick one</option>
-            {COUNTRIES.map((c) => (
-              <option key={c.code} value={c.code}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        )}
-      </Field>
-
-      {hasProject && (
-        <Choices
-          id="entry"
-          label="Did you make your project solo or as a team?"
-          error={errors.entry}
-          value={draft.entry}
-          onPick={(entry) => set({ entry })}
-          options={[
-            ["solo", "Solo"],
-            ["team", "Team"],
-          ]}
-        />
-      )}
-
-      {hasProject && draft.entry === "team" && (
-        <div className="grid gap-7 border-l-4 border-quiet pl-4">
-          <Field id="teamSize" label="How many people, counting you?" error={errors.teamSize}>
-            {(props) => (
-              <input
-                {...props}
-                className="input max-w-28"
-                inputMode="numeric"
-                autoComplete="off"
-                maxLength={2}
-                value={draft.teamSize}
-                onChange={(e) => set({ teamSize: e.target.value })}
-              />
+      {step === "age" && (
+        <>
+          <div className="grid grid-cols-3 gap-3">
+            {[13, 14, 15, 16, 17, 18].map((n) =>
+              tile(String(n), draft.age === n && !older, () => {
+                setOlder(false);
+                answer({ age: n });
+              }),
             )}
-          </Field>
-          <Choices
-            id="teammatesMatch"
-            label="Do all your teammates have the same age, grade and country as you?"
-            error={errors.teammatesMatch}
-            value={draft.teammatesMatch}
-            onPick={(teammatesMatch) => set({ teammatesMatch })}
-            options={YES_NO}
-          />
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {tile("12 or younger", false, () => {
+              setOlder(false);
+              setError("Encore is for students 13 and older. Come back when you're 13.");
+            })}
+            {tile("19 or older", older, () => {
+              setOlder(true);
+              setError("");
+            })}
+          </div>
+          {older && (
+            <NumberAnswer
+              label="Your age"
+              min={19}
+              max={99}
+              value={(draft.age ?? 0) > 18 ? draft.age : undefined}
+              problem="Enter your age as a number, 19 or higher."
+              onAnswer={(age) => answer({ age })}
+            />
+          )}
+        </>
+      )}
+
+      {step === "grade" && (
+        <>
+          {p.grade && !answersStore.read() && (
+            <p className="-mt-2 mb-4 text-soft">
+              Your graduation year says {GRADES.find((g) => g.id === p.grade)?.label}. Tap the right one.
+            </p>
+          )}
+          <div className="grid grid-cols-2 gap-3">
+            {GRADES.map((g) =>
+              tile(g.label, draft.grade === g.id, () => answer({ grade: g.id }), g.id === "none"),
+            )}
+            {tile(
+              "My school doesn't use these, or I'm not sure",
+              draft.grade === "unsure",
+              () => answer({ grade: "unsure" }),
+              true,
+            )}
+          </div>
+        </>
+      )}
+
+      {step === "country" && (
+        <CountryAnswer value={draft.country} onAnswer={(country) => answer({ country })} tile={tile} />
+      )}
+
+      {step === "solo" && (
+        <div className="grid grid-cols-2 gap-3">
+          {tile("Solo", draft.solo === true, () => answer({ solo: true }))}
+          {tile("Team", draft.solo === false, () => answer({ solo: false }))}
         </div>
       )}
-
-      {hasProject && (
-        <Choices
-          id="enteredBefore"
-          label="Have you entered this project anywhere before?"
-          hint="Count any contest, fair or scholarship, even if you didn't win."
-          error={errors.enteredBefore}
-          value={draft.enteredBefore}
-          onPick={(enteredBefore) => set({ enteredBefore })}
-          options={YES_NO}
+      {step === "teamSize" && (
+        <NumberAnswer
+          label="People on your team"
+          min={2}
+          max={50}
+          value={draft.teamSize && draft.teamSize > 1 ? draft.teamSize : undefined}
+          problem="Enter how many people, counting you (2 to 50)."
+          onAnswer={(teamSize) => answer({ teamSize })}
         />
       )}
+      {step === "teammatesMatch" && yesNo("teammatesMatch")}
+      {step === "enteredBefore" && (
+        <>
+          <p className="-mt-2 mb-4 text-soft">
+            Count any contest, fair or scholarship, even if you didn&apos;t win.
+          </p>
+          {yesNo("enteredBefore")}
+        </>
+      )}
 
-      <label className="flex min-h-11 items-start gap-3">
-        <input
-          type="checkbox"
-          className="mt-0.5 size-5 shrink-0 accent-cyan"
-          checked={remember}
-          onChange={(e) => setRemember(e.target.checked)}
-        />
-        <span>
-          <span className="font-semibold">Remember me on this device</span>
-          <span className="block text-soft">Skip this next time. Leave it off on a shared computer.</span>
-        </span>
-      </label>
+      <p role="alert" className="mt-4 font-semibold text-closing empty:hidden">
+        {error}
+      </p>
+      {at > 0 && (
+        <button type="button" className="link mt-4 min-h-11" onClick={() => goTo(steps[at - 1])}>
+          Back
+        </button>
+      )}
 
-      <div>
-        <button className="btn btn-main w-full text-lg sm:w-auto sm:px-6">Show my matches</button>
-        <p className="mt-3 text-sm text-soft">
+      <div className="mt-6 border-t border-line/40 pt-4">
+        <label className="flex min-h-11 items-start gap-3">
+          <input
+            type="checkbox"
+            className="mt-0.5 size-5 shrink-0 accent-cyan"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+          />
+          <span>
+            <span className="font-semibold">Remember me on this device</span>
+            <span className="block text-soft">Leave it off on a shared computer.</span>
+          </span>
+        </label>
+        <p className="mt-2 text-sm text-soft">
           {remember
             ? "Your answers stay on this device until you clear them."
             : "Your answers are forgotten when you close this tab."}{" "}
           They&apos;re never sent to us or to AI.
         </p>
       </div>
-    </form>
+    </div>
   );
 }
 
@@ -289,80 +249,97 @@ const YES_NO: [YesNoUnsure, string][] = [
   ["unsure", "Not sure"],
 ];
 
-type FieldProps = { id: string; "aria-describedby"?: string; "aria-invalid"?: true };
-
-export function Field(p: {
-  id: string;
+function NumberAnswer(p: {
   label: string;
-  hint?: string;
-  error?: string;
-  children: (props: FieldProps) => React.ReactNode;
+  min: number;
+  max: number;
+  value?: number;
+  problem: string;
+  onAnswer: (n: number) => void;
 }) {
-  const described = [p.error && `${p.id}-error`, p.hint && `${p.id}-hint`].filter(Boolean).join(" ");
+  const [text, setText] = useState(p.value ? String(p.value) : "");
+  const [bad, setBad] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
   return (
-    <div>
-      <label htmlFor={p.id} className="mb-1.5 block text-lg font-semibold">
+    <form
+      noValidate
+      className="mt-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const n = Number(text);
+        if (/^\d+$/.test(text.trim()) && n >= p.min && n <= p.max) return p.onAnswer(n);
+        setBad(true);
+        input.current?.focus();
+      }}
+    >
+      <label htmlFor="number" className="mb-1.5 block text-lg font-semibold">
         {p.label}
       </label>
-      {p.hint && (
-        <p id={`${p.id}-hint`} className="-mt-1 mb-1.5 text-soft">
-          {p.hint}
-        </p>
-      )}
-      {p.children({
-        id: p.id,
-        "aria-describedby": described || undefined,
-        "aria-invalid": p.error ? true : undefined,
-      })}
-      <FieldError id={p.id} error={p.error} />
-    </div>
-  );
-}
-
-function Choices<T extends string>(p: {
-  id: string;
-  label: string;
-  hint?: string;
-  error?: string;
-  value: T | "";
-  onPick: (value: T) => void;
-  options: [T, string][];
-}) {
-  const described = [p.error && `${p.id}-error`, p.hint && `${p.id}-hint`].filter(Boolean).join(" ");
-  return (
-    <fieldset aria-describedby={described || undefined}>
-      <legend className="mb-1.5 text-lg font-semibold">{p.label}</legend>
-      {p.hint && (
-        <p id={`${p.id}-hint`} className="-mt-1 mb-1.5 text-soft">
-          {p.hint}
-        </p>
-      )}
-      <div className="flex flex-wrap gap-2">
-        {p.options.map(([value, text], i) => (
-          <label key={value} className="btn has-checked:border-cyan has-checked:bg-quiet">
-            <input
-              type="radio"
-              id={i === 0 ? p.id : undefined}
-              name={p.id}
-              value={value}
-              className="size-4 accent-cyan"
-              checked={p.value === value}
-              onChange={() => p.onPick(value)}
-            />
-            {text}
-          </label>
-        ))}
+      <div className="flex gap-3">
+        <input
+          ref={input}
+          id="number"
+          className="input max-w-28 text-lg"
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={2}
+          aria-invalid={bad || undefined}
+          aria-describedby={bad ? "number-error" : undefined}
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            setBad(false);
+          }}
+        />
+        <button className="btn btn-main">Next</button>
       </div>
-      <FieldError id={p.id} error={p.error} />
-    </fieldset>
+      {bad && (
+        <p id="number-error" role="alert" className="mt-1.5 font-semibold text-closing">
+          {p.problem}
+        </p>
+      )}
+    </form>
   );
 }
 
-function FieldError({ id, error }: { id: string; error?: string }) {
-  if (!error) return null;
+function CountryAnswer(p: {
+  value?: string;
+  onAnswer: (code: string) => void;
+  tile: (text: string, on: boolean, pick: () => void) => React.ReactNode;
+}) {
+  const [other, setOther] = useState(p.value && p.value !== "US" ? p.value : "");
   return (
-    <p id={`${id}-error`} className="mt-1.5 font-semibold text-closing">
-      {error}
-    </p>
+    <>
+      <div className="grid">{p.tile("United States", p.value === "US", () => p.onAnswer("US"))}</div>
+      <form
+        className="mt-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (other) p.onAnswer(other);
+        }}
+      >
+        <label htmlFor="country" className="mb-1.5 block text-lg font-semibold">
+          Somewhere else
+        </label>
+        <div className="flex gap-3">
+          <select
+            id="country"
+            className="input min-w-0"
+            value={other}
+            onChange={(e) => setOther(e.target.value)}
+          >
+            <option value="">Pick a country</option>
+            {COUNTRIES.filter((c) => c.code !== "US").map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+          <button className="btn btn-main" disabled={!other}>
+            Next
+          </button>
+        </div>
+      </form>
+    </>
   );
 }

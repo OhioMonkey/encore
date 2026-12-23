@@ -46,9 +46,14 @@ export function DeadlineText({ c }: { c: Competition }) {
   );
 }
 
-export function OfficialLink({ c }: { c: Competition }) {
+export function OfficialLink({ c, main = false }: { c: Competition; main?: boolean }) {
   return (
-    <a href={c.officialUrl} target="_blank" rel="noopener noreferrer" className="btn">
+    <a
+      href={c.officialUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={main ? "btn btn-main" : "btn"}
+    >
       Official page
       <Icon name="out" />
       <span className="sr-only"> for {c.name}, opens in a new tab</span>
@@ -64,33 +69,35 @@ export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdi
   const closing = verdict ? verdict.closingSoon : !!now && deadlineState(c.deadline, now).closingSoon;
   return (
     <article className="card flex flex-col gap-3 p-4 sm:p-5" aria-labelledby={`${c.id}-name`}>
-      <div>
-        <div className="mb-2 flex flex-wrap gap-2 empty:hidden">
-          {verdict && <StatusBadge status={verdict.status} />}
-          {closing && <ClosingSoonBadge />}
-          {c.opens && now && notOpenYet(c, now) && <OpensBadge date={c.opens.date} />}
-          {c.sample && <SampleBadge />}
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <div className="mb-2 flex flex-wrap gap-2 empty:hidden">
+            {verdict && <StatusBadge status={verdict.status} />}
+            {closing && <ClosingSoonBadge />}
+            {c.opens && now && notOpenYet(c, now) && <OpensBadge date={c.opens.date} />}
+            {c.sample && <SampleBadge />}
+          </div>
+          <h3 id={`${c.id}-name`} className="text-xl">
+            <Link href={`/browse/${c.id}`} className="hover:underline">
+              {c.name}
+            </Link>
+          </h3>
         </div>
-        <h3 id={`${c.id}-name`} className="text-xl">
-          <Link href={`/browse/${c.id}`} className="hover:underline">
-            {c.name}
-          </Link>
-        </h3>
-        <p className="text-soft">
-          {KINDS[c.kind].one}
-          {c.prize && ` · ${c.prize}`}
-        </p>
+        <SaveButton c={c} small />
       </div>
+      <p className="flex items-start gap-2 text-soft">
+        <Icon name={c.kind} />
+        <span>
+          {KINDS[c.kind].one}
+          {c.prize && <span className="font-semibold text-tan"> · {c.prize}</span>}
+        </span>
+      </p>
       <p>{c.task}</p>
       <ShortDeadline c={c} />
 
       {verdict && <QuickChecks verdict={verdict} />}
 
-      <div className="mt-auto flex flex-wrap gap-2">
-        <SaveButton c={c} />
-        <OfficialLink c={c} />
-      </div>
-      <details>
+      <details className="mt-auto">
         <summary className="flex min-h-11 items-center font-semibold text-soft">
           {open.length > 0 ? `${open.length} to find out, and more` : "Rules and details"}
           <span className="sr-only"> for {c.name}</span>
@@ -126,6 +133,7 @@ export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdi
             <Link href={`/browse/${c.id}`} className="btn">
               All the rules<span className="sr-only"> for {c.name}</span>
             </Link>
+            <OfficialLink c={c} />
             <CompareButton c={c} />
           </div>
           <p className="text-sm text-soft">Rules last checked {formatDate(c.lastChecked)}</p>
@@ -141,6 +149,20 @@ const Row = ({ name, children }: { name: string; children: React.ReactNode }) =>
     <dd>{children}</dd>
   </div>
 );
+
+/** The shortest useful answer to "how long have I got?" */
+export function TimeLeft({ c }: { c: Competition }) {
+  const now = useNow();
+  const state = now && deadlineState(c.deadline, now);
+  if (c.deadline.rolling) return <span className="font-semibold">Start any time</span>;
+  if (state?.state === "closed") return <span className="font-semibold">Closed for now</span>;
+  if (state?.daysLeft == null) return <span className="font-semibold">Check the deadline</span>;
+  return (
+    <span className={`font-semibold ${state.closingSoon ? "text-closing" : "text-tan"}`}>
+      {formatDaysLeft(state.daysLeft)}
+    </span>
+  );
+}
 
 /** One line: the deadline with its time zone, and how long is left. */
 function ShortDeadline({ c }: { c: Competition }) {

@@ -7,15 +7,12 @@ import {
   confirmedStore,
   descriptionStore,
   interestsStore,
-  setRemember,
   useAnswers,
   useInBrowser,
   useNow,
-  useRemember,
   winsStore,
 } from "@/lib/browser-store";
 import { competitions } from "@/lib/competitions";
-import { COUNTRIES } from "@/lib/countries";
 import { countryName, judge, worthWaitingFor } from "@/lib/eligibility";
 import { combineFits, rankByInterests, rankByKeywords, type Fit } from "@/lib/ranking";
 import { AREAS, builds, type Win } from "@/lib/resume";
@@ -24,7 +21,7 @@ import { GRADES, INTERESTS, KINDS, type Answers, type Grade, type Verdict } from
 import { AddResume } from "./add-resume";
 import { CompareTray } from "./compare-tray";
 import { MatchCard } from "./match-card";
-import { Field, readDraft, type Draft, type Errors } from "./questions-form";
+import { Questions } from "./questions-form";
 import { QuickRound } from "./quick-round";
 import { SchoolPicks } from "./school-picks";
 import { toast } from "./toast";
@@ -70,11 +67,21 @@ export function ResumeView() {
   if (!answers)
     return (
       <div className="mx-auto max-w-2xl">
-        <h1>Nice. Three quick questions.</h1>
-        <p className="mb-6 mt-3 text-lg text-soft">
-          Most rules are about age, grade and country, and a resume doesn&apos;t say.
+        <p className="mb-5 text-lg">
+          <span className="font-semibold text-enter">Got it.</span> We found {wins.length}{" "}
+          {wins.length === 1 ? "thing" : "things"} you&apos;ve done. A few taps and you&apos;ll see your
+          matches.
         </p>
-        <Basics grade={grade} />
+        <Questions
+          hasProject={false}
+          grade={grade}
+          onDone={() => {
+            // Project answers belong to the other flow, so don't leave an old description behind.
+            descriptionStore.clear();
+            window.scrollTo(0, 0);
+            requestAnimationFrame(() => document.getElementById("main")?.focus());
+          }}
+        />
         <h2 className="mb-3 mt-8">What we found</h2>
         <Wins wins={wins} />
       </div>
@@ -322,110 +329,5 @@ function Interests() {
         ))}
       </div>
     </fieldset>
-  );
-}
-
-const BLANK: Draft = {
-  age: "",
-  grade: "",
-  country: "",
-  entry: "",
-  teamSize: "",
-  teammatesMatch: "",
-  enteredBefore: "",
-};
-
-function Basics({ grade }: { grade: Grade | null }) {
-  const remember = useRemember();
-  const [draft, setDraft] = useState<Draft>({ ...BLANK, grade: grade ?? "" });
-  const [errors, setErrors] = useState<Errors>({});
-  const set = (change: Partial<Draft>) => setDraft({ ...draft, ...change });
-
-  function submit(e: React.FormEvent) {
-    e.preventDefault();
-    const result = readDraft(draft, false);
-    if ("errors" in result) {
-      setErrors(result.errors);
-      document.getElementById(Object.keys(result.errors)[0])?.focus();
-      return;
-    }
-    // Project answers belong to the questions page, so start clean without an old description.
-    descriptionStore.clear();
-    answersStore.write(result.answers);
-    window.scrollTo(0, 0);
-    requestAnimationFrame(() => document.getElementById("main")?.focus());
-  }
-
-  return (
-    <form onSubmit={submit} noValidate className="card grid gap-5 p-4 sm:p-6">
-      <Field id="age" label="How old are you today?" error={errors.age}>
-        {(props) => (
-          <input
-            {...props}
-            className="input max-w-28"
-            inputMode="numeric"
-            autoComplete="off"
-            maxLength={2}
-            value={draft.age}
-            onChange={(e) => set({ age: e.target.value })}
-          />
-        )}
-      </Field>
-      <Field
-        id="grade"
-        label="What grade are you in?"
-        hint={grade ? "We filled this in from your graduation year. Change it if it's wrong." : undefined}
-        error={errors.grade}
-      >
-        {(props) => (
-          <select
-            {...props}
-            className="input"
-            value={draft.grade}
-            onChange={(e) => set({ grade: e.target.value })}
-          >
-            <option value="">Pick one</option>
-            {GRADES.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.label}
-              </option>
-            ))}
-            <option value="unsure">My school doesn&apos;t use these grades, or I&apos;m not sure</option>
-          </select>
-        )}
-      </Field>
-      <Field id="country" label="What country do you live in?" error={errors.country}>
-        {(props) => (
-          <select
-            {...props}
-            className="input"
-            value={draft.country}
-            onChange={(e) => set({ country: e.target.value })}
-          >
-            <option value="">Pick one</option>
-            {COUNTRIES.map((c) => (
-              <option key={c.code} value={c.code}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        )}
-      </Field>
-      <label className="flex min-h-11 items-start gap-3">
-        <input
-          type="checkbox"
-          className="mt-0.5 size-5 shrink-0 accent-cyan"
-          checked={remember}
-          onChange={(e) => setRemember(e.target.checked)}
-        />
-        <span>
-          <span className="font-semibold">Remember me on this device</span>
-          <span className="block text-soft">
-            This keeps what you&apos;ve done too. Leave it off on a shared computer.
-          </span>
-        </span>
-      </label>
-      <button className="btn btn-main text-lg sm:justify-self-start sm:px-6">Show my matches</button>
-    </form>
   );
 }

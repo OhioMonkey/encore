@@ -17,6 +17,7 @@ import { countryName, judge, worthWaitingFor } from "@/lib/eligibility";
 import { combineFits, rankByInterests, rankByKeywords, type Fit } from "@/lib/ranking";
 import { GRADES, INTERESTS, KINDS, NEEDS, type Answers } from "@/lib/types";
 import { CompareTray } from "./compare-tray";
+import { FilterChips } from "./filter-chips";
 import { MatchCard, SampleNotice } from "./match-card";
 import { QuickRound } from "./quick-round";
 
@@ -156,7 +157,6 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
     );
 
   const ready = matches.filter(passes.enter).length;
-  const filtered = kind !== "any" || needs !== "any" || sort !== "fit";
 
   const chips: [Show, string][] = [
     ["all", "All"],
@@ -225,9 +225,7 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
           ))}
       </div>
       <details className="no-print mb-3">
-        <summary className="flex min-h-11 items-center font-semibold">
-          Filter and sort{filtered ? " (on)" : ""}
-        </summary>
+        <summary className="flex min-h-11 items-center font-semibold">Filter and sort</summary>
         <div className="grid gap-3 pt-1 sm:grid-cols-3">
           <label className="text-sm font-semibold">
             Type
@@ -264,6 +262,22 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
           </label>
         </div>
       </details>
+      <FilterChips
+        on={[
+          ...(kind !== "any"
+            ? [{ text: KINDS[kind as keyof typeof KINDS].many, off: () => setKind("any") }]
+            : []),
+          ...(needs !== "any"
+            ? [{ text: NEEDS[needs as keyof typeof NEEDS], off: () => setNeeds("any") }]
+            : []),
+          ...(sort !== "fit" ? [{ text: "Closing first", off: () => setSort("fit") }] : []),
+        ]}
+        onClear={() => {
+          setKind("any");
+          setNeeds("any");
+          setSort("fit");
+        }}
+      />
       <p role="status" id="results-count" tabIndex={-1} className="mb-4 text-soft">
         Showing {Math.min(limit, shown.length)} of {shown.length}. {note}
       </p>

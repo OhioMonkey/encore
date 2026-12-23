@@ -9,7 +9,7 @@ import { toast } from "./toast";
 /** Every button names its contest for screen readers, because lists repeat the same buttons. */
 const For = ({ c }: { c: Competition }) => <span className="sr-only"> {c.name}</span>;
 
-export function SaveButton({ c }: { c: Competition }) {
+export function SaveButton({ c, small = false }: { c: Competition; small?: boolean }) {
   const saved = savedStore.use();
   const isSaved = saved.some((s) => s.id === c.id);
   function toggle() {
@@ -23,9 +23,9 @@ export function SaveButton({ c }: { c: Competition }) {
     }
   }
   return (
-    <button className="btn" aria-pressed={isSaved} onClick={toggle}>
+    <button className={small ? "btn size-11 shrink-0 p-0" : "btn"} aria-pressed={isSaved} onClick={toggle}>
       <Icon name="save" fill={isSaved} />
-      {isSaved ? "Saved" : "Save"}
+      <span className={small ? "sr-only" : undefined}>{isSaved ? "Saved" : "Save"}</span>
       <For c={c} />
     </button>
   );

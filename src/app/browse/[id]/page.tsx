@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CalendarButton, CompareButton, SaveButton, ShareButton } from "@/components/actions";
 import { SampleBadge } from "@/components/badges";
 import { CompareTray } from "@/components/compare-tray";
-import { DeadlineText, OfficialLink } from "@/components/match-card";
+import { DeadlineText, OfficialLink, TimeLeft } from "@/components/match-card";
 import { RuleList } from "@/components/rule-list";
 import { competitions, getCompetition } from "@/lib/competitions";
 import { formatDate } from "@/lib/deadline";
@@ -73,8 +73,6 @@ export default async function CompetitionPage({ params }: Props) {
         </p>
       )}
       <div className="mt-5 flex flex-wrap gap-2">
-        <OfficialLink c={c} />
-        <SaveButton c={c} />
         <CalendarButton c={c} />
         <CompareButton c={c} />
         <ShareButton c={c} />
@@ -115,7 +113,21 @@ export default async function CompetitionPage({ params }: Props) {
         </dl>
         <p className="mt-4 text-sm text-soft">Rules last checked {formatDate(c.lastChecked)}</p>
       </section>
-      <CompareTray />
+      <div className="no-print sticky bottom-[4.5rem] z-20 mt-6 sm:bottom-4">
+        {/* Two bars would cover a third of a phone, so there the compare one waits on the list pages. */}
+        <div className="max-sm:hidden">
+          <CompareTray />
+        </div>
+        <div className="mt-2 flex items-center justify-between gap-3 rounded-card border border-line/45 bg-quiet p-3 shadow-lg">
+          <p className="min-w-0 pl-1 text-sm">
+            <TimeLeft c={c} />
+          </p>
+          <div className="flex shrink-0 gap-2">
+            <SaveButton c={c} small />
+            <OfficialLink c={c} main />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

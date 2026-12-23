@@ -4,6 +4,8 @@ import { useState } from "react";
 import { competitions } from "@/lib/competitions";
 import { INTERESTS, KINDS } from "@/lib/types";
 import { CompareTray } from "./compare-tray";
+import { FilterChips } from "./filter-chips";
+import { Icon } from "./icons";
 import { MatchCard, SampleNotice } from "./match-card";
 
 const FIRST = 12;
@@ -27,8 +29,28 @@ export function BrowseView() {
   return (
     <>
       {competitions.some((c) => c.sample) && <SampleNotice />}
-      <div className="mb-3 grid gap-3 grid-cols-2 sm:grid-cols-[1fr_auto_auto]">
-        <label className="col-span-2 font-semibold sm:col-span-1">
+      <div
+        role="group"
+        aria-label="Type"
+        className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
+      >
+        {[
+          ["any", "Everything"] as const,
+          ...Object.entries(KINDS).map(([id, k]) => [id, k.many] as const),
+        ].map(([id, text]) => (
+          <button
+            key={id}
+            className="btn shrink-0 rounded-full"
+            aria-pressed={kind === id}
+            onClick={() => setKind(id)}
+          >
+            <Icon name={id === "any" ? "spark" : (id as keyof typeof KINDS)} />
+            {text}
+          </button>
+        ))}
+      </div>
+      <div className="mb-3 grid gap-3 sm:grid-cols-[1fr_auto]">
+        <label className="font-semibold">
           Search by name or topic
           <input
             type="search"
@@ -52,18 +74,23 @@ export function BrowseView() {
             ))}
           </select>
         </label>
-        <label className="font-semibold">
-          Type
-          <select className="input mt-1 font-normal" value={kind} onChange={(e) => setKind(e.target.value)}>
-            <option value="any">Everything</option>
-            {Object.entries(KINDS).map(([id, k]) => (
-              <option key={id} value={id}>
-                {k.many}
-              </option>
-            ))}
-          </select>
-        </label>
       </div>
+      <FilterChips
+        on={[
+          ...(kind !== "any"
+            ? [{ text: KINDS[kind as keyof typeof KINDS].many, off: () => setKind("any") }]
+            : []),
+          ...(interest !== "any"
+            ? [{ text: INTERESTS.find((i) => i.id === interest)!.label, off: () => setInterest("any") }]
+            : []),
+          ...(query.trim() ? [{ text: `“${query.trim()}”`, off: () => setQuery("") }] : []),
+        ]}
+        onClear={() => {
+          setKind("any");
+          setInterest("any");
+          setQuery("");
+        }}
+      />
       <p role="status" className="mb-4 text-soft">
         {shown.length === 0
           ? "Nothing matches that. Try a broader word."

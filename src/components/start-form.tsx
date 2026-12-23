@@ -13,6 +13,7 @@ import {
 import { competitions } from "@/lib/competitions";
 import { MAX_DESCRIPTION } from "@/lib/ranking";
 import { INTERESTS, type Interest } from "@/lib/types";
+import { Icon } from "./icons";
 
 const EXAMPLES: { picked: Interest[]; project: string }[] = [
   { picked: ["writing", "civics"], project: "" },
@@ -82,17 +83,28 @@ export function StartForm({ aiOn }: { aiOn: boolean }) {
           <p id="interests-hint" className="mt-1 text-soft">
             Pick as many as you like.
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {INTERESTS.map((i, n) => (
-              <label key={i.id} className="btn has-checked:border-cyan has-checked:bg-quiet">
+              <label
+                key={i.id}
+                className={`btn relative min-h-24 flex-col text-pretty has-checked:border-cyan has-checked:bg-quiet has-checked:text-cyan has-checked:shadow-[inset_0_0_0_1px_var(--color-cyan)] has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-cyan ${n === INTERESTS.length - 1 ? "max-sm:col-span-2" : ""}`}
+              >
                 <input
                   ref={n === 0 ? first : undefined}
                   type="checkbox"
-                  className="size-4 accent-cyan"
+                  className="absolute inset-0 cursor-pointer opacity-0"
                   checked={picked.includes(i.id)}
                   onChange={() => toggle(i.id)}
                 />
+                <span className="[&>svg]:size-7">
+                  <Icon name={i.id === "college" ? "grant" : i.id} />
+                </span>
                 {i.label}
+                {picked.includes(i.id) && (
+                  <span className="absolute right-2 top-2">
+                    <Icon name="check" />
+                  </span>
+                )}
               </label>
             ))}
           </div>
@@ -145,11 +157,17 @@ export function StartForm({ aiOn }: { aiOn: boolean }) {
           )}
         </details>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-          <button className="btn btn-main text-lg sm:px-6">Next</button>
-          <button type="button" className="btn" onClick={tryExample}>
-            {example === 0 ? "Try an example" : "Try another example"}
-          </button>
+        <button type="button" className="link mt-4 min-h-11" onClick={tryExample}>
+          {example === 0 ? "Try an example" : "Try another example"}
+        </button>
+        {/* Stays in reach on phones once something's picked. */}
+        <div
+          className={`-mx-4 -mb-4 mt-2 flex items-center gap-4 rounded-b-card bg-card p-4 sm:static sm:m-0 sm:p-0 sm:pt-2 ${picked.length > 0 ? "sticky bottom-14 z-10 max-sm:border-t max-sm:border-line/40" : ""}`}
+        >
+          <button className="btn btn-main min-h-12 flex-1 text-lg sm:flex-none sm:px-10">Next</button>
+          <p role="status" className="font-semibold text-soft empty:hidden">
+            {picked.length > 0 && `${picked.length} picked`}
+          </p>
         </div>
       </form>
     </>
