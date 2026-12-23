@@ -17,20 +17,12 @@ const letters = [..."encore"].map((l, i) => `<span style="--i:${i}">${l}</span>`
 
 /**
  * Runs in the browser before the first paint, without waiting for React.
- * Plays once per tab; add ?intro to the address to see it again.
+ * Plays every time the site loads or reloads, but not when moving between its pages.
  */
 function play() {
   const root = document.querySelector<HTMLElement>(".intro");
   if (!root) return;
-  let seen = false;
-  try {
-    seen = !!sessionStorage.getItem("encore-intro");
-    sessionStorage.setItem("encore-intro", "1");
-  } catch {
-    // Storage can be blocked. The animation then just plays every time.
-  }
-  const replay = new URLSearchParams(location.search).has("intro");
-  if ((seen && !replay) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     root.remove();
     return;
   }
