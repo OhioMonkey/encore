@@ -70,6 +70,8 @@ export type DeadlineState = {
 };
 
 export function deadlineState(d: Deadline, now: Date): DeadlineState {
+  if (d.closed) return { state: "closed", closingSoon: false, daysLeft: null };
+  if (d.rolling) return { state: "open", closingSoon: false, daysLeft: null };
   const window = deadlineWindow(d);
   if (!window) return { state: "unsure", closingSoon: false, daysLeft: null };
   const time = now.getTime();
@@ -88,6 +90,8 @@ export const notOpenYet = (c: Competition, now: Date) =>
 
 /** "Saturday, January 30, 2027 at 11:59 PM CST", in the contest's own time zone. */
 export function formatDeadline(d: Deadline) {
+  if (d.closed) return "Closed for now";
+  if (d.rolling) return "No deadline. Start any time.";
   if (!d.date) return "Deadline not confirmed";
   const window = deadlineWindow(d)!;
   if (d.time && d.timeZone)

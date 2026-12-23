@@ -1365,7 +1365,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "ge-reagan-scholarship-2027",
     "name": "GE-Reagan Foundation Scholarship 2027",
     "organizer": "Ronald Reagan Presidential Foundation",
@@ -1447,7 +1447,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "jackie-robinson-scholarship-2027",
     "name": "Jackie Robinson Foundation Scholarship",
     "organizer": "Jackie Robinson Foundation",
@@ -1534,7 +1534,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "live-mas-scholarship-2027",
     "name": "Live Más Scholarship",
     "organizer": "Taco Bell Foundation",
@@ -1650,7 +1650,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "horatio-alger-junior",
     "name": "Horatio Alger National Scholarship for juniors",
     "organizer": "Horatio Alger Association",
@@ -1741,7 +1741,7 @@
       "date": "2027-02-04",
       "quote": "February 4, 2027"
     },
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "cooke-young-scholars-2027",
     "name": "Cooke Young Scholars Program 2027",
     "organizer": "Jack Kent Cooke Foundation",
@@ -1816,7 +1816,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "stossel-essay-contest-2027",
     "name": "Stossel in the Classroom Essay Contest",
     "organizer": "Stossel in the Classroom",
@@ -1899,7 +1899,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "stossel-ai-challenge-2027",
     "name": "Stossel in the Classroom AI Challenge",
     "organizer": "Stossel in the Classroom",
@@ -1981,7 +1981,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "national-civics-bee-2027",
     "name": "National Civics Bee 2027",
     "organizer": "US Chamber of Commerce Foundation",
@@ -2058,7 +2058,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "science-without-borders-2027",
     "name": "Science Without Borders Challenge 2027",
     "organizer": "Khaled bin Sultan Living Oceans Foundation",
@@ -2155,7 +2155,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "sejong-sijo-2027",
     "name": "Sejong Sijo Competition 2027",
     "organizer": "Sejong Cultural Society",
@@ -2211,7 +2211,7 @@
       "date": "2027-01-08",
       "quote": "Jan 8-11: First Contest"
     },
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "usaco-2027",
     "name": "USA Computing Olympiad 2026-2027",
     "organizer": "USACO",
@@ -2276,7 +2276,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "usamts-round-3",
     "name": "USA Mathematical Talent Search, Round 3",
     "organizer": "Art of Problem Solving Initiative",
@@ -2338,7 +2338,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "dosomething-scholarships",
     "name": "DoSomething volunteer scholarships",
     "organizer": "DoSomething.org",
@@ -2450,7 +2450,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "stipendium-hungaricum-2027",
     "name": "Stipendium Hungaricum 2027-2028",
     "organizer": "Tempus Public Foundation, Hungary",
@@ -2523,7 +2523,7 @@
   {
     "sample": false,
     "opens": null,
-    "lastChecked": "2026-12-22",
+    "lastChecked": "2026-12-23",
     "id": "turkiye-scholarships",
     "name": "Türkiye Scholarships for bachelor's degrees",
     "organizer": "Türkiye Scholarships",
@@ -2587,5 +2587,2227 @@
         "quote": "For associate and bachelor's degree candidates %70"
       }
     ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "nasa-internships-summer-2027",
+    "name": "NASA internships, summer 2027",
+    "organizer": "NASA",
+    "kind": "internship",
+    "summary": "Internships at NASA centers in science, engineering, communications and more. Most interns are paid a stipend.",
+    "prize": "Usually paid",
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      },
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      }
+    ],
+    "interests": ["science", "coding", "math"],
+    "needs": "apply",
+    "task": "Apply online with your grades, activities and the projects you'd like to work on.",
+    "officialUrl": "https://www.nasa.gov/learning-resources/internship-programs/",
+    "deadline": {
+      "date": "2027-03-01",
+      "time": "23:59",
+      "timeZone": "America/New_York",
+      "quote": "Summer 2027 Application Deadline: March 1, 2027 (11:59 p.m. EST)"
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "Some NASA internships need you to be 18 and others 16. Check the one you want."
+      },
+      "grade": {
+        "known": true,
+        "quote": "High school seniors (Grade 12) are eligible to apply for the summer session immediately following high school graduation.",
+        "allowed": ["12", "college"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Please note that you must be a U.S. citizen to be eligible to participate.",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "High school seniors (Grade 12) are eligible to apply for the summer session immediately following high school graduation.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen?",
+        "quote": "Please note that you must be a U.S. citizen to be eligible to participate."
+      },
+      {
+        "id": "gpa",
+        "ask": "Is your GPA 3.0 or higher?",
+        "quote": "3.0 on a 4.0 scale"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "stanford-simr-2027",
+    "name": "Stanford Medicine Summer Research Program 2027",
+    "organizer": "Stanford Medicine",
+    "kind": "internship",
+    "summary": "Eight weeks of medical research in a Stanford lab. The page says it heavily favors students who live in the Bay Area.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      }
+    ],
+    "interests": ["science", "helping"],
+    "needs": "apply",
+    "task": "Fill out the online application for a summer in a medical research lab.",
+    "officialUrl": "https://med.stanford.edu/simr.html",
+    "deadline": {
+      "date": "2027-02-22",
+      "time": "23:59",
+      "timeZone": "America/Los_Angeles",
+      "quote": "Applications will be due on Monday, February 22, 2027 (11:59 PST)."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Students must also be 16 years old or older by the start date of the program (June 7, 2027).",
+        "min": 16,
+        "max": null,
+        "asOf": "2027-06-07"
+      },
+      "grade": {
+        "known": true,
+        "quote": "Students must currently be juniors or seniors (as of the fall of 2026).",
+        "allowed": ["11", "12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Students must currently be living in and attending high school in the U.S.",
+        "allowed": ["US"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": true,
+        "quote": "Students must currently be juniors or seniors (as of the fall of 2026).",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen or permanent resident?",
+        "quote": "must be U.S. citizens or permanent residents with a green card in order to apply"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "uthealth-research-2027",
+    "name": "UTHealth Houston High School Summer Research",
+    "organizer": "McGovern Medical School, UTHealth Houston",
+    "kind": "internship",
+    "summary": "Four weeks in June in a biochemistry or medical research lab in Houston, with weekly talks from doctors and scientists.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      }
+    ],
+    "interests": ["science", "helping"],
+    "needs": "apply",
+    "task": "Fill out the application form for a place in a Houston medical school lab.",
+    "officialUrl": "https://med.uth.edu/bmb/high-school-summer-research-program/summer-research-program-application/",
+    "deadline": {
+      "date": "2027-01-15",
+      "time": null,
+      "timeZone": null,
+      "quote": "The application deadline is January 15, 2027 for participation in the summer of 2027."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Applicants must be at least 16 years of age on or before June 7, 2027",
+        "min": 16,
+        "max": null,
+        "asOf": "2027-06-07"
+      },
+      "grade": {
+        "known": false,
+        "note": "The page says juniors and seniors are ideal, but not whether others can apply."
+      },
+      "country": {
+        "known": false,
+        "note": "The page we read doesn't say which countries count."
+      },
+      "team": {
+        "known": true,
+        "quote": "Applicants must be at least 16 years of age on or before June 7, 2027",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "simons-research-2027",
+    "name": "Simons Summer Research Program 2027",
+    "organizer": "Stony Brook University",
+    "kind": "internship",
+    "summary": "High school juniors join a research group at Stony Brook University for the summer. Your school has to nominate you.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      }
+    ],
+    "interests": ["science", "math", "coding"],
+    "needs": "apply",
+    "task": "Get nominated by your school by January 29, then send the application and a $75 fee.",
+    "officialUrl": "https://www.stonybrook.edu/commcms/simons/apply/",
+    "deadline": {
+      "date": "2027-02-05",
+      "time": "23:59",
+      "timeZone": "America/New_York",
+      "quote": "Deadline: February 5, 2027 at 11:59 pm Eastern",
+      "then": "Your school's nomination is due earlier, on January 29."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "At least 16 years old by June 28, 2027",
+        "min": 16,
+        "max": null,
+        "asOf": "2027-06-28"
+      },
+      "grade": {
+        "known": true,
+        "quote": "In your junior year (11th grade) of high school",
+        "allowed": ["11"]
+      },
+      "country": {
+        "known": false,
+        "note": "The page asks about citizenship, but we couldn't confirm if you must live in the US."
+      },
+      "team": {
+        "known": true,
+        "quote": "In your junior year (11th grade) of high school",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen or permanent resident?",
+        "quote": "A U.S. citizen or permanent resident"
+      },
+      {
+        "id": "nominated",
+        "ask": "Can your school nominate you by January 29?",
+        "quote": "Your school’s nomination deadline is January 29, 2027."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "garcia-research-2027",
+    "name": "Garcia Summer Research Program 2027",
+    "organizer": "Stony Brook University",
+    "kind": "internship",
+    "summary": "High school students do materials science research at Stony Brook University. It costs money: the 2026 lab fee was $4,000.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      }
+    ],
+    "interests": ["science"],
+    "needs": "apply",
+    "task": "Send an application, transcript and test scores, and pay a $50 fee.",
+    "officialUrl": "https://www.stonybrook.edu/commcms/garcia/summer-program/apply.html",
+    "deadline": {
+      "date": "2027-02-22",
+      "time": "23:59",
+      "timeZone": null,
+      "quote": "Application Deadline: February 22nd 2027, 11:59PM"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "at least 16 years old on, or before July 4, 2027, no exceptions",
+        "min": 16,
+        "max": null,
+        "asOf": "2027-07-04"
+      },
+      "grade": {
+        "known": true,
+        "quote": "Requirements for Summer 2027 High School applicants",
+        "allowed": ["9", "10", "11", "12"]
+      },
+      "country": {
+        "known": false,
+        "note": "The page we read doesn't say which countries count."
+      },
+      "team": {
+        "known": true,
+        "quote": "Requirements for Summer 2027 High School applicants",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "scores",
+        "ask": "Do you have test scores (PSAT, SAT, ACT, AP, IB or Regents) at the 60th percentile or higher?",
+        "quote": "Standardized test scores (PSAT/SAT/ACT/AP/IB and/or Regents) must be 60th percentile"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "bofa-student-leaders-2027",
+    "name": "Bank of America Student Leaders 2027",
+    "organizer": "Bank of America",
+    "kind": "internship",
+    "summary": "A paid summer internship at a local nonprofit, plus a leadership summit, for students finishing their first year of college.",
+    "prize": "Paid, 7 weeks",
+    "topics": [
+      {
+        "name": "work experience",
+        "keywords": ["job", "work", "career", "business", "nonprofit", "community"]
+      },
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["business", "helping", "civics"],
+    "needs": "apply",
+    "task": "Send an online application and your college transcript.",
+    "officialUrl": "https://about.bankofamerica.com/en/making-an-impact/student-leaders",
+    "deadline": {
+      "date": "2027-02-15",
+      "time": "23:59",
+      "timeZone": "America/New_York",
+      "quote": "The deadline is February 15, 2027, at 11:59 p.m. Eastern Time (8:59 p.m. Pacific Time)."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Be a full-time college student entering your second year of undergraduate college study",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Be a full-time college student entering your second year of undergraduate college study",
+        "allowed": ["college"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Reside in an eligible program location during summer 2027.",
+        "allowed": ["US"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": true,
+        "quote": "Applicants can only apply in the location they plan to reside at",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "second-year",
+        "ask": "Will you start your second year of college full time in fall 2027?",
+        "quote": "Be a full-time college student entering your second year of undergraduate college study at a 2-year or 4-year institution"
+      },
+      {
+        "id": "recent-grad",
+        "ask": "Did you finish high school in the last 24 months?",
+        "quote": "Have achieved your high school diploma or equivalent within the last 24 months at the time of application."
+      },
+      {
+        "id": "work",
+        "ask": "Can you legally work in the US without sponsorship through July 2027?",
+        "quote": "Be legally authorized to work in the United States without sponsorship through the end of July 2027."
+      },
+      {
+        "id": "location",
+        "ask": "Will you live in one of their program locations this summer?",
+        "quote": "Reside in an eligible program location during summer 2027."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "army-stem-internships",
+    "name": "Army STEM Internships and Fellowships",
+    "organizer": "US Army STEM",
+    "kind": "internship",
+    "summary": "Paid research placements in Army and university labs across the US, for high schoolers and college students.",
+    "prize": "Stipend",
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      },
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      }
+    ],
+    "interests": ["science", "coding", "math"],
+    "needs": "apply",
+    "task": "Apply for a research placement with a mentor in a lab near you.",
+    "officialUrl": "https://www.usaeop.com/program/high-school-apprenticeships/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "Application Opening Soon"
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The page doesn't list an age."
+      },
+      "grade": {
+        "known": true,
+        "quote": "Opportunities available for high schoolers, undergraduates",
+        "allowed": ["9", "10", "11", "12", "college"]
+      },
+      "country": {
+        "known": false,
+        "note": "The page asks if you're a US citizen or permanent resident, but doesn't spell out the rule."
+      },
+      "team": {
+        "known": true,
+        "quote": "Apply for research placements at Army and university research labs across the nation.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "nsf-reu",
+    "name": "NSF Research Experiences for Undergraduates",
+    "organizer": "US National Science Foundation",
+    "kind": "internship",
+    "summary": "Paid summer research at colleges across the US, in every science field. Each site runs its own application.",
+    "prize": "Paid, often with housing",
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      }
+    ],
+    "interests": ["science", "math", "coding", "nature"],
+    "needs": "apply",
+    "task": "Search the list of sites and apply to each one you like.",
+    "officialUrl": "https://www.nsf.gov/funding/initiatives/reu/students",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null,
+      "then": "Every site sets its own deadline."
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The page doesn't list an age. Each site can add its own rules."
+      },
+      "grade": {
+        "known": true,
+        "quote": "Undergraduates (college and university students) pursuing an associate or bachelor's degree",
+        "allowed": ["college"]
+      },
+      "country": {
+        "known": true,
+        "quote": "who are U.S. citizens, permanent residents or U.S. nationals are eligible to apply",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Students must apply directly to REU Sites and REU Supplement opportunities.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen, national or permanent resident?",
+        "quote": "who are U.S. citizens, permanent residents or U.S. nationals are eligible to apply"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "navy-seap-2027",
+    "name": "Navy Science and Engineering Apprenticeship (SEAP)",
+    "organizer": "US Department of the Navy",
+    "kind": "internship",
+    "summary": "Eight weeks of paid summer research in a Navy lab, with about 300 places across 38 labs.",
+    "prize": "Stipend",
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      }
+    ],
+    "interests": ["science", "coding", "math"],
+    "needs": "apply",
+    "task": "Pick up to a few Navy labs and apply with a personal statement and a recommendation.",
+    "officialUrl": "https://www.navalsteminterns.us/seap/",
+    "deadline": {
+      "date": "2026-12-02",
+      "time": null,
+      "timeZone": null,
+      "quote": "we have extended our deadline to Dec. 2, 2026.",
+      "next": "This year it was open from September 15 to December 2."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Must be 16 years old or older by the internship start date (see exceptions below)",
+        "min": 16,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "High school students who have completed at least Grade 9 (see exceptions below)",
+        "allowed": ["10", "11", "12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Must be a U.S. citizen (see exceptions below)",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Must be currently enrolled in high school",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen?",
+        "quote": "Must be a U.S. citizen (see exceptions below)"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "bezos-scholars-2027",
+    "name": "Bezos Scholars Program 2027",
+    "organizer": "Bezos Family Foundation",
+    "kind": "program",
+    "summary": "A free year-long leadership program for 11th graders, with a trip to Aspen and support to run a project in your community.",
+    "prize": "Free, with a trip to Aspen",
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      },
+      {
+        "name": "helping a community",
+        "keywords": [
+          "community",
+          "neighborhood",
+          "neighbor",
+          "volunteer",
+          "local",
+          "food bank",
+          "nonprofit",
+          "donate",
+          "donation",
+          "charity",
+          "shelter",
+          "club",
+          "senior",
+          "veteran"
+        ]
+      }
+    ],
+    "interests": ["helping", "civics"],
+    "needs": "apply",
+    "task": "Send a video, three short essays and a recommendation from someone at your school.",
+    "officialUrl": "https://www.bezosscholars.org/eligibility",
+    "deadline": {
+      "date": "2027-01-12",
+      "time": null,
+      "timeZone": null,
+      "quote": "Applications are now open and close on January 12, 2027."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Be a junior at the time they apply to the program.",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Be a junior at the time they apply to the program.",
+        "allowed": ["11"]
+      },
+      "country": {
+        "known": true,
+        "quote": "a student must be enrolled in and attend an eligible U.S. public high school",
+        "allowed": ["US"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": true,
+        "quote": "Be a junior at the time they apply to the program.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "public",
+        "ask": "Do you go to a US public high school?",
+        "quote": "a student must be enrolled in and attend an eligible U.S. public high school"
+      },
+      {
+        "id": "school",
+        "ask": "Does your school meet one of their school rules, like 30% of students getting free or reduced lunch?",
+        "quote": "At least 30% of the school’s students qualify for free or reduced lunch."
+      },
+      {
+        "id": "gpa",
+        "ask": "Is your unweighted GPA 3.0 or higher?",
+        "quote": "Have a minimum unweighted GPA of 3.0."
+      },
+      {
+        "id": "dates",
+        "ask": "Are you free June 24 to 30, 2027?",
+        "quote": "attend all dates for the all-expenses-paid trip to Aspen, Colorado, June 24 -30, 2027."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "girls-who-code-pathways",
+    "name": "Girls Who Code Pathways, spring 2027",
+    "organizer": "Girls Who Code",
+    "kind": "program",
+    "summary": "A free online program in game design, data science, AI, cybersecurity or web development. Beginners are welcome.",
+    "prize": "Free",
+    "topics": [
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      }
+    ],
+    "interests": ["coding"],
+    "needs": "apply",
+    "task": "Apply online, then learn on your own schedule from March 1 to April 16.",
+    "officialUrl": "https://girlswhocode.com/programs/pathways",
+    "deadline": {
+      "date": "2027-01-06",
+      "time": null,
+      "timeZone": null,
+      "quote": "Apply for Pathways by January 6."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "within the U.S. (ages 13 - 19) and internationally (ages 14 - 18)",
+        "min": 14,
+        "max": 18,
+        "asOf": null,
+        "minByCountry": {
+          "US": 13
+        }
+      },
+      "grade": {
+        "known": true,
+        "quote": "9th-12th girls and non-binary students, including rising 9th grade students",
+        "allowed": ["8", "9", "10", "11", "12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Open to U.S. and international students.",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Yes, both the application and participation in the program are completely free.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "who",
+        "ask": "Are you a girl or a non-binary student?",
+        "quote": "The program is open to girls and non-binary students"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "kode-with-klossy-2027",
+    "name": "Kode With Klossy camps 2027",
+    "organizer": "Kode With Klossy",
+    "kind": "program",
+    "summary": "Free coding camps for young women and gender-expansive teens, online and in a few cities. No experience needed.",
+    "prize": "Free",
+    "topics": [
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      }
+    ],
+    "interests": ["coding", "art"],
+    "needs": "apply",
+    "task": "Sign up to hear when 2027 applications open, then apply.",
+    "officialUrl": "https://www.kodewithklossy.com/programs",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "Sign up to be notified when programs are open for 2027."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "FREE onboarding programs that serve scholars ages 13-18",
+        "min": 13,
+        "max": 18,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "FREE onboarding programs that serve scholars ages 13-18",
+        "allowed": "any"
+      },
+      "country": {
+        "known": false,
+        "note": "The page we read doesn't say which countries count."
+      },
+      "team": {
+        "known": true,
+        "quote": "FREE onboarding programs that serve scholars ages 13-18",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "who",
+        "ask": "Are you a young woman or gender-expansive?",
+        "quote": "for young women and gender-expansive people"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "promys-2027",
+    "name": "PROMYS 2027",
+    "organizer": "PROMYS, Boston University",
+    "kind": "program",
+    "summary": "Six weeks of deep math in Boston. It's free for US students whose families make under $100,000 a year.",
+    "prize": "Free under $100,000 family income",
+    "topics": [
+      {
+        "name": "math",
+        "keywords": ["math", "algebra", "geometry", "proof", "statistics", "calculus", "puzzle"]
+      }
+    ],
+    "interests": ["math"],
+    "needs": "apply",
+    "task": "Solve a set of hard math problems and send them with a transcript and recommendation.",
+    "officialUrl": "https://promys.org/programs/promys/for-students/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "Application Deadline: end of February 2027 TBD",
+      "then": "They expect it to be at the end of February 2027."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Be 14–18 years old",
+        "min": 14,
+        "max": 18,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Have completed 9th grade (or its equivalent)",
+        "allowed": ["10", "11", "12"]
+      },
+      "country": {
+        "known": false,
+        "note": "They take international students, but we didn't confirm every country."
+      },
+      "team": {
+        "known": true,
+        "quote": "Be 14–18 years old",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "harvard-pre-college-2027",
+    "name": "Harvard Pre-College Summer Program 2027",
+    "organizer": "Harvard Summer School",
+    "kind": "program",
+    "summary": "Two weeks of non-credit classes on Harvard's campus. It costs $6,250 plus a $75 fee, and you can ask for financial aid.",
+    "prize": "Costs $6,250, aid available",
+    "topics": [
+      {
+        "name": "college classes",
+        "keywords": ["college", "campus", "class", "writing", "law", "psychology", "business"]
+      }
+    ],
+    "interests": ["science", "writing", "business", "civics"],
+    "needs": "apply",
+    "task": "Send an application, transcript and counselor report, and pay a $75 fee.",
+    "officialUrl": "https://summer.harvard.edu/high-school-programs/pre-college-program/",
+    "deadline": {
+      "date": "2027-02-10",
+      "time": null,
+      "timeZone": null,
+      "quote": "Regular Application & Financial Aid Deadline: Wednesday, February 10, 2027",
+      "label": "Regular and financial aid deadline"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Are at least 16 years old by June 13, 2027, and will not turn 19 years old before July 31, 2027.",
+        "min": 16,
+        "max": 18,
+        "asOf": "2027-06-13"
+      },
+      "grade": {
+        "known": true,
+        "quote": "Our Pre-College Program is open to rising juniors and seniors.",
+        "allowed": ["10", "11"]
+      },
+      "country": {
+        "known": false,
+        "note": "The part we read doesn't say which countries count."
+      },
+      "team": {
+        "known": true,
+        "quote": "Will graduate from high school and enter college in 2028 or 2029.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "hack-club",
+    "name": "Hack Club",
+    "organizer": "Hack Club",
+    "kind": "program",
+    "summary": "A free worldwide community of teenagers who build projects, run clubs and go to hackathons together.",
+    "prize": "Free",
+    "topics": [
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      }
+    ],
+    "interests": ["coding", "art", "business"],
+    "needs": "do",
+    "task": "Join online, build something and share it, or start a club at your school.",
+    "officialUrl": "https://hackclub.com/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "Hack Club is free for every teenager, forever.",
+      "rolling": true
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "For all teens aged 13–18.",
+        "min": 13,
+        "max": 18,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "For all teens aged 13–18.",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "For all teens aged 13–18.",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "For all teens aged 13–18.",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "mit-rsi",
+    "name": "Research Science Institute (RSI)",
+    "organizer": "Center for Excellence in Education",
+    "kind": "program",
+    "summary": "A free summer of research at MIT, and at Stanford too in 2027, for about 150 of the world's top 11th graders.",
+    "prize": "Free",
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      },
+      {
+        "name": "math",
+        "keywords": ["math", "algebra", "geometry", "proof", "statistics", "calculus", "puzzle"]
+      }
+    ],
+    "interests": ["science", "math", "coding"],
+    "needs": "apply",
+    "task": "Apply in 11th grade with essays, test scores and recommendations.",
+    "officialUrl": "https://www.cee.org/programs/research-science-institute",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "Applications for RSI 2027 are closed.",
+      "closed": true,
+      "next": "The page doesn't say when the next one opens. Check it in the fall of 11th grade."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "High school juniors are eligible. High school seniors are not.",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "High school juniors are eligible. High school seniors are not.",
+        "allowed": ["11"]
+      },
+      "country": {
+        "known": false,
+        "note": "Rules for students outside the US are separate. Check the page."
+      },
+      "team": {
+        "known": true,
+        "quote": "High school juniors are eligible. High school seniors are not.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "mit-mites",
+    "name": "MITES Summer and Semester",
+    "organizer": "MIT",
+    "kind": "program",
+    "summary": "Free STEM programs at MIT for 11th graders. Room and food are covered in the summer. You only pay to get there.",
+    "prize": "Free",
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      },
+      {
+        "name": "math",
+        "keywords": ["math", "algebra", "geometry", "proof", "statistics", "calculus", "puzzle"]
+      }
+    ],
+    "interests": ["science", "math", "coding", "college"],
+    "needs": "apply",
+    "task": "Apply online in the fall of 11th grade.",
+    "officialUrl": "https://mites.mit.edu/discover-mites/mites-summer/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null,
+      "then": "Applications are in the fall of 11th grade.",
+      "next": "You can apply in the fall of 11th grade."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "High school juniors",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Eligible students can apply online during the fall semester of their junior year in high school.",
+        "allowed": ["11"]
+      },
+      "country": {
+        "known": true,
+        "quote": "U.S. citizens or permanent residents",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Eligible students can apply online during the fall semester of their junior year in high school.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen or permanent resident?",
+        "quote": "U.S. citizens or permanent residents"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "cbyx-germany",
+    "name": "CBYX year in Germany",
+    "organizer": "US Department of State",
+    "kind": "program",
+    "summary": "A US government scholarship for a year of high school in Germany. You don't need to know German.",
+    "prize": "Free year abroad",
+    "topics": [
+      {
+        "name": "studying abroad",
+        "keywords": ["abroad", "international", "language", "travel", "culture", "exchange"]
+      }
+    ],
+    "interests": ["writing", "civics", "college"],
+    "needs": "apply",
+    "task": "Apply through the group for your state, with essays and an interview.",
+    "officialUrl": "https://usagermanyscholarship.org/apply/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "The 2027-28 program is no longer accepting applications.",
+      "closed": true,
+      "next": "The rules for 2028-29 will be on the page when it opens."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Aged 15 to 18 ½ on August 1 of the program departure year",
+        "min": 15,
+        "max": 18,
+        "asOf": "2027-08-01"
+      },
+      "grade": {
+        "known": true,
+        "quote": "A current high school student at the time of application",
+        "allowed": ["9", "10", "11", "12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Comply with U.S. Department of State eligibility policy for American Outbound Youth Programs",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "A current high school student at the time of application",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen?",
+        "quote": "A U.S. citizen"
+      },
+      {
+        "id": "gpa",
+        "ask": "Is your GPA 2.5 or higher?",
+        "quote": "with a GPA of 2.5 or higher on a 4.0 scale"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "nsli-y",
+    "name": "NSLI-Y language study abroad",
+    "organizer": "US Department of State",
+    "kind": "program",
+    "summary": "A US government scholarship for high schoolers to learn languages like Arabic, Chinese, Korean or Russian abroad or online.",
+    "prize": "Scholarship",
+    "topics": [
+      {
+        "name": "studying abroad",
+        "keywords": ["abroad", "international", "language", "travel", "culture", "exchange"]
+      }
+    ],
+    "interests": ["writing", "civics"],
+    "needs": "apply",
+    "task": "Apply with essays, a transcript and recommendations, then do an interview.",
+    "officialUrl": "https://www.nsliforyouth.org/",
+    "deadline": {
+      "date": "2026-11-12",
+      "time": "16:00",
+      "timeZone": "America/New_York",
+      "quote": "The application deadline is November 12, 2026 at 4:00 PM ET.",
+      "next": "This year's deadline was November 12."
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The page we read doesn't list the ages."
+      },
+      "grade": {
+        "known": true,
+        "quote": "a merit-based scholarship program for American high school students",
+        "allowed": ["9", "10", "11", "12"]
+      },
+      "country": {
+        "known": false,
+        "note": "It's for American students. The page we read doesn't list every rule."
+      },
+      "team": {
+        "known": true,
+        "quote": "a merit-based scholarship program for American high school students",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "coca-cola-scholars",
+    "name": "Coca-Cola Scholars Program",
+    "organizer": "Coca-Cola Scholars Foundation",
+    "kind": "scholarship",
+    "summary": "One of the biggest scholarships for high school seniors who lead and serve. The first step needs no essays, transcript or recommendations.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["college", "helping"],
+    "needs": "apply",
+    "task": "Fill out a short first application at the start of 12th grade.",
+    "officialUrl": "https://www.coca-colascholarsfoundation.org/apply/",
+    "deadline": {
+      "date": "2026-09-30",
+      "time": "17:00",
+      "timeZone": "America/New_York",
+      "quote": "The deadline for the 2027 Coke Scholars application is 5pm Eastern on September 30, 2026.",
+      "next": "It's open August 3 to September 30 each year."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "students currently enrolled in high school with plans to graduate during the current academic year",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "students currently enrolled in high school with plans to graduate during the current academic year",
+        "allowed": ["12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "attending school in one of the 50 U.S. states, the District of Columbia, Puerto Rico, or select DoD schools",
+        "allowed": ["US", "PR"],
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "students currently enrolled in high school with plans to graduate during the current academic year",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "status",
+        "ask": "Are you a US citizen, national, permanent resident or refugee?",
+        "quote": "U.S. Citizens, U.S. Nationals, U.S. Permanent Residents, Refugees, Asylees"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "elks-mvs",
+    "name": "Elks Most Valuable Student",
+    "organizer": "Elks National Foundation",
+    "kind": "scholarship",
+    "summary": "500 scholarships a year for high school seniors going to a four-year college. You don't need to know anyone in the Elks.",
+    "prize": "$1,000 to $7,500 a year",
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["college", "helping"],
+    "needs": "apply",
+    "task": "Fill out the online application in the fall of 12th grade.",
+    "officialUrl": "https://www.elks.org/scholars/scholarships/mvs.cfm",
+    "deadline": {
+      "date": "2026-11-12",
+      "time": "23:59",
+      "timeZone": "America/Los_Angeles",
+      "quote": "The 2027 MVS application closes on November 12, 2026 at 11:59 p.m. Pacific Time.",
+      "next": "This year it was open August 1 to November 12."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Current high school seniors, or the equivalent, who are citizens of the United States are eligible to apply.",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Current high school seniors, or the equivalent, who are citizens of the United States are eligible to apply.",
+        "allowed": ["12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Applicants must be citizens of the United States on the date their applications are submitted",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Current high school seniors, or the equivalent, who are citizens of the United States are eligible to apply.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen?",
+        "quote": "Applicants must be citizens of the United States on the date their applications are submitted"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "gates-scholarship",
+    "name": "The Gates Scholarship",
+    "organizer": "Gates Foundation",
+    "kind": "scholarship",
+    "summary": "Pays whatever college costs other aid doesn't cover, for outstanding high school seniors from low-income families.",
+    "prize": "The rest of your college costs",
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["college"],
+    "needs": "apply",
+    "task": "Apply the summer before 12th grade or right as it starts.",
+    "officialUrl": "https://www.thegatesscholarship.org/scholarship",
+    "deadline": {
+      "date": "2026-09-15",
+      "time": null,
+      "timeZone": null,
+      "quote": "Deadline Sept 15 2026",
+      "next": "This year it was open July 15 to September 15."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "A high school senior",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "A high school senior",
+        "allowed": ["12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "A US citizen or permanent resident",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "A high school senior",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "pell",
+        "ask": "Would you qualify for a federal Pell Grant?",
+        "quote": "Pell-eligible"
+      },
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen or permanent resident?",
+        "quote": "A US citizen or permanent resident"
+      },
+      {
+        "id": "gpa",
+        "ask": "Is your weighted GPA 3.3 or higher?",
+        "quote": "minimum cumulative weighted GPA of 3.3 on a 4.0 scale (or equivalent)"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "ncwit-aspirations",
+    "name": "NCWIT Aspirations in Computing Award",
+    "organizer": "NCWIT",
+    "kind": "badge",
+    "summary": "An award for high school students who are into computing, with national and regional winners and a community to join.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      }
+    ],
+    "interests": ["coding"],
+    "needs": "apply",
+    "task": "Join the free community, then answer questions about your computing experience and goals.",
+    "officialUrl": "https://www.aspirations.org/award-programs/aic-high-school-award",
+    "deadline": {
+      "date": "2026-10-27",
+      "time": "22:00",
+      "timeZone": "America/New_York",
+      "quote": "applicants must submit a completed application by the final deadline at 10:00 p.m. ET on October 27, 2026",
+      "next": "This year it was open September 1 to October 27."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "They are 13 years of age or older at the time of creating an aspirations.org account.",
+        "min": 13,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Students in grades 9 through 12 involved in technology are welcome to join the free AiC Community and apply.",
+        "allowed": ["9", "10", "11", "12"]
+      },
+      "country": {
+        "known": false,
+        "note": "The national award has US residency rules. Check the page for yours."
+      },
+      "team": {
+        "known": true,
+        "quote": "Applicants may reapply each year",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "congressional-app-challenge",
+    "name": "Congressional App Challenge",
+    "organizer": "US House of Representatives",
+    "kind": "competition",
+    "summary": "Make an app, and your member of Congress picks a winner for your district. Beginners enter every year.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      },
+      {
+        "name": "government and history",
+        "keywords": [
+          "government",
+          "civics",
+          "congress",
+          "law",
+          "policy",
+          "politics",
+          "history",
+          "vote",
+          "voting",
+          "debate",
+          "rights"
+        ]
+      }
+    ],
+    "interests": ["coding", "civics"],
+    "needs": "make",
+    "task": "Build an app alone or with friends and send a short video about it.",
+    "officialUrl": "https://www.congressionalappchallenge.us/students/rules/",
+    "deadline": {
+      "date": "2026-10-26",
+      "time": null,
+      "timeZone": null,
+      "quote": "October 26 – Deadline for students to register and submit their app online",
+      "next": "It launches in May. This year's deadline was October 26."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "you must be a middle or high school student at the time of app submission",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "you must be a middle or high school student at the time of app submission",
+        "allowed": ["6", "7", "8", "9", "10", "11", "12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "All competing students must be U.S. residents at the time of submission.",
+        "allowed": ["US", "AS", "GU", "MP", "PR", "VI"],
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "If competing as a team, at least half of the teammates must be eligible",
+        "min": 1,
+        "max": null,
+        "unsureAbove": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "congressional-award",
+    "name": "The Congressional Award",
+    "organizer": "The Congressional Award Foundation",
+    "kind": "badge",
+    "summary": "The US Congress's award for young people. You earn bronze, silver and gold medals by reaching goals you set yourself.",
+    "prize": "Certificates and medals",
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["helping", "civics", "college"],
+    "needs": "do",
+    "task": "Set goals in service, personal growth, fitness and exploring, then log your hours.",
+    "officialUrl": "https://www.congressionalaward.org/the-program/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "You move at your own pace, on your own or with your friends.",
+      "rolling": true
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "The program is open to all youth in the US between the ages of 14 and 24",
+        "min": 14,
+        "max": 24,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "The program is open to all youth in the US between the ages of 14 and 24",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "The program is open to all youth in the US between the ages of 14 and 24",
+        "allowed": ["US"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": true,
+        "quote": "You move at your own pace, on your own or with your friends.",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "cs-fifty-certificate",
+    "name": "CS50x certificate",
+    "organizer": "Harvard University",
+    "kind": "badge",
+    "summary": "Harvard's famous intro to computer science, free online, with a free certificate if you finish the work.",
+    "prize": "Free certificate",
+    "topics": [
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      }
+    ],
+    "interests": ["coding"],
+    "needs": "do",
+    "task": "Score at least 70% on every problem set and the final project.",
+    "officialUrl": "https://cs50.harvard.edu/x/certificate/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The page we read doesn't list an age."
+      },
+      "grade": {
+        "known": true,
+        "quote": "you will be eligible for a free CS50 Certificate",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "you will be eligible for a free CS50 Certificate",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "If you submit and receive a score of at least 70% on each of this course’s problem sets as well as its final project",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "elements-of-ai",
+    "name": "Elements of AI",
+    "organizer": "University of Helsinki and MinnaLearn",
+    "kind": "badge",
+    "summary": "A free online course that explains what AI can and can't do. The first part needs no coding or hard math.",
+    "prize": "Free",
+    "topics": [
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      }
+    ],
+    "interests": ["coding", "science"],
+    "needs": "do",
+    "task": "Work through the course and its exercises online.",
+    "officialUrl": "https://www.elementsofai.com/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "The courses combine theory with practical exercises and can be completed at your own pace.",
+      "rolling": true
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "We want to encourage as broad a group of people as possible to learn what AI is",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "a free online course for everyone interested in learning what AI is",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "a free online course for everyone interested in learning what AI is",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "can be completed at your own pace",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "google-skill-badges",
+    "name": "Google Skills badges",
+    "organizer": "Google",
+    "kind": "badge",
+    "summary": "Digital badges in cloud, data and AI that you can put on a resume or profile. Some lessons use paid credits.",
+    "prize": "Digital badges",
+    "topics": [
+      {
+        "name": "tech skills",
+        "keywords": [
+          "code",
+          "coding",
+          "programming",
+          "python",
+          "web",
+          "app",
+          "website",
+          "ai",
+          "data",
+          "cybersecurity",
+          "software"
+        ]
+      }
+    ],
+    "interests": ["coding", "business"],
+    "needs": "do",
+    "task": "Finish a set of hands-on courses to earn each badge.",
+    "officialUrl": "https://www.skills.google/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The page we read doesn't list an age."
+      },
+      "grade": {
+        "known": true,
+        "quote": "No prerequisites required.",
+        "allowed": "any"
+      },
+      "country": {
+        "known": false,
+        "note": "The page we read doesn't say which countries count."
+      },
+      "team": {
+        "known": true,
+        "quote": "Prove your practical, technical skills with skill badges.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "ap-scholar",
+    "name": "AP Scholar awards",
+    "organizer": "College Board",
+    "kind": "badge",
+    "summary": "Awards for doing well on several AP exams. You don't apply. College Board gives them out when scores arrive in July.",
+    "prize": "Goes on your score report",
+    "topics": [
+      {
+        "name": "school",
+        "keywords": ["ap", "exam", "exams", "class", "grades"]
+      }
+    ],
+    "interests": ["college", "science", "math", "writing", "civics"],
+    "needs": "do",
+    "task": "Score 3 or higher on three or more AP exams.",
+    "officialUrl": "https://apstudents.collegeboard.org/awards-recognitions/ap-scholar-award",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null
+    },
+    "rules": {
+      "age": {
+        "known": false,
+        "note": "The page doesn't list an age."
+      },
+      "grade": {
+        "known": true,
+        "quote": "Granted to students who receive scores of 3 or higher on three or more AP Exams.",
+        "allowed": "any"
+      },
+      "country": {
+        "known": false,
+        "note": "Some of these awards depend on where you go to school."
+      },
+      "team": {
+        "known": true,
+        "quote": "Granted to students who receive scores of 3 or higher on three or more AP Exams.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "zooniverse",
+    "name": "Zooniverse research volunteer",
+    "organizer": "Zooniverse",
+    "kind": "badge",
+    "summary": "Help real scientists by sorting photos of galaxies, animals or old diaries online. It's volunteer experience you can do from home.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "research",
+        "keywords": [
+          "research",
+          "lab",
+          "science",
+          "biology",
+          "chemistry",
+          "physics",
+          "medicine",
+          "engineering",
+          "experiment"
+        ]
+      },
+      {
+        "name": "the environment",
+        "keywords": [
+          "environment",
+          "climate",
+          "recycle",
+          "recycling",
+          "waste",
+          "energy",
+          "solar",
+          "garden",
+          "water",
+          "nature",
+          "pollution",
+          "ocean",
+          "conservation",
+          "compost",
+          "wildlife",
+          "tree"
+        ]
+      }
+    ],
+    "interests": ["science", "nature", "helping", "civics"],
+    "needs": "do",
+    "task": "Pick a project and start sorting. No training needed.",
+    "officialUrl": "https://www.zooniverse.org/about",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "We make it easy for anyone to contribute to real academic research, on their own computer, at their convenience.",
+      "rolling": true
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "You don't need any specialized background, training, or expertise to participate in Zooniverse projects.",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Anyone can be a researcher",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "Anyone can be a researcher",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Anyone can be a researcher",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-23",
+    "id": "junior-ranger",
+    "name": "National Park Junior Ranger badges",
+    "organizer": "US National Park Service",
+    "kind": "badge",
+    "summary": "Badges from US national parks. Most are aimed at ages 5 to 14, but anyone can earn them, and some work online.",
+    "prize": "Badge or certificate",
+    "topics": [
+      {
+        "name": "the environment",
+        "keywords": [
+          "environment",
+          "climate",
+          "recycle",
+          "recycling",
+          "waste",
+          "energy",
+          "solar",
+          "garden",
+          "water",
+          "nature",
+          "pollution",
+          "ocean",
+          "conservation",
+          "compost",
+          "wildlife",
+          "tree"
+        ]
+      }
+    ],
+    "interests": ["nature", "civics"],
+    "needs": "do",
+    "task": "Finish a park's activity booklet, in the park or online.",
+    "officialUrl": "https://www.nps.gov/kids/junior-rangers.htm",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Many programs are targeted to ages 5 –14, but are available to all.",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Many programs are targeted to ages 5 –14, but are available to all.",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "Many programs are targeted to ages 5 –14, but are available to all.",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "People of all abilities are welcome.",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": []
   }
 ]

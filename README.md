@@ -1,12 +1,12 @@
 # Encore
 
-**Find scholarships and contests that fit you.**
+**Find what you can apply for.**
 
-Students miss out because every scholarship and contest hides its rules on a different page. Encore asks what you're into, checks the rules for you, and shows which ones you can enter and what you still need to check. You don't need a finished project, but you can add one for better matches.
+Students miss out because every scholarship, contest and internship hides its rules on a different page. Encore asks what you're into, checks the rules for you, and shows which ones you can enter and what you still need to check. You don't need a finished project, but you can add one for better matches.
 
 Try it: https://encore-tan-six.vercel.app
 
-It has 27 real scholarships and contests, with rules quoted word for word from their official pages (read December 22 and 23, 2026).
+It has 58 real scholarships, contests, internships, programs and badges, with rules quoted word for word from their official pages (read December 22 and 23, 2026). It also searches 6,196 US colleges from the Department of Education's College Scorecard. It isn't every opportunity there is, and the site says so.
 
 Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 
@@ -15,6 +15,8 @@ Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 1. You pick what you're into, like writing, coding or helping people. If you've already made something, you can describe it too.
 2. You answer a few quick questions: age, grade and country. If you added a project, it also asks about your team and past entries.
 3. You get match cards, each marked **You can enter** or **Check first**, with a **Closing soon** tag when 14 days or fewer are left.
+
+A "Not yet, but plan for these" list shows things that have closed for now or are for older students, so nobody finds out too late.
 
 You can also filter and sort, search with Ctrl+K or Cmd+K, compare up to three contests, save them with a to-do list, and add deadlines to your calendar.
 
@@ -40,6 +42,8 @@ AI ranking is optional. To turn it on, copy `.env.example` to `.env.local` and a
 | `npm run check:quotes` | Opens every official page and checks each quote is really on it |
 | `npm run lint` | Looks for code mistakes |
 | `npm run build` | Checks the data, then builds the site |
+
+To update the colleges, download the College Scorecard file and run `node scripts/build-colleges.mjs <file> "<date it was updated>"`.
 
 To deploy, import the repo in Vercel. Add `ANTHROPIC_API_KEY` there if you want AI ranking, then redeploy.
 

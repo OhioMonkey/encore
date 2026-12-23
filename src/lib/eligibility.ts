@@ -23,7 +23,11 @@ const unknown = (message: string): Outcome => ({ result: "unknown", message });
 
 function checkDeadline(c: Competition, now: Date): Outcome {
   const { state } = deadlineState(c.deadline, now);
-  if (state === "closed") return fail(`This closed on ${formatDate(c.deadline.date!)}.`);
+  if (c.deadline.rolling) return pass("There's no deadline. You can start any time.");
+  if (state === "closed")
+    return fail(
+      c.deadline.date ? `This closed on ${formatDate(c.deadline.date)}.` : "This has closed for now.",
+    );
   if (!c.deadline.date) return unknown("We couldn't confirm the deadline.");
   if (state === "unsure")
     return unknown("We couldn't confirm the exact minute it closes. Enter at least a day early.");
@@ -232,6 +236,27 @@ export function judge(c: Competition, answers: Answers, now: Date, confirmed: Co
       : "enter";
 
   return { status, closingSoon: status !== "no" && deadlineState(c.deadline, now).closingSoon, checks };
+}
+
+/**
+ * True when nothing rules the student out except time, and there's still a chance ahead:
+ * they're too young or in too low a grade, or it has closed and they'd still fit next year.
+ */
+export function worthWaitingFor(c: Competition, a: Answers, verdict: Verdict) {
+  const { age, grade } = c.rules;
+  const failed = verdict.checks.filter((k) => k.result === "fail").map((k) => k.rule);
+  if (failed.length === 0 || failed.some((r) => !["deadline", "age", "grade"].includes(r))) return false;
+
+  const minAge = age.known ? (age.minByCountry?.[a.country] ?? age.min) : null;
+  if (failed.includes("age") && (minAge === null || a.age >= minAge)) return false;
+  if (failed.includes("deadline") && age.known && age.max !== null && a.age + 1 > age.max) return false;
+
+  // "none" isn't a step after college, so it can't count as a later grade.
+  const steps = GRADES.map((g) => g.id).filter((g) => g !== "none");
+  const mine = steps.findIndex((g) => g === a.grade);
+  const limited = grade.known && grade.allowed !== "any" ? grade.allowed : null;
+  if (!limited) return true;
+  return mine >= 0 && steps.slice(mine + 1).some((g) => limited.includes(g));
 }
 
 /** The most useful official quote to show: the first rule that fails or isn't settled. */

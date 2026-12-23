@@ -15,7 +15,7 @@ const hrefs = (q: string, k = known()) => answerFromSite(q, k).links.map((l) => 
 
 describe("the owl without AI", () => {
   it("lists the next deadlines, soonest first", () => {
-    expect(hrefs("What closes next?")[0]).toBe("/browse/live-mas-scholarship-2027");
+    expect(hrefs("What closes next?")[0]).toBe("/browse/girls-who-code-pathways");
   });
 
   it("finds a contest by name", () => {

@@ -9,10 +9,10 @@ export default function Home() {
     <div className="mx-auto max-w-2xl">
       <div className="flex items-center gap-6">
         <div>
-          <h1>Find scholarships and contests that fit you.</h1>
+          <h1>Find what you can apply for.</h1>
           <p className="mt-3 text-lg text-soft">
-            Tell us what you&apos;re into. We&apos;ll check the rules and show you which ones you can enter.
-            You don&apos;t need a finished project.
+            Scholarships, contests, internships, programs and badges. Tell us what you&apos;re into and
+            we&apos;ll check the rules for you.
           </p>
         </div>
         <Image

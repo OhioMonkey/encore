@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { competitions } from "@/lib/competitions";
+import { KINDS } from "@/lib/types";
 import { Icon } from "./icons";
 
 const places = [
@@ -13,7 +14,7 @@ const places = [
   { label: "How it works and privacy", hint: "Page", href: "/how-it-works" },
   ...competitions.map((c) => ({
     label: c.name,
-    hint: c.kind === "scholarship" ? "Scholarship" : "Competition",
+    hint: KINDS[c.kind].one,
     href: `/browse/${c.id}`,
   })),
 ];

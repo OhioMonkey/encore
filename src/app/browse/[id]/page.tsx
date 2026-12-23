@@ -8,7 +8,7 @@ import { DeadlineText, OfficialLink } from "@/components/match-card";
 import { RuleList } from "@/components/rule-list";
 import { competitions, getCompetition } from "@/lib/competitions";
 import { formatDate } from "@/lib/deadline";
-import { NEEDS } from "@/lib/types";
+import { KINDS, NEEDS } from "@/lib/types";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -55,7 +55,7 @@ export default async function CompetitionPage({ params }: Props) {
       <div className="mb-2 mt-2">{c.sample && <SampleBadge />}</div>
       <h1>{c.name}</h1>
       <p className="mt-2 text-soft">
-        {c.kind === "scholarship" ? "Scholarship" : "Competition"} by {c.organizer}
+        {KINDS[c.kind].one} by {c.organizer}
         {c.prize && ` · ${c.prize}`}
       </p>
       <p className="mt-4 text-lg">{c.summary}</p>

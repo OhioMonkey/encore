@@ -9,7 +9,7 @@ export default function ResultsPage() {
   return (
     <>
       <Steps now={3} />
-      <h1 className="mb-6">Scholarships and contests for you</h1>
+      <h1 className="mb-6">What you can go for</h1>
       <ResultsView aiOn={aiIsOn()} />
     </>
   );

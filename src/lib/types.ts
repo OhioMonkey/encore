@@ -28,11 +28,21 @@ export const INTERESTS = [
 
 export type Interest = (typeof INTERESTS)[number]["id"];
 
+/** The kinds of things on the list, in the order the filters show them. */
+export const KINDS = {
+  scholarship: { one: "Scholarship", many: "Scholarships" },
+  competition: { one: "Competition", many: "Competitions" },
+  internship: { one: "Internship", many: "Internships and research" },
+  program: { one: "Program", many: "Programs" },
+  badge: { one: "Badge or award", many: "Badges and awards" },
+} as const;
+
 /** What a contest asks of you. Only "project" needs something you've already done. */
 export const NEEDS = {
   apply: "Just apply",
   make: "Make something for it",
   project: "Bring a project",
+  do: "Do it any time",
 } as const;
 
 export type Grade = (typeof GRADES)[number]["id"];

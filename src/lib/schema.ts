@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { GRADES, INTERESTS, NEEDS } from "./types";
+import { GRADES, INTERESTS, KINDS, NEEDS } from "./types";
 
 /**
  * The shape of one entry in src/data/competitions.json, and the checks that
@@ -7,6 +7,7 @@ import { GRADES, INTERESTS, NEEDS } from "./types";
  */
 
 const interestIds = INTERESTS.map((i) => i.id) as [string, ...string[]];
+const kinds = Object.keys(KINDS) as [keyof typeof KINDS, ...(keyof typeof KINDS)[]];
 const needs = Object.keys(NEEDS) as [keyof typeof NEEDS, ...(keyof typeof NEEDS)[]];
 const gradeIds = GRADES.map((g) => g.id) as [string, ...string[]];
 
@@ -109,7 +110,7 @@ export const competitionSchema = z
     sample: z.boolean(),
     name: z.string().trim().min(3),
     organizer: z.string().trim().min(2),
-    kind: z.enum(["competition", "scholarship"]),
+    kind: z.enum(kinds),
     summary: z.string().trim().min(20),
     prize: z.string().trim().min(2).nullable(),
     topics: z
@@ -132,6 +133,12 @@ export const competitionSchema = z
       timeZone: z.string().refine(isTimeZone, "Use a name like America/New_York").nullable(),
       quote: quote.nullable(),
       url,
+      /** True when the page makes clear you can start any day. The quote has to show it. */
+      rolling: z.literal(true).optional(),
+      /** True when the page says it has closed but gives no date. */
+      closed: z.literal(true).optional(),
+      /** When it's likely to open again, for one that has closed or that's for older students. */
+      next: z.string().min(10).optional(),
       /** What has to be done by then, if it isn't the full entry. */
       label: z.string().min(3).optional(),
       /** Any later step, in plain words. */
@@ -169,6 +176,11 @@ export const competitionSchema = z
 
     if (entry.deadline.date && !entry.deadline.quote)
       fail(["deadline", "quote"], "Quote the words that give the deadline");
+
+    if (entry.deadline.closed && (entry.deadline.date || entry.deadline.rolling || !entry.deadline.quote))
+      fail(["deadline"], "Closed with no date needs a quote and can't have a date");
+    if (entry.deadline.rolling && (entry.deadline.date || !entry.deadline.quote))
+      fail(["deadline"], "No deadline needs a quote and can't have a date");
 
     if (entry.needs === "project" && !entry.rules.reuse)
       fail(["rules", "reuse"], "Say what the page says about projects you already made");

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { competitions } from "@/lib/competitions";
-import { INTERESTS } from "@/lib/types";
+import { INTERESTS, KINDS } from "@/lib/types";
 import { CompareTray } from "./compare-tray";
 import { MatchCard, SampleNotice } from "./match-card";
 
@@ -53,8 +53,11 @@ export function BrowseView() {
           Type
           <select className="input mt-1 font-normal" value={kind} onChange={(e) => setKind(e.target.value)}>
             <option value="any">Everything</option>
-            <option value="competition">Competitions</option>
-            <option value="scholarship">Scholarships</option>
+            {Object.entries(KINDS).map(([id, k]) => (
+              <option key={id} value={id}>
+                {k.many}
+              </option>
+            ))}
           </select>
         </label>
       </div>

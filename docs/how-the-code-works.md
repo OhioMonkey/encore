@@ -24,6 +24,8 @@ The list of contests is one JSON file. Your interests and answers stay in your b
 | `src/lib/ai-rank.ts` | Asks AI to rank themes |
 | `src/lib/helper.ts` | The owl's answers without AI, and safety checks on its AI ones |
 | `src/lib/ai-helper.ts` | Asks AI a question typed to the owl |
+| `src/lib/colleges.ts` | Filters and sorts the college list |
+| `scripts/build-colleges.mjs` | Makes that list from the government's file |
 | `src/lib/browser-store.ts` | Remembers things in the browser |
 
 ## Questions a judge might ask
@@ -48,6 +50,15 @@ A deadline is stored as a date, a time and a place, like `America/Chicago`. The 
 
 **What if a student has no project?**
 Each contest says what it `needs`: just an application, something you make for it, or a project you already have. Without a project, the first two are judged as normal, and the third says "Check first" and goes last. For contests where you make something new, the card says what to make instead of asking about work that doesn't exist yet.
+
+**How does it decide what to plan for?**
+`worthWaitingFor()` looks at why something isn't a match. If the only problem is time, because it has closed or the student is too young, and they'd still fit later, it goes in the "Not yet" list. A 12th grader never sees a closed scholarship that's only for 12th graders.
+
+**Where do the colleges come from?**
+The US Department of Education publishes them in one file. A script keeps the open ones and a few numbers. Missing numbers show as "Not reported".
+
+**Does it list everything?**
+No, and nobody could. Each entry is checked against its official page, so the list grows slowly. The Browse page links to bigger searches.
 
 **How are results sorted?**
 A contest scores higher when more of its interests are ones you picked. Contests that share none go in a separate "Outside your interests" list.

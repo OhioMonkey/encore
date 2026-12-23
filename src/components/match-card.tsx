@@ -13,7 +13,7 @@ import {
 import { pickQuote } from "@/lib/eligibility";
 import { fitLabel, type Fit } from "@/lib/ranking";
 import type { Competition } from "@/lib/schema";
-import { NEEDS, type Verdict } from "@/lib/types";
+import { KINDS, NEEDS, type Verdict } from "@/lib/types";
 import { CompareButton, SaveButton } from "./actions";
 import { ClosingSoonBadge, OpensBadge, SampleBadge, StatusBadge } from "./badges";
 import { Icon } from "./icons";
@@ -40,6 +40,7 @@ export function DeadlineText({ c }: { c: Competition }) {
             : formatDaysLeft(state.daysLeft)}
         </span>
       )}
+      {state?.state === "closed" && c.deadline.next && <span className="block">{c.deadline.next}</span>}
       {c.deadline.then && <span className="block">{c.deadline.then}</span>}
     </>
   );
@@ -75,7 +76,7 @@ export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdi
           </Link>
         </h3>
         <p className="text-soft">
-          {c.kind === "scholarship" ? "Scholarship" : "Competition"} by {c.organizer}
+          {KINDS[c.kind].one} by {c.organizer}
           {c.prize && ` · ${c.prize}`}
         </p>
         <p className="mt-2">

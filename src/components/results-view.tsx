@@ -13,9 +13,9 @@ import {
 } from "@/lib/browser-store";
 import { competitions } from "@/lib/competitions";
 import { deadlineWindow } from "@/lib/deadline";
-import { countryName, judge } from "@/lib/eligibility";
+import { countryName, judge, worthWaitingFor } from "@/lib/eligibility";
 import { combineFits, rankByInterests, rankByKeywords, type Fit } from "@/lib/ranking";
-import { GRADES, INTERESTS, NEEDS, type Answers } from "@/lib/types";
+import { GRADES, INTERESTS, KINDS, NEEDS, type Answers } from "@/lib/types";
 import { CompareTray } from "./compare-tray";
 import { MatchCard, SampleNotice } from "./match-card";
 
@@ -116,7 +116,10 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
   const related = possible.filter((m) => m.fit.score >= MIN_FIT);
   const matches = related.length ? related : possible;
   const unrelated = related.length ? possible.filter((m) => m.fit.score < MIN_FIT) : [];
-  const others = all.filter((m) => m.verdict.status === "no");
+  const notNow = all.filter((m) => m.verdict.status === "no");
+  // Closed for this year, or for older students: still worth knowing about.
+  const later = notNow.filter((m) => m.fit.score >= MIN_FIT && worthWaitingFor(m.c, answers, m.verdict));
+  const others = notNow.filter((m) => !later.includes(m));
   const passes = {
     all: () => true,
     enter: (m) => m.verdict.status === "enter",
@@ -206,8 +209,11 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
           Type
           <select className="input mt-1 font-normal" value={kind} onChange={(e) => setKind(e.target.value)}>
             <option value="any">Everything</option>
-            <option value="competition">Competitions</option>
-            <option value="scholarship">Scholarships</option>
+            {Object.entries(KINDS).map(([id, k]) => (
+              <option key={id} value={id}>
+                {k.many}
+              </option>
+            ))}
           </select>
         </label>
         <label className="text-sm font-semibold">
@@ -266,6 +272,30 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
         </div>
       )}
 
+      {later.length > 0 && (
+        <section aria-labelledby="later" className="card mt-6 p-4">
+          <h2 id="later">Not yet, but plan for these</h2>
+          <p className="mt-1 text-soft">
+            They&apos;ve closed for now, or they&apos;re for students older than you.
+          </p>
+          <ul className="mt-3 grid gap-4">
+            {later.map(({ c, verdict }) => (
+              <li key={c.id}>
+                <Link href={`/browse/${c.id}`} className="link">
+                  {c.name}
+                </Link>
+                <span className="block text-soft">
+                  {verdict.checks
+                    .filter((k) => k.result === "fail")
+                    .map((k) => k.message)
+                    .join(" ")}{" "}
+                  {c.deadline.next}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {unrelated.length > 0 && (
         <details className="card mt-6 p-4">
           <summary className="min-h-8 font-semibold">Outside your interests ({unrelated.length})</summary>
