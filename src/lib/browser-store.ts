@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
+import { AREAS, type Win } from "./resume";
 import { GRADES, INTERESTS, type Answers, type Confirmed, type Interest } from "./types";
 
 const REMEMBER = "encore.remember";
@@ -112,6 +113,13 @@ export const interestsStore = createStore<Interest[]>(
   z.array(z.enum(INTERESTS.map((i) => i.id) as [Interest, ...Interest[]])),
   [],
 );
+/** What a resume shows, minus names and contact details. The file itself is never kept. */
+export const winsStore = createStore<Win[]>(
+  "encore.wins",
+  "session",
+  z.array(z.object({ area: z.enum(AREAS.map((a) => a.id)), text: z.string().max(200) })),
+  [],
+);
 export const useAiStore = createStore("encore.useAi", "session", z.boolean(), true);
 export const answersStore = createStore<Answers | null>(
   "encore.answers",
@@ -129,7 +137,7 @@ export const confirmedStore = createStore<Confirmed>(
 export const compareStore = createStore("encore.compare", "session", z.array(z.string()).max(3), []);
 export const savedStore = createStore<SavedItem[]>("encore.saved", "local", savedSchema, []);
 
-const remembered = [descriptionStore, interestsStore, useAiStore, answersStore, confirmedStore];
+const remembered = [descriptionStore, interestsStore, useAiStore, answersStore, confirmedStore, winsStore];
 const rememberListeners = new Set<() => void>();
 
 /** Turns "remember my answers on this device" on or off. */
@@ -171,6 +179,7 @@ export function clearEverything() {
     confirmedStore,
     compareStore,
     savedStore,
+    winsStore,
   ].forEach((s) => s.clear());
 }
 

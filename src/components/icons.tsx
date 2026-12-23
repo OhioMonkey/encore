@@ -9,6 +9,7 @@ const paths = {
   list: "M4 6h16M4 12h16M4 18h16",
   spark: "M12 4v16M4 12h16M7 7l10 10M17 7L7 17",
   college: "M3 9l9-5 9 5zM6 10v7M10 10v7M14 10v7M18 10v7M4 20h16",
+  resume: "M6 3h9l4 4v14H6zM9 9h4M9 13h7M9 17h7",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   share: "M12 15V4M8 8l4-4 4 4M5 13v7h14v-7",
   out: "M8 16L18 6M10 6h8v8",

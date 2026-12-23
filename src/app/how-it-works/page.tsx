@@ -77,6 +77,13 @@ export default function HowItWorks() {
           device until you clear it. Our web host can see basic technical details, like your IP address, as
           with any website.
         </p>
+        <p>
+          If you add a resume, your browser reads it on your device. The file is never uploaded, and it&apos;s
+          never sent to AI. We leave out lines with an email, phone number, link or street address, and keep
+          the accomplishments with your answers. School names can still be in those lines, and you can remove
+          any of them. If you connect GitHub, the username you type goes to GitHub to look up your public
+          projects.
+        </p>
         <p>Encore is for students 13 and older.</p>
         <div>
           <ClearButton />

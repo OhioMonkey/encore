@@ -42,6 +42,12 @@ Some rules only fit one contest, like "a teacher must sponsor you". Those are `c
 **Why don't I have to say I'm a US citizen on every card?**
 `src/lib/shared-checks.ts` finds questions that several matches share and asks each one once at the top. Some answers settle others: a US citizen is always "a US citizen or permanent resident". Only links that have to be true are in there.
 
+**How does it read a resume?**
+`src/lib/read-file.ts` opens the PDF or Word file inside the browser. `src/lib/resume.ts` looks for section titles like "Work experience", then for telling words like "captain" or "volunteered", and sorts each line into one of six parts. The biggest line on page one is treated as the name and dropped, and so are lines with an email, phone number, link or street address. Parts with nothing in them become "What to add next".
+
+**Why can't you log in with LinkedIn?**
+LinkedIn doesn't let apps like this one read someone's experience, and copying profiles breaks its rules. Its own "Save to PDF" gives the same facts, so we read that.
+
 **How do you know the rules are real?**
 Every rule keeps the exact words from the official page. `scripts/check-quotes.mts` opens each page and looks for them.
 

@@ -15,7 +15,7 @@ import {
 import { COUNTRIES } from "@/lib/countries";
 import { GRADES, type Answers, type YesNoUnsure } from "@/lib/types";
 
-type Draft = {
+export type Draft = {
   age: string;
   grade: string;
   country: string;
@@ -24,10 +24,10 @@ type Draft = {
   teammatesMatch: "" | YesNoUnsure;
   enteredBefore: "" | YesNoUnsure;
 };
-type Errors = Partial<Record<keyof Draft, string>>;
+export type Errors = Partial<Record<keyof Draft, string>>;
 
 /** Returns the finished answers, or what still needs fixing. */
-function readDraft(d: Draft, hasProject: boolean): { answers: Answers } | { errors: Errors } {
+export function readDraft(d: Draft, hasProject: boolean): { answers: Answers } | { errors: Errors } {
   const errors: Errors = {};
   const age = Number(d.age);
   if (!/^\d+$/.test(d.age.trim()) || age < 1 || age > 99) errors.age = "Enter your age as a number, like 15.";
@@ -291,7 +291,7 @@ const YES_NO: [YesNoUnsure, string][] = [
 
 type FieldProps = { id: string; "aria-describedby"?: string; "aria-invalid"?: true };
 
-function Field(p: {
+export function Field(p: {
   id: string;
   label: string;
   hint?: string;

@@ -6,7 +6,7 @@ Students miss out because every scholarship, contest and internship hides its ru
 
 Try it: https://encore-tan-six.vercel.app
 
-It has 58 real scholarships, contests, internships, programs and badges, with rules quoted word for word from their official pages (read December 22 and 23, 2026). It also searches 6,196 US colleges from the Department of Education's College Scorecard. It isn't every opportunity there is, and the site says so.
+It has 69 real scholarships, grants, contests, internships, programs, accelerators and badges, with rules quoted word for word from their official pages (read December 22 and 23, 2026). It also searches 6,196 US colleges from the Department of Education's College Scorecard. It isn't every opportunity there is, and the site says so.
 
 Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 
@@ -15,6 +15,8 @@ Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 1. You pick what you're into, like writing, coding or helping people. If you've already made something, you can describe it too.
 2. You answer a few quick questions: age, grade and country. If you added a project, it also asks about your team and past entries.
 3. You get match cards, each marked **You can enter** or **Check first**, with a **Closing soon** tag when 14 days or fewer are left.
+
+Or start with a resume. The Resume page reads a PDF, Word or text file (LinkedIn's own "Save to PDF" works too), or public GitHub projects. One page then shows what you've done, what's missing, and what you can go for: money, experience, ways to stand out and schools.
 
 A "Not yet, but plan for these" list shows things that have closed for now or are for older students, so nobody finds out too late.
 
@@ -35,13 +37,13 @@ Open http://localhost:3000.
 
 AI ranking is optional. To turn it on, copy `.env.example` to `.env.local` and add an Anthropic API key. Without a key, Encore matches interests and keywords in the browser. `.env.local` is ignored by git.
 
-| Command | What it does |
-| --- | --- |
-| `npm test` | Runs the tests |
-| `npm run check:data` | Checks the competitions file |
+| Command                | What it does                                                    |
+| ---------------------- | --------------------------------------------------------------- |
+| `npm test`             | Runs the tests                                                  |
+| `npm run check:data`   | Checks the competitions file                                    |
 | `npm run check:quotes` | Opens every official page and checks each quote is really on it |
-| `npm run lint` | Looks for code mistakes |
-| `npm run build` | Checks the data, then builds the site |
+| `npm run lint`         | Looks for code mistakes                                         |
+| `npm run build`        | Checks the data, then builds the site                           |
 
 To update the colleges, download the College Scorecard file and run `node scripts/build-colleges.mjs <file> "<date it was updated>"`.
 
@@ -56,13 +58,14 @@ To deploy, import the repo in Vercel. Add `ANTHROPIC_API_KEY` there if you want 
 - **Bad data can't ship.** The build stops if a real entry is missing its official link, a rule quote or the date it was last checked.
 - **Old data loses trust.** If nobody has checked a contest's rules for more than 60 days, it drops to "Check first".
 
+- **Resumes stay on the device.** `src/lib/read-file.ts` opens the file in the browser and `src/lib/resume.ts` sorts the lines with plain code. No AI, no upload. It drops the name and any line with contact details, and it only suggests: it never decides who can enter.
 - **The owl answers from the same data.** `src/lib/helper.ts` looks up contests, deadlines and the student's own results with plain code. With an API key, Claude can answer other typed questions, but never whether someone can enter.
 
 There's a longer walk through the code in [docs/how-the-code-works.md](docs/how-the-code-works.md).
 
 ## Privacy
 
-Encore has no accounts and no database. It doesn't ask for names, emails or schools. Answers stay in the browser tab unless the student checks "Remember me on this device", and the saved list stays on the device. With AI ranking on, the project description is sent to Anthropic's Claude. So are questions typed to the owl. The site says so next to each text box, and students can turn it off there.
+Encore has no accounts and no database. It doesn't ask for names, emails or schools. A resume is read in the browser and never uploaded, and lines with contact details are dropped. School names can still be in the lines it keeps. Connecting GitHub sends the typed username to GitHub. Answers stay in the browser tab unless the student checks "Remember me on this device", and the saved list stays on the device. With AI ranking on, the project description is sent to Anthropic's Claude. So are questions typed to the owl. The site says so next to each text box, and students can turn it off there.
 
 ## Add a real competition
 

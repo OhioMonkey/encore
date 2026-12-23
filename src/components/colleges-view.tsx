@@ -18,7 +18,7 @@ const PAGE = 24;
 const places = new Intl.DisplayNames(["en"], { type: "region" });
 /** Outlying areas have country codes. States don't, so they keep their postal code. */
 const TERRITORIES = ["AS", "FM", "GU", "MH", "MP", "PR", "PW", "VI"];
-const stateName = (code: string) => (TERRITORIES.includes(code) ? (places.of(code) ?? code) : code);
+export const stateName = (code: string) => (TERRITORIES.includes(code) ? (places.of(code) ?? code) : code);
 const dollars = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
 export function CollegesView() {

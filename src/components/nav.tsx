@@ -7,6 +7,7 @@ import { Icon } from "./icons";
 
 const links = [
   { href: "/", label: "Match", icon: "spark", also: ["/questions", "/results"] },
+  { href: "/resume", label: "Resume", icon: "resume", also: [] },
   { href: "/browse", label: "Browse", icon: "list", also: ["/browse", "/compare"] },
   { href: "/colleges", label: "Colleges", icon: "college", also: [] },
   { href: "/saved", label: "Saved", icon: "save", also: [] },
