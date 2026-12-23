@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
-  answersStore,
   confirmedStore,
   descriptionStore,
+  interestsStore,
+  useAnswers,
   useAiStore,
   useInBrowser,
   useNow,
@@ -13,10 +14,13 @@ import {
 import { competitions } from "@/lib/competitions";
 import { deadlineWindow } from "@/lib/deadline";
 import { countryName, judge } from "@/lib/eligibility";
-import { rankByKeywords, type Fit } from "@/lib/ranking";
-import { GRADES, type Answers } from "@/lib/types";
+import { combineFits, rankByInterests, rankByKeywords, type Fit } from "@/lib/ranking";
+import { GRADES, INTERESTS, NEEDS, type Answers } from "@/lib/types";
 import { CompareTray } from "./compare-tray";
 import { MatchCard, SampleNotice } from "./match-card";
+
+/** Below this, a contest has nothing to do with what the student picked or made. */
+const MIN_FIT = 15;
 
 type Show = "all" | "enter" | "check" | "soon";
 type AiState = { text: string; fits: Fit[] | null };
@@ -27,7 +31,13 @@ let lastAi: AiState | null = null;
 function useFits(description: string, aiOn: boolean) {
   const wantsAi = useAiStore.use() && aiOn && description.trim() !== "";
   const [ai, setAi] = useState<AiState | null>(lastAi);
-  const byKeywords = useMemo(() => rankByKeywords(description, competitions), [description]);
+  const picked = interestsStore.use();
+  const hasProject = description.trim() !== "";
+  const byInterests = useMemo(() => rankByInterests(picked, competitions), [picked]);
+  const byKeywords = useMemo(
+    () => combineFits(byInterests, hasProject ? rankByKeywords(description, competitions) : null),
+    [byInterests, hasProject, description],
+  );
   const ready = ai?.text === description;
 
   useEffect(() => {
@@ -50,26 +60,36 @@ function useFits(description: string, aiOn: boolean) {
     return () => stop.abort();
   }, [wantsAi, description]);
 
-  if (!wantsAi) return { fits: byKeywords, note: "Sorted by keywords in your description." };
+  if (!hasProject) return { fits: byKeywords, note: "Sorted by what you picked." };
+  if (!wantsAi)
+    return { fits: byKeywords, note: "Sorted by what you picked and keywords in your description." };
   if (!ready) return { fits: byKeywords, note: "AI is reading your description. The order may change." };
   if (!ai.fits) return { fits: byKeywords, note: "AI ranking didn't work, so we matched keywords instead." };
   return {
-    fits: ai.fits,
-    note: "AI wrote the “why it fits” notes and set the order. It didn't decide who can enter.",
+    fits: combineFits(byInterests, ai.fits),
+    note: "AI compared your project with each theme, which can change the order. It didn't decide who can enter.",
   };
 }
 
 export function ResultsView({ aiOn }: { aiOn: boolean }) {
-  const answers = answersStore.use();
+  const answers = useAnswers();
+  const interests = interestsStore.use();
   const description = descriptionStore.use();
   const now = useNow();
   if (!useInBrowser() || !now) return <p className="text-soft">Checking the rules…</p>;
-  if (!answers || !description.trim())
+  const hasProject = description.trim() !== "";
+  const started = hasProject || interests.length > 0;
+  // A project that was added later still needs its own questions answered.
+  if (!answers || !started || (hasProject && !answers.hasProject))
     return (
       <div className="panel">
-        <p>There&apos;s nothing to show yet. Tell us about your project and answer a few quick questions.</p>
-        <Link href={description.trim() ? "/questions" : "/"} className="btn btn-main mt-3">
-          {description.trim() ? "Answer the questions" : "Describe my project"}
+        <p>
+          {started
+            ? "A few quick questions are left before we can check the rules."
+            : "There's nothing to show yet. Tell us what you're into and answer a few quick questions."}
+        </p>
+        <Link href={started ? "/questions" : "/"} className="btn btn-main mt-3">
+          {started ? "Answer the questions" : "Pick my interests"}
         </Link>
       </div>
     );
@@ -80,8 +100,10 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
   const { answers, description, now } = p;
   const { fits, note } = useFits(description, p.aiOn);
   const confirmed = confirmedStore.use();
+  const interests = interestsStore.use();
   const [show, setShow] = useState<Show>("all");
   const [kind, setKind] = useState("any");
+  const [needs, setNeeds] = useState("any");
   const [sort, setSort] = useState("fit");
 
   const all = competitions.map((c) => ({
@@ -89,7 +111,11 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
     verdict: judge(c, answers, now, confirmed),
     fit: fits.find((f) => f.id === c.id)!,
   }));
-  const matches = all.filter((m) => m.verdict.status !== "no");
+  const possible = all.filter((m) => m.verdict.status !== "no");
+  // Someone who picked "writing" shouldn't have to scroll past every math contest.
+  const related = possible.filter((m) => m.fit.score >= MIN_FIT);
+  const matches = related.length ? related : possible;
+  const unrelated = related.length ? possible.filter((m) => m.fit.score < MIN_FIT) : [];
   const others = all.filter((m) => m.verdict.status === "no");
   const passes = {
     all: () => true,
@@ -98,13 +124,19 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
     soon: (m) => m.verdict.closingSoon,
   } satisfies Record<Show, (m: (typeof all)[number]) => boolean>;
 
+  /** Without a project, contests that need one go last. */
+  const needsMissingProject = (m: (typeof all)[number]) => m.c.needs === "project" && !answers.hasProject;
   const closes = (m: (typeof all)[number]) => deadlineWindow(m.c.deadline)?.earliest ?? Infinity;
   const shown = matches
-    .filter((m) => passes[show](m) && (kind === "any" || m.c.kind === kind))
+    .filter(
+      (m) =>
+        passes[show](m) && (kind === "any" || m.c.kind === kind) && (needs === "any" || m.c.needs === needs),
+    )
     .sort((a, b) =>
       sort === "deadline"
         ? closes(a) - closes(b)
-        : Number(b.verdict.status === "enter") - Number(a.verdict.status === "enter") ||
+        : Number(needsMissingProject(a)) - Number(needsMissingProject(b)) ||
+          Number(b.verdict.status === "enter") - Number(a.verdict.status === "enter") ||
           b.fit.score - a.fit.score,
     );
 
@@ -120,22 +152,36 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
     `Age ${answers.age}`,
     grade,
     countryName(answers.country),
-    answers.teamSize === 1 ? "Solo" : `Team of ${answers.teamSize}`,
-    { yes: "Entered before", no: "Not entered before", unsure: "Past entries not sure" }[
-      answers.enteredBefore
-    ],
+    ...(answers.hasProject
+      ? [
+          answers.teamSize === 1 ? "Solo project" : `Team of ${answers.teamSize}`,
+          { yes: "Entered before", no: "Not entered before", unsure: "Past entries not sure" }[
+            answers.enteredBefore
+          ],
+        ]
+      : []),
   ];
 
   return (
     <>
       <div className="card mb-6 p-4">
-        <p className="line-clamp-2">
-          <span className="font-semibold">Your project:</span> {description}
-        </p>
+        {interests.length > 0 && (
+          <p>
+            <span className="font-semibold">You&apos;re into:</span>{" "}
+            {INTERESTS.filter((i) => interests.includes(i.id))
+              .map((i) => i.label)
+              .join(", ")}
+          </p>
+        )}
+        {answers.hasProject && (
+          <p className="mt-1 line-clamp-2">
+            <span className="font-semibold">Your project:</span> {description}
+          </p>
+        )}
         <p className="mt-1 text-soft">{facts.join(" · ")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href="/" className="btn">
-            Edit project
+            Edit interests
           </Link>
           <Link href="/questions" className="btn">
             Edit answers
@@ -162,6 +208,17 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
             <option value="any">Everything</option>
             <option value="competition">Competitions</option>
             <option value="scholarship">Scholarships</option>
+          </select>
+        </label>
+        <label className="text-sm font-semibold">
+          What it takes
+          <select className="input mt-1 font-normal" value={needs} onChange={(e) => setNeeds(e.target.value)}>
+            <option value="any">Anything</option>
+            {Object.entries(NEEDS).map(([id, text]) => (
+              <option key={id} value={id}>
+                {text}
+              </option>
+            ))}
           </select>
         </label>
         <label className="text-sm font-semibold">
@@ -200,6 +257,7 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
               onClick={() => {
                 setShow("all");
                 setKind("any");
+                setNeeds("any");
               }}
             >
               Clear filters
@@ -208,6 +266,21 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
         </div>
       )}
 
+      {unrelated.length > 0 && (
+        <details className="card mt-6 p-4">
+          <summary className="min-h-8 font-semibold">Outside your interests ({unrelated.length})</summary>
+          <ul className="mt-3 grid gap-3">
+            {unrelated.map(({ c }) => (
+              <li key={c.id}>
+                <Link href={`/browse/${c.id}`} className="link">
+                  {c.name}
+                </Link>
+                <span className="block text-soft">{c.summary}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {others.length > 0 && (
         <details className="card mt-6 p-4" open={matches.length === 0}>
           <summary className="min-h-8 font-semibold">Not a match ({others.length})</summary>

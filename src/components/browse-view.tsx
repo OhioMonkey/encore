@@ -2,23 +2,29 @@
 
 import { useState } from "react";
 import { competitions } from "@/lib/competitions";
+import { INTERESTS } from "@/lib/types";
 import { CompareTray } from "./compare-tray";
 import { MatchCard, SampleNotice } from "./match-card";
 
 export function BrowseView() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("any");
+  const [interest, setInterest] = useState("any");
   const wanted = query.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = competitions.filter((c) => {
     const text = [c.name, c.organizer, c.summary, c.kind, ...c.topics.flatMap((t) => [t.name, ...t.keywords])]
       .join(" ")
       .toLowerCase();
-    return (kind === "any" || c.kind === kind) && wanted.every((w) => text.includes(w));
+    return (
+      (interest === "any" || c.interests.includes(interest)) &&
+      (kind === "any" || c.kind === kind) &&
+      wanted.every((w) => text.includes(w))
+    );
   });
   return (
     <>
       {competitions.some((c) => c.sample) && <SampleNotice />}
-      <div className="mb-3 grid gap-3 sm:grid-cols-[1fr_auto]">
+      <div className="mb-3 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
         <label className="font-semibold">
           Search by name or topic
           <input
@@ -27,6 +33,21 @@ export function BrowseView() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
+        </label>
+        <label className="font-semibold">
+          Interest
+          <select
+            className="input mt-1 font-normal"
+            value={interest}
+            onChange={(e) => setInterest(e.target.value)}
+          >
+            <option value="any">Any</option>
+            {INTERESTS.map((i) => (
+              <option key={i.id} value={i.id}>
+                {i.label}
+              </option>
+            ))}
+          </select>
         </label>
         <label className="font-semibold">
           Type

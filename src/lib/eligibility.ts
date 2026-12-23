@@ -136,9 +136,24 @@ function checkTeam(rule: Rules["team"], a: Answers): Outcome {
   return pass(a.teamSize === 1 ? "You can enter solo." : `A team of ${a.teamSize} is fine.`);
 }
 
-function checkReuse(rule: Rules["reuse"], a: Answers): Outcome {
+function checkReuse(c: Competition, a: Answers): Outcome {
+  const rule = c.rules.reuse;
+  if (c.needs === "apply" || !rule) return pass("You don't need a project you've already made.");
+  if (c.needs === "make") {
+    // Anyone can make something new for these, so old work can only help.
+    const oldWorkFits =
+      a.hasProject &&
+      rule.known &&
+      rule.existingProject === "yes" &&
+      (a.enteredBefore === "no" || rule.enteredBefore === "yes");
+    return pass(
+      oldWorkFits
+        ? "You can make something new, or use old work that fits the theme."
+        : "You can make something new for it.",
+    );
+  }
+  if (!a.hasProject) return unknown("This one needs a project you've made. Add yours to check it.");
   if (!rule.known) return unknown(rule.note);
-  // Encore is for projects that already exist, so this part always matters.
   if (rule.existingProject === "no") return fail("It only takes projects made during the event.");
   if (rule.enteredBefore === "no" && a.enteredBefore === "yes")
     return fail("It doesn't take projects that were entered somewhere else.");
@@ -167,28 +182,34 @@ function checkFreshness(c: Competition, now: Date): Outcome {
 
 /** The contest's own questions. No answer yet means unknown, so it can't turn into "You can enter". */
 function checkConditions(c: Competition, a: Answers, confirmed: Confirmed): Check[] {
-  return c.conditions
-    .filter((q) => !q.onlyIfEnteredBefore || a.enteredBefore !== "no")
-    .map((q) => {
-      const said = confirmed[`${c.id}.${q.id}`];
-      const outcome =
-        said === "yes"
-          ? pass("You said yes.")
-          : said === "no"
-            ? fail("You said no.")
-            : unknown("Only you can answer this.");
-      return {
-        id: q.id,
-        rule: "condition",
-        label: q.ask,
-        question: { ask: q.ask, quote: q.quote },
-        ...outcome,
-      };
-    });
+  return (
+    c.conditions
+      // Questions about "it" make no sense until there's a project to ask about.
+      .filter(() => c.needs !== "project" || a.hasProject)
+      .filter((q) => !q.onlyIfEnteredBefore || (a.hasProject && a.enteredBefore !== "no"))
+      .map((q) => {
+        const said = confirmed[`${c.id}.${q.id}`];
+        const outcome =
+          said === "yes"
+            ? pass("You said yes.")
+            : said === "no"
+              ? fail("You said no.")
+              : unknown("Only you can answer this.");
+        return {
+          id: q.id,
+          rule: "condition",
+          label: q.ask,
+          question: { ask: q.ask, quote: q.quote },
+          ...outcome,
+        };
+      })
+  );
 }
 
-export function judge(c: Competition, a: Answers, now: Date, confirmed: Confirmed = {}): Verdict {
-  const { age, grade, country, team, reuse } = c.rules;
+export function judge(c: Competition, answers: Answers, now: Date, confirmed: Confirmed = {}): Verdict {
+  // Team answers are about the student's project. For anything else, they'd enter by themselves.
+  const a = c.needs === "project" && answers.hasProject ? answers : { ...answers, teamSize: 1 };
+  const { age, grade, country, team } = c.rules;
   const ageLimited = age.known && (age.min !== null || age.max !== null);
   const gradeLimited = grade.known && grade.allowed !== "any";
   const countryLimited = country.known && (country.allowed !== "any" || country.except.length > 0);
@@ -199,7 +220,7 @@ export function judge(c: Competition, a: Answers, now: Date, confirmed: Confirme
     { rule: "grade", label: "Grade", ...forWholeTeam(checkGrade(grade, a), gradeLimited, a) },
     { rule: "country", label: "Country", ...forWholeTeam(checkCountry(country, a), countryLimited, a) },
     { rule: "team", label: "Team size", ...checkTeam(team, a) },
-    { rule: "reuse", label: "Reusing work", ...checkReuse(reuse, a) },
+    { rule: "reuse", label: "Your work", ...checkReuse(c, a) },
     { rule: "freshness", label: "Last checked", ...checkFreshness(c, now) },
   ];
   const checks: Check[] = [...basics.map((k) => ({ id: k.rule, ...k })), ...checkConditions(c, a, confirmed)];
@@ -218,7 +239,7 @@ export function pickQuote(c: Competition, verdict: Verdict | null): string | nul
   const quoteFor = (rule: "deadline" | keyof Rules) => {
     if (rule === "deadline") return c.deadline.quote;
     const r = c.rules[rule];
-    return r.known ? r.quote : null;
+    return r?.known ? r.quote : null;
   };
   const checks = verdict?.checks ?? [];
   for (const k of [

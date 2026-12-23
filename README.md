@@ -1,19 +1,19 @@
 # Encore
 
-**You already did the work. See where it can win.**
+**Find scholarships and contests that fit you.**
 
-Students spend weeks on a project, enter it once, and never use it again. Encore takes a project you've already made and shows which competitions and scholarships it can enter, and which rules you still need to check.
+Students miss out because every scholarship and contest hides its rules on a different page. Encore asks what you're into, checks the rules for you, and shows which ones you can enter and what you still need to check. You don't need a finished project, but you can add one for better matches.
 
 Try it: https://encore-tan-six.vercel.app
 
-It has 12 real contests, with rules quoted word for word from their official pages (read December 22, 2026).
+It has 27 real scholarships and contests, with rules quoted word for word from their official pages (read December 22 and 23, 2026).
 
 Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 
 ## What it does
 
-1. You describe your project.
-2. You answer a few quick questions: age, grade, country, solo or team, and whether you've entered it before.
+1. You pick what you're into, like writing, coding or helping people. If you've already made something, you can describe it too.
+2. You answer a few quick questions: age, grade and country. If you added a project, it also asks about your team and past entries.
 3. You get match cards, each marked **You can enter** or **Check first**, with a **Closing soon** tag when 14 days or fewer are left.
 
 You can also filter and sort, search with Ctrl+K or Cmd+K, compare up to three contests, save them with a to-do list, and add deadlines to your calendar.
@@ -31,7 +31,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-AI ranking is optional. To turn it on, copy `.env.example` to `.env.local` and add an Anthropic API key. Without a key, Encore matches keywords in the browser. `.env.local` is ignored by git.
+AI ranking is optional. To turn it on, copy `.env.example` to `.env.local` and add an Anthropic API key. Without a key, Encore matches interests and keywords in the browser. `.env.local` is ignored by git.
 
 | Command | What it does |
 | --- | --- |
@@ -46,7 +46,8 @@ To deploy, import the repo in Vercel. Add `ANTHROPIC_API_KEY` there if you want 
 ## How it works
 
 - **Plain code decides who can enter.** `src/lib/eligibility.ts` checks every rule. Each one passes, fails or is unknown. Anything else a contest cares about, like needing a teacher to sponsor you, is asked as a yes or no "quick check" on its card. Any fail means it's not a match, any unknown means "Check first", and only all passes means "You can enter".
-- **AI only ranks the theme.** If it's on, it reads the project description and nothing else. It can change the order and the "why it fits" note, never the mark.
+- **Interests set the order.** `src/lib/ranking.ts` scores each contest by the interests it shares with the student. This never affects who can enter.
+- **AI only compares themes.** If it's on and the student added a project, it reads the project description and nothing else. It can change the order and the "why it fits" note, never the mark.
 - **Deadlines are exact moments.** `src/lib/deadline.ts` uses each contest's own time zone, including daylight saving time.
 - **Bad data can't ship.** The build stops if a real entry is missing its official link, a rule quote or the date it was last checked.
 - **Old data loses trust.** If nobody has checked a contest's rules for more than 60 days, it drops to "Check first".
@@ -66,8 +67,9 @@ Encore has no accounts and no database. It doesn't ask for names, emails or scho
 3. Paste the exact words of each rule into its `quote`. If the page doesn't answer something, use `{ "known": false, "note": "..." }`. Don't guess.
 4. Set `lastChecked` to today and run `npm run check:data`.
 
-5. Add a `conditions` question for any rule the site doesn't already ask about. "Yes" must mean the project fits.
-6. Run `npm run check:quotes`. It confirms the words are on the page, but not that they were understood correctly, so read the page yourself too.
+5. Set `interests`, `needs` (`apply`, `make` or `project`) and `task`, one plain sentence on what you do to enter.
+6. Add a `conditions` question for any rule the site doesn't already ask about. "Yes" must mean the student fits.
+7. Run `npm run check:quotes`. It confirms the words are on the page, but not that they were understood correctly, so read the page yourself too.
 
 ## AI tools used
 

@@ -58,8 +58,8 @@ export const asksIfTheyCanEnter = (question: string) =>
 function canEnter(picked: Competition[], k: Known): Reply {
   if (!k.answers)
     return {
-      text: "Tell me about your project and answer a few quick questions first. Then I can check the rules for you.",
-      links: [{ href: "/", label: "Describe my project" }],
+      text: "Tell me what you're into and answer a few quick questions first. Then I can check the rules for you.",
+      links: [{ href: "/", label: "Pick my interests" }],
     };
   const judged = picked.map((c) => ({ c, status: judge(c, k.answers!, k.now, k.confirmed).status }));
   if (judged.length === 1) {
@@ -126,8 +126,8 @@ export function answerFromSite(question: string, k: Known): Reply {
   if (has(/clos|deadline|due|soon|next/i)) return closingNext(k);
   if (has(/how (do|does|to)|start|begin|help|work/i))
     return {
-      text: "Tell us what you made, answer five quick questions, and you'll see which contests fit. Save the ones you like to get a to-do list.",
-      links: [{ href: "/", label: "Describe my project" }],
+      text: "Pick what you're into, answer a few quick questions, and you'll see which scholarships and contests fit. Save the ones you like to get a to-do list.",
+      links: [{ href: "/", label: "Pick my interests" }],
     };
 
   const topics = rankByKeywords(question, k.competitions)

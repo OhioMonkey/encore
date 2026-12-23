@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { answersStore, confirmedStore, useInBrowser, useNow } from "@/lib/browser-store";
+import { confirmedStore, useAnswers, useInBrowser, useNow } from "@/lib/browser-store";
 import { judge } from "@/lib/eligibility";
 import type { Competition } from "@/lib/schema";
 import { ClosingSoonBadge, StatusBadge } from "./badges";
@@ -16,16 +16,16 @@ const RESULT = {
 
 /** Every rule we checked against the student's answers, one by one. */
 export function RuleList({ c }: { c: Competition }) {
-  const answers = answersStore.use();
+  const answers = useAnswers();
   const confirmed = confirmedStore.use();
   const now = useNow();
   if (!useInBrowser() || !now) return <p className="text-soft">Checking the rules…</p>;
   if (!answers)
     return (
       <div className="panel">
-        <p>Want to know if you can enter? Tell us about your project and answer a few quick questions.</p>
+        <p>Want to know if you can enter? Tell us what you&apos;re into and answer a few quick questions.</p>
         <Link href="/" className="btn btn-main mt-3">
-          Check my project
+          Get started
         </Link>
       </div>
     );

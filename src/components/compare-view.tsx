@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { answersStore, compareStore, confirmedStore, useInBrowser, useNow } from "@/lib/browser-store";
+import { compareStore, confirmedStore, useAnswers, useInBrowser, useNow } from "@/lib/browser-store";
 import { getCompetition } from "@/lib/competitions";
 import { formatDate } from "@/lib/deadline";
 import { judge } from "@/lib/eligibility";
@@ -11,11 +11,17 @@ import { SampleBadge, StatusBadge } from "./badges";
 import { DeadlineText, OfficialLink } from "./match-card";
 
 const ruleText = (rule: Competition["rules"][keyof Competition["rules"]]) =>
-  rule.known ? <q>{rule.quote}</q> : <>Not confirmed. {rule.note}</>;
+  !rule ? (
+    <>You don&apos;t need a project you&apos;ve already made.</>
+  ) : rule.known ? (
+    <q>{rule.quote}</q>
+  ) : (
+    <>Not confirmed. {rule.note}</>
+  );
 
 export function CompareView() {
   const ids = compareStore.use();
-  const answers = answersStore.use();
+  const answers = useAnswers();
   const confirmed = confirmedStore.use();
   const now = useNow();
   if (!useInBrowser() || !now) return <p className="text-soft">Opening your picks…</p>;
@@ -37,13 +43,14 @@ export function CompareView() {
           ["Your answer", (c) => <StatusBadge status={judge(c, answers, now, confirmed).status} />],
         ] satisfies [string, (c: Competition) => React.ReactNode][])
       : []),
+    ["What you do", (c) => c.task],
     ["Deadline", (c) => <DeadlineText c={c} />],
     ["Prize", (c) => c.prize ?? "Not stated"],
     ["Age", (c) => ruleText(c.rules.age)],
     ["Grade", (c) => ruleText(c.rules.grade)],
     ["Country", (c) => ruleText(c.rules.country)],
     ["Team size", (c) => ruleText(c.rules.team)],
-    ["Reusing work", (c) => ruleText(c.rules.reuse)],
+    ["Your work", (c) => ruleText(c.rules.reuse)],
     ["Last checked", (c) => formatDate(c.lastChecked)],
     ["Official page", (c) => <OfficialLink c={c} />],
   ];

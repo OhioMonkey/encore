@@ -62,7 +62,7 @@ await Promise.all(
   (data as unknown as Competition[])
     .filter((c) => !c.sample)
     .flatMap((c) => {
-      const rules = Object.entries(c.rules).flatMap(([name, r]) => (r.known ? [{ name, ...r }] : []));
+      const rules = Object.entries(c.rules).flatMap(([name, r]) => (r?.known ? [{ name, ...r }] : []));
       const quotes: { name: string; quote: string | null; url?: string }[] = [
         { name: "deadline", ...c.deadline },
         ...(c.opens ? [{ name: "opens", ...c.opens }] : []),

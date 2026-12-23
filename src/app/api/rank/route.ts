@@ -6,7 +6,7 @@ import { refuse } from "@/lib/request-guard";
 export const maxDuration = 40;
 
 /**
- * Receives only the project description. Age, grade and country never leave the browser.
+ * Receives only the project description. Interests, age, grade and country never leave the browser.
  * The description isn't saved or logged here.
  */
 export async function POST(request: Request) {

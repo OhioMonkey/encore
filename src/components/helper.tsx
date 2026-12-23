@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { answersStore, compareStore, confirmedStore, useAiStore } from "@/lib/browser-store";
+import { compareStore, confirmedStore, readAnswers, useAiStore } from "@/lib/browser-store";
 import { competitions } from "@/lib/competitions";
 import { answerFromSite, asksIfTheyCanEnter, MAX_QUESTION, STARTERS, type Reply } from "@/lib/helper";
 
@@ -57,7 +57,7 @@ export function Helper({ aiOn }: { aiOn: boolean }) {
     }
     const known = {
       competitions,
-      answers: answersStore.read(),
+      answers: readAnswers(),
       confirmed: confirmedStore.read(),
       now: new Date(),
       aiOn,

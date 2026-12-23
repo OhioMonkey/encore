@@ -13,7 +13,7 @@ import {
 import { pickQuote } from "@/lib/eligibility";
 import { fitLabel, type Fit } from "@/lib/ranking";
 import type { Competition } from "@/lib/schema";
-import type { Verdict } from "@/lib/types";
+import { NEEDS, type Verdict } from "@/lib/types";
 import { CompareButton, SaveButton } from "./actions";
 import { ClosingSoonBadge, OpensBadge, SampleBadge, StatusBadge } from "./badges";
 import { Icon } from "./icons";
@@ -77,6 +77,9 @@ export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdi
         <p className="text-soft">
           {c.kind === "scholarship" ? "Scholarship" : "Competition"} by {c.organizer}
           {c.prize && ` · ${c.prize}`}
+        </p>
+        <p className="mt-2">
+          <span className="font-semibold">{NEEDS[c.needs]}.</span> {c.task}
         </p>
       </div>
 

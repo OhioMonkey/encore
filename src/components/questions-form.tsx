@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { answersStore, confirmedStore, descriptionStore, useInBrowser } from "@/lib/browser-store";
+import {
+  answersStore,
+  confirmedStore,
+  descriptionStore,
+  interestsStore,
+  useInBrowser,
+} from "@/lib/browser-store";
 import { COUNTRIES } from "@/lib/countries";
 import { GRADES, type Answers, type YesNoUnsure } from "@/lib/types";
 
@@ -19,30 +25,32 @@ type Draft = {
 type Errors = Partial<Record<keyof Draft, string>>;
 
 /** Returns the finished answers, or what still needs fixing. */
-function readDraft(d: Draft): { answers: Answers } | { errors: Errors } {
+function readDraft(d: Draft, hasProject: boolean): { answers: Answers } | { errors: Errors } {
   const errors: Errors = {};
   const age = Number(d.age);
   if (!/^\d+$/.test(d.age.trim()) || age < 1 || age > 99) errors.age = "Enter your age as a number, like 15.";
   else if (age < 13) errors.age = "Encore is for students 13 and older.";
   if (!d.grade) errors.grade = "Pick your grade, or say you're not sure.";
   if (!d.country) errors.country = "Pick the country you live in.";
-  if (!d.entry) errors.entry = "Pick solo or team.";
+  if (hasProject && !d.entry) errors.entry = "Pick solo or team.";
   const size = Number(d.teamSize);
-  if (d.entry === "team") {
+  const team = hasProject && d.entry === "team";
+  if (team) {
     if (!/^\d+$/.test(d.teamSize.trim()) || size < 2 || size > 50)
       errors.teamSize = "Enter how many people, counting you (2 to 50).";
     if (!d.teammatesMatch) errors.teammatesMatch = "Pick an answer about your teammates.";
   }
-  if (!d.enteredBefore) errors.enteredBefore = "Pick an answer about past entries.";
+  if (hasProject && !d.enteredBefore) errors.enteredBefore = "Pick an answer about past entries.";
   if (Object.keys(errors).length > 0) return { errors };
   return {
     answers: {
       age,
       grade: d.grade as Answers["grade"],
       country: d.country,
-      teamSize: d.entry === "team" ? size : 1,
-      teammatesMatch: d.entry === "team" ? (d.teammatesMatch as YesNoUnsure) : "yes",
-      enteredBefore: d.enteredBefore as YesNoUnsure,
+      hasProject,
+      teamSize: team ? size : 1,
+      teammatesMatch: team ? (d.teammatesMatch as YesNoUnsure) : "yes",
+      enteredBefore: hasProject ? (d.enteredBefore as YesNoUnsure) : "no",
     },
   };
 }
@@ -54,7 +62,8 @@ export function QuestionsForm() {
 
 function Form() {
   const router = useRouter();
-  const description = descriptionStore.use();
+  const hasProject = descriptionStore.use().trim() !== "";
+  const interests = interestsStore.use();
   const summary = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [attempts, setAttempts] = useState(0);
@@ -75,10 +84,10 @@ function Form() {
       age: String(a.age),
       grade: a.grade,
       country: a.country,
-      entry: team ? "team" : "solo",
+      entry: !a.hasProject ? "" : team ? "team" : "solo",
       teamSize: team ? String(a.teamSize) : "",
       teammatesMatch: team ? a.teammatesMatch : "",
-      enteredBefore: a.enteredBefore,
+      enteredBefore: a.hasProject ? a.enteredBefore : "",
     };
   });
 
@@ -95,7 +104,7 @@ function Form() {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const result = readDraft(draft);
+    const result = readDraft(draft, hasProject);
     if ("errors" in result) {
       setErrors(result.errors);
       setAttempts(attempts + 1);
@@ -107,12 +116,12 @@ function Form() {
     router.push("/results");
   }
 
-  if (!description.trim())
+  if (!hasProject && interests.length === 0)
     return (
       <div className="panel">
-        <p>Tell us about your project first, so we know what to match.</p>
+        <p>Tell us what you&apos;re into first, so we know what to match.</p>
         <Link href="/" className="btn btn-main mt-3">
-          Describe my project
+          Pick my interests
         </Link>
       </div>
     );
@@ -193,19 +202,21 @@ function Form() {
         )}
       </Field>
 
-      <Choices
-        id="entry"
-        label="Are you entering solo or as a team?"
-        error={errors.entry}
-        value={draft.entry}
-        onPick={(entry) => set({ entry })}
-        options={[
-          ["solo", "Solo"],
-          ["team", "Team"],
-        ]}
-      />
+      {hasProject && (
+        <Choices
+          id="entry"
+          label="Did you make your project solo or as a team?"
+          error={errors.entry}
+          value={draft.entry}
+          onPick={(entry) => set({ entry })}
+          options={[
+            ["solo", "Solo"],
+            ["team", "Team"],
+          ]}
+        />
+      )}
 
-      {draft.entry === "team" && (
+      {hasProject && draft.entry === "team" && (
         <div className="grid gap-7 border-l-4 border-quiet pl-4">
           <Field id="teamSize" label="How many people, counting you?" error={errors.teamSize}>
             {(props) => (
@@ -231,15 +242,17 @@ function Form() {
         </div>
       )}
 
-      <Choices
-        id="enteredBefore"
-        label="Have you entered this project anywhere before?"
-        hint="Count any contest, fair or scholarship, even if you didn't win."
-        error={errors.enteredBefore}
-        value={draft.enteredBefore}
-        onPick={(enteredBefore) => set({ enteredBefore })}
-        options={YES_NO}
-      />
+      {hasProject && (
+        <Choices
+          id="enteredBefore"
+          label="Have you entered this project anywhere before?"
+          hint="Count any contest, fair or scholarship, even if you didn't win."
+          error={errors.enteredBefore}
+          value={draft.enteredBefore}
+          onPick={(enteredBefore) => set({ enteredBefore })}
+          options={YES_NO}
+        />
+      )}
 
       <div>
         <button className="btn btn-main w-full text-lg sm:w-auto sm:px-6">Show my matches</button>

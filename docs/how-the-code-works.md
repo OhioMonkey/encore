@@ -4,13 +4,13 @@ A plain walk through Encore, for explaining it to someone else.
 
 ## The short version
 
-The list of contests is one JSON file. Your answers stay in your browser, where plain code compares them with each contest's rules. AI, if it's on, only sorts the results by theme.
+The list of contests is one JSON file. Your interests and answers stay in your browser, where plain code compares them with each contest's rules. AI, if it's on, only compares a project with each theme.
 
-## Follow one project through the site
+## Follow one student through the site
 
-1. **Home** (`src/components/project-form.tsx`) saves your description in the browser tab.
-2. **Questions** (`src/components/questions-form.tsx`) checks your answers make sense and saves them the same way.
-3. **Results** (`src/components/results-view.tsx`) runs `judge()` on every contest, gets a theme score for each, then sorts and draws the cards.
+1. **Home** (`src/components/start-form.tsx`) saves what you're into, and a project if you add one, in the browser tab.
+2. **Questions** (`src/components/questions-form.tsx`) checks your answers make sense and saves them the same way. Team and past-entry questions only show up with a project.
+3. **Results** (`src/components/results-view.tsx`) runs `judge()` on every contest, scores each by your interests, then sorts and draws the cards.
 
 ## The files that matter most
 
@@ -20,7 +20,7 @@ The list of contests is one JSON file. Your answers stay in your browser, where 
 | `src/lib/schema.ts` | The validator: what an entry must contain |
 | `src/lib/eligibility.ts` | Decides who can enter |
 | `src/lib/deadline.ts` | Time zones and countdowns |
-| `src/lib/ranking.ts` | Keyword matching, and safety checks on AI answers |
+| `src/lib/ranking.ts` | Interest and keyword matching, and safety checks on AI answers |
 | `src/lib/ai-rank.ts` | Asks AI to rank themes |
 | `src/lib/helper.ts` | The owl's answers without AI, and safety checks on its AI ones |
 | `src/lib/ai-helper.ts` | Asks AI a question typed to the owl |
@@ -45,6 +45,12 @@ A birthday is more personal than we need. The cost is that a 17-year-old might t
 
 **How do time zones work?**
 A deadline is stored as a date, a time and a place, like `America/Chicago`. The code asks how far that place's clock is from UTC on that day and turns the deadline into one exact moment. It then compares that with now. If the time zone is missing, the contest only counts as closed once the deadline has passed everywhere on Earth.
+
+**What if a student has no project?**
+Each contest says what it `needs`: just an application, something you make for it, or a project you already have. Without a project, the first two are judged as normal, and the third says "Check first" and goes last. For contests where you make something new, the card says what to make instead of asking about work that doesn't exist yet.
+
+**How are results sorted?**
+A contest scores higher when more of its interests are ones you picked. Contests that share none go in a separate "Outside your interests" list.
 
 **How does keyword matching work?**
 Each contest lists topics with keywords. The score goes up when a description mentions more of the topics and more of the words. It matches whole words, so "happy" doesn't count as "app".

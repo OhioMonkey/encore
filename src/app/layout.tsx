@@ -14,9 +14,9 @@ const headline = Poppins({ variable: "--font-poppins", subsets: ["latin"], weigh
 const body = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Encore: see where your project can win", template: "%s | Encore" },
+  title: { default: "Encore: scholarships and contests that fit you", template: "%s | Encore" },
   description:
-    "You already did the work. Describe your project and see which competitions and scholarships it can enter.",
+    "Tell us what you're into and see which real scholarships and competitions you can enter, with every rule checked.",
 };
 
 export const viewport: Viewport = { themeColor: "#090D18", viewportFit: "cover" };

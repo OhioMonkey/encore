@@ -8,6 +8,7 @@ import { DeadlineText, OfficialLink } from "@/components/match-card";
 import { RuleList } from "@/components/rule-list";
 import { competitions, getCompetition } from "@/lib/competitions";
 import { formatDate } from "@/lib/deadline";
+import { NEEDS } from "@/lib/types";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -23,7 +24,7 @@ const RULE_NAMES = {
   grade: "Grade",
   country: "Country",
   team: "Team size",
-  reuse: "Reusing work",
+  reuse: "Projects you already made",
 } as const;
 
 /** Exact words from the rules, with a link when they're on a different page from the main one. */
@@ -58,6 +59,9 @@ export default async function CompetitionPage({ params }: Props) {
         {c.prize && ` · ${c.prize}`}
       </p>
       <p className="mt-4 text-lg">{c.summary}</p>
+      <p className="mt-3">
+        <span className="font-semibold">{NEEDS[c.needs]}.</span> {c.task}
+      </p>
       <p className="mt-4">
         <span className="block text-sm font-semibold text-soft">{c.deadline.label ?? "Deadline"}</span>
         <DeadlineText c={c} />
@@ -98,6 +102,7 @@ export default async function CompetitionPage({ params }: Props) {
           )}
           {Object.entries(RULE_NAMES).map(([key, name]) => {
             const rule = c.rules[key as keyof typeof RULE_NAMES];
+            if (!rule) return null;
             return (
               <div key={key}>
                 <dt className="font-semibold">{name}</dt>

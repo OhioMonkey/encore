@@ -128,17 +128,15 @@
     },
     "conditions": [
       {
-        "id": "stem",
-        "ask": "Is it a science, tech, engineering, health or environment project?",
-        "quote": "Each applicant must select one Festival Theme."
-      },
-      {
         "id": "new-version",
         "ask": "If you entered it in this festival before, is it much further along now?",
         "quote": "A returning participant must submit a materially different project or a substantially developed version of previous work",
         "onlyIfEnteredBefore": true
       }
-    ]
+    ],
+    "interests": ["science", "coding", "nature"],
+    "needs": "make",
+    "task": "Send a 2-minute video and a short write-up about a STEM project you made on your own."
   },
   {
     "sample": false,
@@ -252,7 +250,10 @@
         "ask": "Can a teacher or other education professional, 21 or older, sponsor you?",
         "quote": "Applicant(s) applying for PEYA must be represented by at least one sponsor who is a teacher or other education professional."
       }
-    ]
+    ],
+    "interests": ["nature", "helping"],
+    "needs": "project",
+    "task": "Have a teacher send in your environmental project, with a hand-drawn superhero flyer."
   },
   {
     "sample": false,
@@ -381,7 +382,10 @@
         "ask": "Could you and a parent or guardian go to the September events in Washington, DC?",
         "quote": "Davidson Fellows must be available to attend, with one parent or guardian, the awards reception"
       }
-    ]
+    ],
+    "interests": ["science", "coding", "math", "writing", "art", "college"],
+    "needs": "project",
+    "task": "Submit a major finished work, with forms from two nominators."
   },
   {
     "sample": false,
@@ -496,7 +500,10 @@
         "ask": "Are you a permanent, legal resident of the US or Canada?",
         "quote": "Applicant must be a permanent, legal resident of the U.S. or Canada"
       }
-    ]
+    ],
+    "interests": ["helping", "nature", "college"],
+    "needs": "project",
+    "task": "Fill out a short pre-application about a service project you started and lead."
   },
   {
     "sample": false,
@@ -603,18 +610,10 @@
         "enteredBefore": "unknown"
       }
     },
-    "conditions": [
-      {
-        "id": "improve",
-        "ask": "Will you improve it a lot before May?",
-        "quote": "updates a past project, that is acceptable only if your team significantly improves or modifies the original materials"
-      },
-      {
-        "id": "digital",
-        "ask": "Is it something digital people can use, like an app, chatbot or coded gadget?",
-        "quote": "You can create any working digital solution that solves a real problem in your community."
-      }
-    ]
+    "conditions": [],
+    "interests": ["coding", "helping", "business"],
+    "needs": "make",
+    "task": "Build an app, AI tool or gadget that solves a problem in your community."
   },
   {
     "sample": false,
@@ -730,17 +729,6 @@
     },
     "conditions": [
       {
-        "id": "apple-app",
-        "ask": "Is it an app made with Xcode or Swift Playground?",
-        "quote": "Your submission must be an Xcode app or an app playground built with Swift Playground."
-      },
-      {
-        "id": "offline",
-        "ask": "Does it work without the internet?",
-        "quote": "Submissions will be judged offline.",
-        "url": "https://developer.apple.com/swift-student-challenge/eligibility/"
-      },
-      {
         "id": "student",
         "ask": "Are you in school, or did you graduate in the last 90 days?",
         "quote": "Be enrolled in, or have graduated within the last 90 days from, an accredited academic institution or official homeschool equivalent"
@@ -756,7 +744,10 @@
         "quote": "You submit the same app that you submitted previously, with minimal or no changes.",
         "onlyIfEnteredBefore": true
       }
-    ]
+    ],
+    "interests": ["coding"],
+    "needs": "make",
+    "task": "Build a small app in Xcode or Swift Playground that works offline and can be tried in three minutes."
   },
   {
     "sample": false,
@@ -871,7 +862,10 @@
         "ask": "Is it true that nobody on the project has won a top prize in the MyImpact Challenge?",
         "quote": "Past winners of the MyImpact Challenge Grand Prize, First Prize, Second Prize, or Third Prize are not eligible to enter."
       }
-    ]
+    ],
+    "interests": ["helping", "civics"],
+    "needs": "project",
+    "task": "Send a 4 to 6 minute pitch video and a write-up about a project that helped your community."
   },
   {
     "sample": false,
@@ -988,17 +982,15 @@
     },
     "conditions": [
       {
-        "id": "environment",
-        "ask": "Does it help the environment?",
-        "quote": "Submissions to The Earth Prize are expected to propose solutions aimed at accelerating positive change towards environmental sustainability."
-      },
-      {
         "id": "not-winner",
         "ask": "Is it true that it hasn't won or been a runner-up in The Earth Prize?",
         "quote": "Projects submitted to The Earth Prize in a prior year which have been selected as The Earth Prize Winners or Runners-up will not be accepted.",
         "onlyIfEnteredBefore": true
       }
-    ]
+    ],
+    "interests": ["nature", "science"],
+    "needs": "make",
+    "task": "Register, then write up an idea that helps the environment. Mentors help along the way."
   },
   {
     "sample": false,
@@ -1069,28 +1061,10 @@
         "note": "The rules don't say if a film you already made can enter."
       }
     },
-    "conditions": [
-      {
-        "id": "theme",
-        "ask": "Is it a documentary that fits this year's theme, “Mr. Speaker, I Rise To…”?",
-        "quote": "The entry should reflect this year’s theme"
-      },
-      {
-        "id": "length",
-        "ask": "Is it 5 to 6 minutes long, not counting credits?",
-        "quote": "The documentary (minus end credits) must be between 5:00 and 6:00 minutes in length."
-      },
-      {
-        "id": "clips",
-        "ask": "Does it use C-SPAN clips about your topic?",
-        "quote": "Video clips of topically-related C-SPAN programming must be included in the video documentary."
-      },
-      {
-        "id": "no-ai",
-        "ask": "Did you make it without AI?",
-        "quote": "You should not be using Artificial Intelligence to create or edit your documentary"
-      }
-    ]
+    "conditions": [],
+    "interests": ["film", "civics"],
+    "needs": "make",
+    "task": "Make a 5 to 6 minute documentary with C-SPAN clips on this year's theme. No AI allowed."
   },
   {
     "sample": false,
@@ -1177,13 +1151,10 @@
         "enteredBefore": "yes"
       }
     },
-    "conditions": [
-      {
-        "id": "business",
-        "ask": "Can you pitch it as a business or nonprofit?",
-        "quote": "you can compete with the concept, as long as you can build a business model around it"
-      }
-    ]
+    "conditions": [],
+    "interests": ["business"],
+    "needs": "make",
+    "task": "Take a free mini-course, then pitch a business idea in a video under 5 minutes."
   },
   {
     "sample": false,
@@ -1277,17 +1248,15 @@
     },
     "conditions": [
       {
-        "id": "digital",
-        "ask": "Does it use code, computers or digital tech?",
-        "quote": "your project must use code, computers, or digital technology in some way"
-      },
-      {
         "id": "changed",
         "ask": "If you entered it in Coolest Projects before, have you made a big change?",
         "quote": "I have not registered this project before or I have made a big change to this project since last time.",
         "onlyIfEnteredBefore": true
       }
-    ]
+    ],
+    "interests": ["coding"],
+    "needs": "make",
+    "task": "Share something you made with code or digital tech, usually in a short video."
   },
   {
     "sample": false,
@@ -1384,14 +1353,1238 @@
     },
     "conditions": [
       {
-        "id": "theme",
-        "ask": "Is it about environmental disinformation, like false claims about climate change?",
-        "quote": "2027 Theme | Nature of Truth: Environmentalism in an Age of Disinformation"
-      },
-      {
         "id": "sponsor",
         "ask": "Can a parent, teacher or mentor be your adult sponsor?",
         "quote": "All students must provide the contact information for an Adult Sponsor"
+      }
+    ],
+    "interests": ["art", "writing", "film", "nature"],
+    "needs": "make",
+    "task": "Make art, writing, film or music about this year's theme, environmental disinformation."
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "ge-reagan-scholarship-2027",
+    "name": "GE-Reagan Foundation Scholarship 2027",
+    "organizer": "Ronald Reagan Presidential Foundation",
+    "kind": "scholarship",
+    "summary": "A college scholarship for high school seniors who show leadership, drive, integrity and citizenship at school, at work or in their community.",
+    "prize": "$10,000 a year, up to $40,000",
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["college", "helping", "civics"],
+    "needs": "apply",
+    "task": "Fill out an application with an essay about how you lead and serve.",
+    "officialUrl": "https://www.reaganfoundation.org/education/ge-reagan-foundation-scholarship",
+    "deadline": {
+      "date": "2027-01-07",
+      "time": "15:00",
+      "timeZone": "America/New_York",
+      "quote": "Application Deadline is January 7, 2027 at 3:00 p.m. EST."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Be current U.S. high school seniors (including territories & commonwealths) graduating in winter 2026 or spring 2027",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Be current U.S. high school seniors (including territories & commonwealths) graduating in winter 2026 or spring 2027",
+        "allowed": ["12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Be current U.S. high school seniors (including territories & commonwealths) graduating in winter 2026 or spring 2027",
+        "allowed": ["US", "AS", "GU", "MP", "PR", "VI"],
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Be current U.S. high school seniors (including territories & commonwealths) graduating in winter 2026 or spring 2027",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen?",
+        "quote": "Be citizens of the United States of America"
+      },
+      {
+        "id": "gpa",
+        "ask": "Is your GPA 3.0 or higher?",
+        "quote": "Display strong academic performance (minimum 3.0 grade point average/4.0 scale or equivalent)"
+      },
+      {
+        "id": "four-year",
+        "ask": "Do you plan to start at a 4-year college in the US full time this fall?",
+        "quote": "Plan to enroll in a full‑time undergraduate course of study at an accredited 4‑year college or university in the U.S."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "jackie-robinson-scholarship-2027",
+    "name": "Jackie Robinson Foundation Scholarship",
+    "organizer": "Jackie Robinson Foundation",
+    "kind": "scholarship",
+    "summary": "A scholarship with mentoring for high school seniors who do well in school, lead, serve their community and need help paying for college.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["college", "helping"],
+    "needs": "apply",
+    "task": "Fill out an application with three short essays, a transcript, a recommendation and money details.",
+    "officialUrl": "https://jackierobinson.org/apply/",
+    "deadline": {
+      "date": "2027-01-14",
+      "time": "17:00",
+      "timeZone": "America/New_York",
+      "quote": "The application and letter of recommendation are due by 5:00 p.m. EST on Thursday, January 14, 2027."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Be a graduating high school senior",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Be a graduating high school senior",
+        "allowed": ["12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Be a United States citizen",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Be a graduating high school senior",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen?",
+        "quote": "Be a United States citizen"
+      },
+      {
+        "id": "need",
+        "ask": "Would your family need help paying for college?",
+        "quote": "Present evidence of financial need"
+      },
+      {
+        "id": "four-year",
+        "ask": "Do you plan to go to a 4-year college in the US?",
+        "quote": "Plan to attend an accredited and approved 4-year college within the United States"
+      },
+      {
+        "id": "test",
+        "ask": "Do you have an SAT or ACT score?",
+        "quote": "Either an ACT or SAT test score"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "live-mas-scholarship-2027",
+    "name": "Live Más Scholarship",
+    "organizer": "Taco Bell Foundation",
+    "kind": "scholarship",
+    "summary": "A scholarship for people aged 16 to 26 with a passion they want to use to make a difference. It doesn't look at grades or test scores.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      },
+      {
+        "name": "helping a community",
+        "keywords": [
+          "community",
+          "neighborhood",
+          "neighbor",
+          "volunteer",
+          "local",
+          "food bank",
+          "nonprofit",
+          "donate",
+          "donation",
+          "charity",
+          "shelter",
+          "club",
+          "senior",
+          "veteran"
+        ]
+      },
+      {
+        "name": "art, music and writing",
+        "keywords": [
+          "art",
+          "painting",
+          "drawing",
+          "photo",
+          "poem",
+          "poetry",
+          "story",
+          "writing",
+          "music",
+          "song",
+          "dance",
+          "animation",
+          "sculpture",
+          "comic"
+        ]
+      }
+    ],
+    "interests": ["college", "helping", "art", "business"],
+    "needs": "apply",
+    "task": "Send a video of 30 seconds to 2 minutes, or a 250 to 500 word essay, about your passion.",
+    "officialUrl": "https://tacobellfoundation.org/live-mas-scholarship/eligibilityfaq/",
+    "deadline": {
+      "date": "2027-01-05",
+      "time": "17:00",
+      "timeZone": "America/Los_Angeles",
+      "quote": "January 5, 2027 at 5 PM PST"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Between 16 and 26 years of age",
+        "min": 16,
+        "max": 26,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "On track to apply for (pending receipt of a high school diploma or G.E.D. equivalent) or currently enrolled in an accredited post-high school/post-secondary program",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "Legal resident of the 50 United States and the District of Columbia",
+        "allowed": ["US"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": true,
+        "quote": "Each applicant must apply individually and submit their own original work.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "after-school",
+        "ask": "Are you on track to finish high school, or already in college or trade school?",
+        "quote": "On track to apply for (pending receipt of a high school diploma or G.E.D. equivalent) or currently enrolled in an accredited post-high school/post-secondary program"
+      },
+      {
+        "id": "resident",
+        "ask": "Are you a legal resident of the US, or is a parent on active duty in the US military?",
+        "quote": "Legal resident of the 50 United States and the District of Columbia"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "horatio-alger-junior",
+    "name": "Horatio Alger National Scholarship for juniors",
+    "organizer": "Horatio Alger Association",
+    "kind": "scholarship",
+    "summary": "A $25,000 college scholarship for high school juniors who have been through hard times and kept going.",
+    "prize": "$25,000",
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["college", "helping"],
+    "needs": "apply",
+    "task": "Fill out one application with short answers, a transcript, income papers and a supporting adult.",
+    "officialUrl": "https://horatioalger.org/scholarships-and-services/undergraduate-scholarships/",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Be enrolled full time as a high school junior in the United States",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Be enrolled full time as a high school junior in the United States",
+        "allowed": ["11"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Be enrolled full time as a high school junior in the United States",
+        "allowed": ["US"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": true,
+        "quote": "Be enrolled full time as a high school junior in the United States",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "citizen",
+        "ask": "Are you a US citizen?",
+        "quote": "Be a United States citizen"
+      },
+      {
+        "id": "income",
+        "ask": "Does your family make $100,000 a year or less?",
+        "quote": "Demonstrate financial need ($100,000 or lower adjusted gross family income is required)"
+      },
+      {
+        "id": "gpa",
+        "ask": "Is your GPA 2.5 or higher?",
+        "quote": "Maintain a minimum grade point average (GPA) of 2.5"
+      },
+      {
+        "id": "service",
+        "ask": "Do you do activities or community service?",
+        "quote": "Be involved in co-curricular and community service activities"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": {
+      "date": "2027-02-04",
+      "quote": "February 4, 2027"
+    },
+    "lastChecked": "2026-12-22",
+    "id": "cooke-young-scholars-2027",
+    "name": "Cooke Young Scholars Program 2027",
+    "organizer": "Jack Kent Cooke Foundation",
+    "kind": "scholarship",
+    "summary": "Five years of advising and money for school and summer programs, for 7th graders with top grades who need financial help.",
+    "prize": "Five years of support",
+    "topics": [
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["college", "science", "math", "writing", "art"],
+    "needs": "apply",
+    "task": "Fill out an application about your schoolwork, activities and family finances.",
+    "officialUrl": "https://www.jkcf.org/our-scholarships/young-scholars-program/how-to-apply/",
+    "deadline": {
+      "date": "2027-04-28",
+      "time": null,
+      "timeZone": null,
+      "quote": "April 28, 2027"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Currently in 7th grade and/or entering 8th grade in the fall of 2027.",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Currently in 7th grade and/or entering 8th grade in the fall of 2027.",
+        "allowed": ["7"]
+      },
+      "country": {
+        "known": false,
+        "note": "The page we read doesn't say which countries count."
+      },
+      "team": {
+        "known": true,
+        "quote": "Currently in 7th grade and/or entering 8th grade in the fall of 2027.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "grades",
+        "ask": "Since 6th grade, have you had mostly As and no Cs in your main classes?",
+        "quote": "have earned grades of all or mostly As, with no Cs or below in core academic subjects"
+      },
+      {
+        "id": "income",
+        "ask": "Does your family make $95,000 a year or less?",
+        "quote": "Applicants with a family adjusted gross income (AGI) up to $95,000 are eligible to apply."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "stossel-essay-contest-2027",
+    "name": "Stossel in the Classroom Essay Contest",
+    "organizer": "Stossel in the Classroom",
+    "kind": "competition",
+    "summary": "An essay contest on current issues for middle and high school students. You pick one of four topics.",
+    "prize": "Up to $2,500",
+    "topics": [
+      {
+        "name": "writing and ideas",
+        "keywords": ["essay", "writing", "write", "debate", "opinion", "journalism", "blog", "argument"]
+      },
+      {
+        "name": "government and history",
+        "keywords": [
+          "government",
+          "civics",
+          "congress",
+          "law",
+          "policy",
+          "politics",
+          "history",
+          "vote",
+          "voting",
+          "debate",
+          "rights"
+        ]
+      }
+    ],
+    "interests": ["writing", "civics"],
+    "needs": "make",
+    "task": "Write a 500 to 1,000 word essay on one of their four topics, without AI.",
+    "officialUrl": "https://stosselintheclassroom.org/essay-contest/",
+    "deadline": {
+      "date": "2027-03-12",
+      "time": "23:59",
+      "timeZone": "America/New_York",
+      "quote": "Essays must be submitted no later than 11:59pm Eastern Time, March 12, 2027.",
+      "url": "https://stosselintheclassroom.org/wp-content/uploads/2026/09/2026-27-SITC-Essay-Contest-Rules.pdf"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "The contest is open to writers in grades 5-12, (ages 10-19) at some point during the contest period",
+        "min": 10,
+        "max": 19,
+        "asOf": null,
+        "url": "https://stosselintheclassroom.org/wp-content/uploads/2026/09/2026-27-SITC-Essay-Contest-Rules.pdf"
+      },
+      "grade": {
+        "known": true,
+        "quote": "The contest is open to writers in grades 5-12",
+        "allowed": ["6", "7", "8", "9", "10", "11", "12"],
+        "url": "https://stosselintheclassroom.org/wp-content/uploads/2026/09/2026-27-SITC-Essay-Contest-Rules.pdf"
+      },
+      "country": {
+        "known": true,
+        "quote": "Students must reside in the United States, Canada, or at a U.S. military address",
+        "allowed": ["US", "CA"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"],
+        "url": "https://stosselintheclassroom.org/wp-content/uploads/2026/09/2026-27-SITC-Essay-Contest-Rules.pdf"
+      },
+      "team": {
+        "known": true,
+        "quote": "Only one essay submission will be accepted for each essay writer.",
+        "min": 1,
+        "max": 1,
+        "url": "https://stosselintheclassroom.org/wp-content/uploads/2026/09/2026-27-SITC-Essay-Contest-Rules.pdf"
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "one-only",
+        "ask": "Is it true that you haven't entered their AI Challenge this year?",
+        "quote": "Students who enter the 2026-27 AI Challenge are not eligible to enter the current 2026-27 Essay Contest."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "stossel-ai-challenge-2027",
+    "name": "Stossel in the Classroom AI Challenge",
+    "organizer": "Stossel in the Classroom",
+    "kind": "competition",
+    "summary": "You question an AI chatbot about a current issue, push back on its answers, then write about what you learned.",
+    "prize": "Up to $1,500",
+    "topics": [
+      {
+        "name": "writing and ideas",
+        "keywords": ["essay", "writing", "write", "debate", "opinion", "journalism", "blog", "argument"]
+      },
+      {
+        "name": "government and history",
+        "keywords": [
+          "government",
+          "civics",
+          "congress",
+          "law",
+          "policy",
+          "politics",
+          "history",
+          "vote",
+          "voting",
+          "debate",
+          "rights"
+        ]
+      },
+      {
+        "name": "AI",
+        "keywords": ["ai", "chatbot", "chatgpt", "gemini"]
+      }
+    ],
+    "interests": ["writing", "civics", "coding"],
+    "needs": "make",
+    "task": "Chat with ChatGPT or Gemini about one of four topics, then write 500 to 750 words about it.",
+    "officialUrl": "https://stosselintheclassroom.org/ai-challenge/",
+    "deadline": {
+      "date": "2027-01-18",
+      "time": "23:59",
+      "timeZone": "America/New_York",
+      "quote": "January 18, 2027 by 11:59PM ET"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Students in grades 8-12 who are at least 13 years old, and live in the U.S., Canada, or at a U.S. military address.",
+        "min": 13,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Students in grades 8-12 who are at least 13 years old",
+        "allowed": ["8", "9", "10", "11", "12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "live in the U.S., Canada, or at a U.S. military address",
+        "allowed": ["US", "CA"],
+        "except": [],
+        "unsure": ["AS", "GU", "MP", "PR", "VI"]
+      },
+      "team": {
+        "known": true,
+        "quote": "One entry per student.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "one-only",
+        "ask": "Is it true that you haven't entered their Essay Contest this year?",
+        "quote": "Students who enter the AI Challenge are not eligible to enter the 2026-27 Essay Contest."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "national-civics-bee-2027",
+    "name": "National Civics Bee 2027",
+    "organizer": "US Chamber of Commerce Foundation",
+    "kind": "competition",
+    "summary": "A civics competition for grades 6 to 8. It starts with an essay, and finalists go on to local, state and national rounds.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "government and history",
+        "keywords": [
+          "government",
+          "civics",
+          "congress",
+          "law",
+          "policy",
+          "politics",
+          "history",
+          "vote",
+          "voting",
+          "debate",
+          "rights"
+        ]
+      },
+      {
+        "name": "writing and ideas",
+        "keywords": ["essay", "writing", "write", "debate", "opinion", "journalism", "blog", "argument"]
+      }
+    ],
+    "interests": ["civics", "writing"],
+    "needs": "make",
+    "task": "Write a new essay that answers their four questions, on your own and without AI.",
+    "officialUrl": "https://civics.uschamberfoundation.org/wp-content/uploads/2024/10/Essay-Round-Rules_Digital-1.pdf",
+    "deadline": {
+      "date": "2027-02-02",
+      "time": "23:59",
+      "timeZone": "Pacific/Honolulu",
+      "quote": "end on February 2, 2027, at 11:59 p.m. HST"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Be a student in grades six through eight at the time of Entry",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Be a student in grades six through eight at the time of Entry",
+        "allowed": ["6", "7", "8"]
+      },
+      "country": {
+        "known": true,
+        "quote": "residing in a participating U.S. state, district, or territory",
+        "allowed": ["US", "AS", "GU", "MP", "PR", "VI"],
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Be the sole author of the Entry – no group entries",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "state",
+        "ask": "Is your state on the list at nationalcivicsbee.com?",
+        "quote": "residing in a participating U.S. state, district, or territory"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "science-without-borders-2027",
+    "name": "Science Without Borders Challenge 2027",
+    "organizer": "Khaled bin Sultan Living Oceans Foundation",
+    "kind": "competition",
+    "summary": "An international ocean art contest. This year's theme is “Navigate with Care”.",
+    "prize": "Up to $500",
+    "topics": [
+      {
+        "name": "art, music and writing",
+        "keywords": [
+          "art",
+          "painting",
+          "drawing",
+          "photo",
+          "poem",
+          "poetry",
+          "story",
+          "writing",
+          "music",
+          "song",
+          "dance",
+          "animation",
+          "sculpture",
+          "comic"
+        ]
+      },
+      {
+        "name": "the environment",
+        "keywords": [
+          "environment",
+          "climate",
+          "recycle",
+          "recycling",
+          "waste",
+          "energy",
+          "solar",
+          "garden",
+          "water",
+          "nature",
+          "pollution",
+          "ocean",
+          "conservation",
+          "compost",
+          "wildlife",
+          "tree"
+        ]
+      }
+    ],
+    "interests": ["art", "nature"],
+    "needs": "make",
+    "task": "Make a new drawing or painting by hand, and take two photos of yourself while you work on it.",
+    "officialUrl": "https://www.livingoceansfoundation.org/science-without-borders-challenge/contest-rules-information/",
+    "deadline": {
+      "date": "2027-03-01",
+      "time": "23:59",
+      "timeZone": "America/New_York",
+      "quote": "All entries must be received by March 1, 2027, at 11:59 pm Eastern Time (ET)."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "All students ages 11-19 who are enrolled in primary or secondary school, or the home school equivalent anywhere in the world may enter",
+        "min": 11,
+        "max": 19,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "All students ages 11-19 who are enrolled in primary or secondary school, or the home school equivalent anywhere in the world may enter",
+        "allowed": ["6", "7", "8", "9", "10", "11", "12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "All students ages 11-19 who are enrolled in primary or secondary school, or the home school equivalent anywhere in the world may enter",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "All submissions must be made by an individual artist. Group submissions are not permitted.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "teacher",
+        "ask": "Can a teacher sponsor your artwork?",
+        "quote": "All participants are required to have a teacher sponsor their artwork."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "sejong-sijo-2027",
+    "name": "Sejong Sijo Competition 2027",
+    "organizer": "Sejong Cultural Society",
+    "kind": "competition",
+    "summary": "A contest for sijo, a short Korean style of poem, written in English on any topic you like.",
+    "prize": "Up to $500 for ages 18 and under",
+    "topics": [
+      {
+        "name": "poetry",
+        "keywords": ["poem", "poetry", "poet", "haiku", "writing", "korean"]
+      }
+    ],
+    "interests": ["writing", "art"],
+    "needs": "make",
+    "task": "Write one new sijo, a three-line poem, in English.",
+    "officialUrl": "https://www.sejongculturalsociety.org/writing/current/sijo.php",
+    "deadline": {
+      "date": "2027-02-28",
+      "time": "23:59",
+      "timeZone": "America/Chicago",
+      "quote": "February 28, 2027 (11:59pm Central Time)"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "adult division (age 19 and older) and pre-college division (age 18 and younger*)",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "adult division (age 19 and older) and pre-college division (age 18 and younger*)",
+        "allowed": "any"
+      },
+      "country": {
+        "known": false,
+        "note": "The page doesn't say which countries can enter."
+      },
+      "team": {
+        "known": true,
+        "quote": "Only one entry per applicant is permitted.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": {
+      "date": "2027-01-08",
+      "quote": "Jan 8-11: First Contest"
+    },
+    "lastChecked": "2026-12-22",
+    "id": "usaco-2027",
+    "name": "USA Computing Olympiad 2026-2027",
+    "organizer": "USACO",
+    "kind": "competition",
+    "summary": "Free online programming contests with four levels. Everyone starts at bronze and moves up by scoring well.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "programming",
+        "keywords": ["code", "coding", "programming", "python", "java", "c++", "algorithm", "software"]
+      },
+      {
+        "name": "math",
+        "keywords": ["math", "algebra", "geometry", "proof", "statistics", "calculus", "puzzle"]
+      }
+    ],
+    "interests": ["coding", "math"],
+    "needs": "make",
+    "task": "Solve programming problems by yourself in a 4 to 5 hour online contest, without AI.",
+    "officialUrl": "https://usaco.org/",
+    "deadline": {
+      "date": "2027-02-22",
+      "time": null,
+      "timeZone": null,
+      "quote": "Feb 19-22: Third Contest",
+      "label": "Last online contest ends",
+      "then": "The first two are January 8 to 11 and January 29 to February 1."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "All are welcome to participate in online USACO contests and training.",
+        "min": null,
+        "max": null,
+        "asOf": null,
+        "url": "https://usaco.org/index.php?page=instructions"
+      },
+      "grade": {
+        "known": true,
+        "quote": "All are welcome to participate in online USACO contests and training.",
+        "allowed": "any",
+        "url": "https://usaco.org/index.php?page=instructions"
+      },
+      "country": {
+        "known": true,
+        "quote": "All are welcome to participate in online USACO contests and training.",
+        "allowed": "any",
+        "except": [],
+        "url": "https://usaco.org/index.php?page=instructions"
+      },
+      "team": {
+        "known": true,
+        "quote": "Work by yourself, not in a team environment.",
+        "min": 1,
+        "max": 1,
+        "url": "https://usaco.org/index.php?page=instructions"
+      },
+      "reuse": null
+    },
+    "conditions": []
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "usamts-round-3",
+    "name": "USA Mathematical Talent Search, Round 3",
+    "organizer": "Art of Problem Solving Initiative",
+    "kind": "competition",
+    "summary": "A free math contest you do at home. You get weeks to solve five problems, and graders write feedback on your work.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "math",
+        "keywords": ["math", "algebra", "geometry", "proof", "statistics", "calculus", "puzzle"]
+      }
+    ],
+    "interests": ["math"],
+    "needs": "make",
+    "task": "Solve as many of the five problems as you can and write out how you did it.",
+    "officialUrl": "https://www.usamts.org/contest/rules/",
+    "deadline": {
+      "date": "2027-01-05",
+      "time": "22:00",
+      "timeZone": "America/New_York",
+      "quote": "Web submissions are due at 10 p.m. Eastern / 7 p.m. Pacific.",
+      "url": "https://www.usamts.org/contest/problems/"
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Participants must not have completed high school. Middle school students are allowed to participate.",
+        "min": null,
+        "max": null,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Participants must not have completed high school. Middle school students are allowed to participate.",
+        "allowed": ["6", "7", "8", "9", "10", "11", "12"]
+      },
+      "country": {
+        "known": true,
+        "quote": "US citizens living abroad are also eligible to participate",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Participants may not discuss the problems with others before the deadline for solution submission.",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "us",
+        "ask": "Are you a US citizen, or do you live in the US?",
+        "quote": "Participants must be citizens or residents of the United States."
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "dosomething-scholarships",
+    "name": "DoSomething volunteer scholarships",
+    "organizer": "DoSomething.org",
+    "kind": "scholarship",
+    "summary": "You do a volunteer action and get a chance at a scholarship. There's no essay, GPA or recommendation.",
+    "prize": "Depends on the action",
+    "topics": [
+      {
+        "name": "helping a community",
+        "keywords": [
+          "community",
+          "neighborhood",
+          "neighbor",
+          "volunteer",
+          "local",
+          "food bank",
+          "nonprofit",
+          "donate",
+          "donation",
+          "charity",
+          "shelter",
+          "club",
+          "senior",
+          "veteran"
+        ]
+      },
+      {
+        "name": "the environment",
+        "keywords": [
+          "environment",
+          "climate",
+          "recycle",
+          "recycling",
+          "waste",
+          "energy",
+          "solar",
+          "garden",
+          "water",
+          "nature",
+          "pollution",
+          "ocean",
+          "conservation",
+          "compost",
+          "wildlife",
+          "tree"
+        ]
+      },
+      {
+        "name": "leading and helping",
+        "keywords": [
+          "leader",
+          "leadership",
+          "president",
+          "captain",
+          "volunteer",
+          "volunteering",
+          "community service",
+          "club",
+          "mentor",
+          "tutor"
+        ]
+      }
+    ],
+    "interests": ["helping", "nature", "college"],
+    "needs": "apply",
+    "task": "Pick one of their volunteer actions, do it and send in proof.",
+    "officialUrl": "https://dosomething.org/pays-to-do-good",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": null
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "You are eligible for our scholarships if you are between the ages of 13 and 25 years old",
+        "min": 13,
+        "max": 25,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "You are eligible for our scholarships if you are between the ages of 13 and 25 years old",
+        "allowed": "any"
+      },
+      "country": {
+        "known": true,
+        "quote": "live in the U.S. (or are a U.S. citizen, but living abroad)",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "You are eligible for our scholarships if you are between the ages of 13 and 25 years old",
+        "min": 1,
+        "max": null
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "us",
+        "ask": "Do you live in the US, or are you a US citizen living abroad?",
+        "quote": "live in the U.S. (or are a U.S. citizen, but living abroad)"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "stipendium-hungaricum-2027",
+    "name": "Stipendium Hungaricum 2027-2028",
+    "organizer": "Tempus Public Foundation, Hungary",
+    "kind": "scholarship",
+    "summary": "Study for a bachelor's degree in Hungary with free tuition, a monthly allowance and help with housing. It's for citizens of partner countries.",
+    "prize": "Free tuition plus monthly support",
+    "topics": [
+      {
+        "name": "studying abroad",
+        "keywords": ["abroad", "international", "language", "travel", "culture", "exchange"]
+      }
+    ],
+    "interests": ["college"],
+    "needs": "apply",
+    "task": "Apply online and to your own country's partner office, with transcripts and a motivation letter.",
+    "officialUrl": "https://stipendiumhungaricum.hu/apply/",
+    "deadline": {
+      "date": "2027-01-15",
+      "time": "14:00",
+      "timeZone": "Europe/Budapest",
+      "quote": "15 January 2027, 2 p.m. (Central European Time)",
+      "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+      "then": "Your country's partner office can have its own, different deadline."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "Applicants born after 31 August 2009",
+        "min": 18,
+        "max": null,
+        "asOf": "2027-08-31",
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+      },
+      "grade": {
+        "known": true,
+        "quote": "copy of the secondary school graduation certificate",
+        "allowed": ["12", "none"],
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+      },
+      "country": {
+        "known": true,
+        "quote": "Applicants are eligible to apply for scholarship types and study fields determined in the educational cooperation programmes in effect between Hungary and the specific Sending Partner.",
+        "allowed": "any",
+        "except": [],
+        "url": "https://stipendiumhungaricum.hu/partners/"
+      },
+      "team": {
+        "known": true,
+        "quote": "only the nominated applicants can proceed with their applications",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "partner",
+        "ask": "Is the country you're a citizen of on their list of sending partners?",
+        "quote": "Applicants with citizenship different from the sending country/territory.",
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+      },
+      {
+        "id": "not-hungarian",
+        "ask": "Is it true that you're not a Hungarian citizen, refugee or long-term resident there?",
+        "quote": "Hungarian citizens (including those with dual citizenships)",
+        "url": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+      }
+    ]
+  },
+  {
+    "sample": false,
+    "opens": null,
+    "lastChecked": "2026-12-22",
+    "id": "turkiye-scholarships",
+    "name": "Türkiye Scholarships for bachelor's degrees",
+    "organizer": "Türkiye Scholarships",
+    "kind": "scholarship",
+    "summary": "The Turkish government's scholarships for students from other countries who want to study for a degree in Türkiye.",
+    "prize": null,
+    "topics": [
+      {
+        "name": "studying abroad",
+        "keywords": ["abroad", "international", "language", "travel", "culture", "exchange"]
+      }
+    ],
+    "interests": ["college"],
+    "needs": "apply",
+    "task": "Apply online with your grades and documents. Some students are then asked to an interview.",
+    "officialUrl": "https://turkiyeburslari.gov.tr/scholarshipsprograms",
+    "deadline": {
+      "date": null,
+      "time": null,
+      "timeZone": null,
+      "quote": "January 10 – February 20",
+      "url": "https://turkiyeburslari.gov.tr/calendar",
+      "then": "Their calendar says January 10 to February 20, but not which year."
+    },
+    "rules": {
+      "age": {
+        "known": true,
+        "quote": "For associate and bachelor's degree programmes: Under 21 years of age.",
+        "min": null,
+        "max": 20,
+        "asOf": null
+      },
+      "grade": {
+        "known": true,
+        "quote": "Graduates or those who will graduate at the end of the current academic year (before August)",
+        "allowed": ["12", "none"]
+      },
+      "country": {
+        "known": true,
+        "quote": "Citizens of all countries",
+        "allowed": "any",
+        "except": []
+      },
+      "team": {
+        "known": true,
+        "quote": "Citizens of all countries",
+        "min": 1,
+        "max": 1
+      },
+      "reuse": null
+    },
+    "conditions": [
+      {
+        "id": "not-turkish",
+        "ask": "Is it true that you've never been a Turkish citizen?",
+        "quote": "Turkish citizens and individuals who have lost Turkish citizenship"
+      },
+      {
+        "id": "grades",
+        "ask": "Are your grades at least 70%, or 90% for medicine, dentistry or pharmacy?",
+        "quote": "For associate and bachelor's degree candidates %70"
       }
     ]
   }

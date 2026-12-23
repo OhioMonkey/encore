@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ProjectForm } from "@/components/project-form";
+import { StartForm } from "@/components/start-form";
 import { StatusBadge } from "@/components/badges";
 import { ClosingNext } from "@/components/closing-next";
 import { aiIsOn } from "@/lib/ai-rank";
@@ -9,10 +9,10 @@ export default function Home() {
     <div className="mx-auto max-w-2xl">
       <div className="flex items-center gap-6">
         <div>
-          <h1>You already did the work. See where it can win.</h1>
+          <h1>Find scholarships and contests that fit you.</h1>
           <p className="mt-3 text-lg text-soft">
-            Tell us about something you&apos;ve made. We&apos;ll find real competitions and scholarships it
-            can enter.
+            Tell us what you&apos;re into. We&apos;ll check the rules and show you which ones you can enter.
+            You don&apos;t need a finished project.
           </p>
         </div>
         <Image
@@ -26,7 +26,7 @@ export default function Home() {
         />
       </div>
       <div className="h-6" />
-      <ProjectForm aiOn={aiIsOn()} />
+      <StartForm aiOn={aiIsOn()} />
       <ClosingNext />
       <section aria-labelledby="marks" className="panel mt-8">
         <h2 id="marks">What the marks mean</h2>

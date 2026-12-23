@@ -15,7 +15,7 @@ const hrefs = (q: string, k = known()) => answerFromSite(q, k).links.map((l) => 
 
 describe("the owl without AI", () => {
   it("lists the next deadlines, soonest first", () => {
-    expect(hrefs("What closes next?")[0]).toBe("/browse/earth-prize-2027");
+    expect(hrefs("What closes next?")[0]).toBe("/browse/live-mas-scholarship-2027");
   });
 
   it("finds a contest by name", () => {
@@ -30,11 +30,11 @@ describe("the owl without AI", () => {
 
   it("uses the same rules as the cards", () => {
     const k = known({ answers: makeAnswers() });
-    const q = "Can I enter the National STEM Festival?";
+    const q = "Can I enter Science Without Borders?";
     expect(answerFromSite(q, k).text).toContain("Not sure yet");
-    const confirmed = { "national-stem-festival-2027.stem": "yes" } as const;
+    const confirmed = { "science-without-borders-2027.teacher": "yes" } as const;
     expect(answerFromSite(q, { ...k, confirmed }).text).toContain("you can enter");
-    expect(answerFromSite(q, { ...k, answers: makeAnswers({ teamSize: 3 }) }).text).toContain(
+    expect(answerFromSite(q, { ...k, answers: makeAnswers({ grade: "college" }) }).text).toContain(
       "isn't a match",
     );
   });

@@ -12,9 +12,10 @@ export default function HowItWorks() {
       <section className="grid gap-3">
         <h2>Who decides if you can enter</h2>
         <p>
-          Plain code does, not AI. It checks your age, grade, country, team size and past entries against each
-          contest&apos;s rules. Then it asks you anything else that contest cares about, like whether a
-          teacher can sponsor you. It also checks the deadline in the contest&apos;s own time zone.
+          Plain code does, not AI. It checks your age, grade and country against each contest&apos;s rules,
+          plus your team and past entries if you add a project. Then it asks you anything else that contest
+          cares about, like whether a teacher can sponsor you. It also checks the deadline in the
+          contest&apos;s own time zone.
         </p>
         <p>
           If any rule isn&apos;t confirmed, we say “Check first”. We also say that when we last read the rules
@@ -31,16 +32,16 @@ export default function HowItWorks() {
         <h2>What AI does</h2>
         {aiIsOn() ? (
           <p>
-            If you leave the AI box checked, your project description is sent to Claude, an AI service made by
-            Anthropic. It compares your project with each theme, sets the order and writes the “why it fits”
-            note. Your age, grade, country and other answers aren&apos;t sent. Uncheck the box and we match
-            keywords on your device instead. The same goes for questions you type to the owl. Questions about
-            whether you can enter are always answered by plain code.
+            If you add a project and leave the AI box checked, its description is sent to Claude, an AI
+            service made by Anthropic. It compares your project with each theme, which can change the order
+            and the “why it fits” note. Your interests, age, grade, country and other answers aren&apos;t
+            sent. Uncheck the box and we match keywords on your device instead. The same goes for questions
+            you type to the owl. Questions about whether you can enter are always answered by plain code.
           </p>
         ) : (
           <p>
-            Nothing right now. AI is off, so we match keywords on your device, and the owl looks answers up in
-            our own list.
+            Nothing right now. AI is off, so we match your interests and keywords on your device, and the owl
+            looks answers up in our own list.
           </p>
         )}
       </section>
@@ -51,9 +52,9 @@ export default function HowItWorks() {
           leave them out of your description.
         </p>
         <p>
-          Your description and answers stay in this browser tab until you close it. Your saved list stays on
-          this device until you clear it. Our web host can see basic technical details, like your IP address,
-          as with any website.
+          Your interests, description and answers stay in this browser tab until you close it. Your saved list
+          stays on this device until you clear it. Our web host can see basic technical details, like your IP
+          address, as with any website.
         </p>
         <p>Encore is for students 13 and older.</p>
         <div>

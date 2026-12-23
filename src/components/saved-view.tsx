@@ -12,7 +12,7 @@ import { DeadlineText, OfficialLink } from "./match-card";
 const TODO = [
   ["read", "Read the official rules"],
   ["confirm", "Find out anything marked Check first"],
-  ["prepare", "Get the project and write-up ready"],
+  ["prepare", "Get everything they ask for ready"],
   ["proofread", "Ask someone to look it over"],
   ["submit", "Submit it and keep proof"],
 ] as const;

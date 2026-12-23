@@ -11,6 +11,30 @@ export const GRADES = [
   { id: "none", label: "Not in school right now" },
 ] as const;
 
+/** What a student can say they're into. Every one has at least one contest behind it. */
+export const INTERESTS = [
+  { id: "coding", label: "Coding and tech" },
+  { id: "science", label: "Science and engineering" },
+  { id: "math", label: "Math" },
+  { id: "nature", label: "The environment" },
+  { id: "art", label: "Art and music" },
+  { id: "writing", label: "Writing" },
+  { id: "film", label: "Film and video" },
+  { id: "civics", label: "Government and history" },
+  { id: "business", label: "Business" },
+  { id: "helping", label: "Helping people" },
+  { id: "college", label: "Money for college" },
+] as const;
+
+export type Interest = (typeof INTERESTS)[number]["id"];
+
+/** What a contest asks of you. Only "project" needs something you've already done. */
+export const NEEDS = {
+  apply: "Just apply",
+  make: "Make something for it",
+  project: "Bring a project",
+} as const;
+
 export type Grade = (typeof GRADES)[number]["id"];
 export type YesNoUnsure = "yes" | "no" | "unsure";
 
@@ -21,6 +45,8 @@ export type Answers = {
   grade: Grade | "unsure";
   /** Two-letter country code, for example "US". */
   country: string;
+  /** Did they describe a project? The three answers below are about it. */
+  hasProject: boolean;
   /** 1 means solo. */
   teamSize: number;
   /** Do all teammates share the student's age, grade and country? Ignored when solo. */

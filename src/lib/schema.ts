@@ -1,11 +1,13 @@
 import { z } from "zod";
-import { GRADES } from "./types";
+import { GRADES, INTERESTS, NEEDS } from "./types";
 
 /**
  * The shape of one entry in src/data/competitions.json, and the checks that
  * stop a badly researched entry from reaching the site.
  */
 
+const interestIds = INTERESTS.map((i) => i.id) as [string, ...string[]];
+const needs = Object.keys(NEEDS) as [keyof typeof NEEDS, ...(keyof typeof NEEDS)[]];
 const gradeIds = GRADES.map((g) => g.id) as [string, ...string[]];
 
 function isRealDate(value: string) {
@@ -113,8 +115,13 @@ export const competitionSchema = z
     topics: z
       .array(z.strictObject({ name: z.string().min(2), keywords: z.array(z.string().min(2)).min(1) }))
       .min(1),
+    /** Which interests lead here. */
+    interests: z.array(z.enum(interestIds)).min(1),
+    needs: z.enum(needs),
+    /** What you actually do to enter, in one plain sentence. */
+    task: z.string().trim().min(10),
     officialUrl: z.url({ protocol: /^https$/, error: "An official https link is required" }),
-    /** The day a person last read the official page. */
+    /** The day the official page was last read. */
     lastChecked: isoDate,
     deadline: z.strictObject({
       date: isoDate.nullable(),
@@ -138,7 +145,8 @@ export const competitionSchema = z
       grade: rule(gradeRule),
       country: rule(countryRule),
       team: rule(teamRule),
-      reuse: rule(reuseRule),
+      /** null when old work never comes into it, like an application or a brand new essay. */
+      reuse: rule(reuseRule).nullable(),
     }),
   })
   .superRefine((entry, ctx) => {
@@ -155,12 +163,15 @@ export const competitionSchema = z
     } else {
       if (isPlaceholder) fail(["officialUrl"], "A real entry needs its real official link");
       if (/sample|fake/i.test(entry.name)) fail(["name"], "A real entry can't be named like a sample");
-      const quotes = Object.values(entry.rules).filter((r) => r.known);
+      const quotes = Object.values(entry.rules).filter((r) => r?.known);
       if (quotes.length === 0) fail(["rules"], "A real entry needs at least one quoted rule");
     }
 
     if (entry.deadline.date && !entry.deadline.quote)
       fail(["deadline", "quote"], "Quote the words that give the deadline");
+
+    if (entry.needs === "project" && !entry.rules.reuse)
+      fail(["rules", "reuse"], "Say what the page says about projects you already made");
 
     const { age, team } = entry.rules;
     if (age.known && age.min !== null && age.max !== null && age.min > age.max)
