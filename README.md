@@ -6,7 +6,7 @@ Students spend weeks on a project, enter it once, and never use it again. Encore
 
 Try it: https://encore-tan-six.vercel.app
 
-> Every contest on the site is a **fake sample** right now. Real ones get added after a person checks each official page.
+It has 12 real contests, with rules quoted word for word from their official pages (read December 22, 2026).
 
 Built for Cosmo Hacks 2026 (theme: Tech for Student & Community Life).
 
@@ -37,6 +37,7 @@ AI ranking is optional. To turn it on, copy `.env.example` to `.env.local` and a
 | --- | --- |
 | `npm test` | Runs the tests |
 | `npm run check:data` | Checks the competitions file |
+| `npm run check:quotes` | Opens every official page and checks each quote is really on it |
 | `npm run lint` | Looks for code mistakes |
 | `npm run build` | Checks the data, then builds the site |
 
@@ -44,7 +45,7 @@ To deploy, import the repo in Vercel. Add `ANTHROPIC_API_KEY` there if you want 
 
 ## How it works
 
-- **Plain code decides who can enter.** `src/lib/eligibility.ts` checks every rule. Each one passes, fails or is unknown. Any fail means it's not a match, any unknown means "Check first", and only all passes means "You can enter".
+- **Plain code decides who can enter.** `src/lib/eligibility.ts` checks every rule. Each one passes, fails or is unknown. Anything else a contest cares about, like needing a teacher to sponsor you, is asked as a yes or no "quick check" on its card. Any fail means it's not a match, any unknown means "Check first", and only all passes means "You can enter".
 - **AI only ranks the theme.** If it's on, it reads the project description and nothing else. It can change the order and the "why it fits" note, never the mark.
 - **Deadlines are exact moments.** `src/lib/deadline.ts` uses each contest's own time zone, including daylight saving time.
 - **Bad data can't ship.** The build stops if a real entry is missing its official link, a rule quote or the date it was last checked.
@@ -63,13 +64,14 @@ Encore has no accounts and no database. It doesn't ask for names, emails or scho
 3. Paste the exact words of each rule into its `quote`. If the page doesn't answer something, use `{ "known": false, "note": "..." }`. Don't guess.
 4. Set `lastChecked` to today and run `npm run check:data`.
 
-The validator checks that nothing is missing. It can't check that a quote is true, so a person has to.
+5. Add a `conditions` question for any rule the site doesn't already ask about. "Yes" must mean the project fits.
+6. Run `npm run check:quotes`. It confirms the words are on the page, but not that they were understood correctly, so read the page yourself too.
 
 ## AI tools used
 
-- **Claude Code** (Anthropic) wrote the code, tests and this documentation from Matthias's plan, which set the features, rules, privacy limits, brand and wording style.
+- **Claude Code** (Anthropic) wrote the code, tests and this documentation from Matthias's plan, which set the features, rules, privacy limits and wording style. It also read the official contest pages, filled in `competitions.json`, and redrew the logo from a friend's sketch.
 - **Claude Haiku 5.5** (Anthropic's API) is built into the site as the optional theme ranking described above.
 
 ## Built with
 
-Next.js, React, TypeScript, Tailwind CSS, Zod, Vitest and the Anthropic SDK. Fonts: Bricolage Grotesque and Instrument Sans.
+Next.js, React, TypeScript, Tailwind CSS, Zod, Vitest and the Anthropic SDK. Fonts: Poppins and Instrument Sans.

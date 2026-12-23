@@ -32,6 +32,12 @@ AI can sound sure and be wrong. A wrong "you can enter" wastes a student's time.
 **What if you don't know a rule?**
 The entry says `"known": false`, and that forces "Check first". No setting turns an unknown into a yes.
 
+**What are the quick checks?**
+Some rules only fit one contest, like "a teacher must sponsor you". Those are `conditions` in the data. `checkConditions()` counts each one as unknown until the student says yes or no, so a card can't say "You can enter" too early.
+
+**How do you know the rules are real?**
+Every rule keeps the exact words from the official page. `scripts/check-quotes.mts` opens each page and looks for them.
+
 **Why ask for age and not birthday?**
 A birthday is more personal than we need. The cost is that a 17-year-old might turn 18 before a cutoff. `possibleAges()` works out both ages they could be. If only one fits, we say "Check first".
 
@@ -52,7 +58,7 @@ In the student's browser. There's no database.
 
 ## Known limits
 
-- All the contests are fake samples until real ones are checked by hand.
-- The validator can tell a quote is missing, but not that it's wrong.
+- Claude Code read the official pages and filled in the contest list. `npm run check:quotes` proves each quote is on its page, but not that it was read correctly. A person should compare each entry with its page before relying on it.
+- Some contests have small extra rules we don't ask about. The official page always has the final word.
 - The limit on AI requests is counted separately on each server, so it slows abuse but doesn't fully stop it. A spending limit on the API key is the real cap.
 - Keyword matching only knows the English words in the file.
