@@ -30,19 +30,22 @@ export function Icon({ name, fill = false }: { name: keyof typeof paths; fill?: 
   );
 }
 
-export function Logo() {
+/** A graduation cap sitting on a lowercase "e", redrawn from our friend's logo sketch. */
+export function Logo({ className = "h-9 w-auto" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 96 72" className="h-7 w-auto" xmlns="http://www.w3.org/2000/svg">
+    <svg
+      aria-hidden="true"
+      viewBox="296 218 368 332"
+      className={className}
+      fill="none"
+      strokeWidth="20"
+      strokeLinejoin="round"
+    >
       <path
-        fill="#FFC53D"
-        d="M10 0H86A10 10 0 0 1 96 10V27A9 9 0 0 0 96 45V62A10 10 0 0 1 86 72H10A10 10 0 0 1 0 62V45A9 9 0 0 0 0 27V10A10 10 0 0 1 10 0Z"
+        className="stroke-amber"
+        d="M375 385L325 356Q297 338 325 320L464 240Q480 231 496 240L635 320Q663 338 635 356L606 372"
       />
-      <g fill="#12312B">
-        <circle cx="32" cy="28" r="5" />
-        <circle cx="32" cy="44" r="5" />
-        <rect x="43" y="16" width="5" height="40" />
-        <rect x="54" y="16" width="13" height="40" />
-      </g>
+      <path className="stroke-cyan" d="M411 406L470 439Q480 445 490 439L578 389A105 105 0 1 0 571 482" />
     </svg>
   );
 }

@@ -28,7 +28,7 @@ export function Nav() {
               <Link
                 href={l.href}
                 aria-current={here ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center text-sm font-semibold hover:bg-quiet sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-btn sm:px-3 sm:text-base ${here ? "text-ink underline decoration-sun decoration-4 underline-offset-4" : "text-soft"}`}
+                className={`flex min-h-14 flex-col items-center justify-center text-sm font-semibold hover:bg-quiet sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-btn sm:px-3 sm:text-base ${here ? "text-ink underline decoration-amber decoration-4 underline-offset-4" : "text-soft"}`}
               >
                 <Icon name={l.icon} />
                 <span>

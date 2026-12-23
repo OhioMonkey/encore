@@ -71,7 +71,7 @@ export function SearchDialog() {
       <dialog
         ref={dialog}
         aria-label="Search Encore"
-        className="card m-auto mt-[12vh] w-[min(34rem,calc(100vw-2rem))] p-3 text-ink backdrop:bg-ink/60"
+        className="card m-auto mt-[12vh] w-[min(34rem,calc(100vw-2rem))] p-3 text-ink backdrop:bg-black/70"
         onClick={(e) => e.target === dialog.current && dialog.current.close()}
       >
         <div className="flex gap-2">

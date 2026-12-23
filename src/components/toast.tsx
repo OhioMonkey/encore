@@ -11,7 +11,7 @@ const set = (toast: Toast | null) => {
   listeners.forEach((l) => l());
 };
 
-/** Shows a short message at the bottom of the screen, with an optional Undo button. */
+/** Shows a short message at the top of the screen, clear of the compare bar, with an optional Undo button. */
 export function toast(text: string, undo?: () => void) {
   set({ id: Date.now(), text, undo });
 }
@@ -36,14 +36,14 @@ export function Toaster() {
   return (
     <div
       role="status"
-      className="no-print pointer-events-none fixed inset-x-4 bottom-20 z-40 flex justify-center sm:bottom-6"
+      className="no-print pointer-events-none fixed inset-x-4 top-4 z-40 flex justify-center"
     >
       {shown && (
-        <div className="pointer-events-auto flex items-center gap-4 rounded-btn bg-ink px-4 py-2 text-white shadow-lg">
+        <div className="pointer-events-auto flex items-center gap-4 rounded-btn border border-cyan bg-quiet px-4 py-2 shadow-lg">
           <span>{shown.text}</span>
           {shown.undo && (
             <button
-              className="min-h-9 font-semibold text-sun underline underline-offset-4 focus-visible:outline-sun"
+              className="min-h-9 font-semibold text-cyan underline underline-offset-4"
               onClick={() => {
                 shown.undo?.();
                 set(null);
