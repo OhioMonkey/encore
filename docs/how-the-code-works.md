@@ -1,0 +1,58 @@
+# How the code works
+
+A plain walk through Encore, for explaining it to someone else.
+
+## The short version
+
+The list of contests is one JSON file. Your answers stay in your browser, where plain code compares them with each contest's rules. AI, if it's on, only sorts the results by theme.
+
+## Follow one project through the site
+
+1. **Home** (`src/components/project-form.tsx`) saves your description in the browser tab.
+2. **Questions** (`src/components/questions-form.tsx`) checks your answers make sense and saves them the same way.
+3. **Results** (`src/components/results-view.tsx`) runs `judge()` on every contest, gets a theme score for each, then sorts and draws the cards.
+
+## The files that matter most
+
+| File | Job |
+| --- | --- |
+| `src/data/competitions.json` | Every contest, its rules and the quotes behind them |
+| `src/lib/schema.ts` | The validator: what an entry must contain |
+| `src/lib/eligibility.ts` | Decides who can enter |
+| `src/lib/deadline.ts` | Time zones and countdowns |
+| `src/lib/ranking.ts` | Keyword matching, and safety checks on AI answers |
+| `src/lib/ai-rank.ts` | The one place that calls AI |
+| `src/lib/browser-store.ts` | Remembers things in the browser |
+
+## Questions a judge might ask
+
+**Why doesn't AI decide who can enter?**
+AI can sound sure and be wrong. A wrong "you can enter" wastes a student's time. Age and date rules are exact, so plain code can get them right every time, and tests can prove it.
+
+**What if you don't know a rule?**
+The entry says `"known": false`, and that forces "Check first". No setting turns an unknown into a yes.
+
+**Why ask for age and not birthday?**
+A birthday is more personal than we need. The cost is that a 17-year-old might turn 18 before a cutoff. `possibleAges()` works out both ages they could be. If only one fits, we say "Check first".
+
+**How do time zones work?**
+A deadline is stored as a date, a time and a place, like `America/Chicago`. The code asks how far that place's clock is from UTC on that day and turns the deadline into one exact moment. It then compares that with now. If the time zone is missing, the contest only counts as closed once the deadline has passed everywhere on Earth.
+
+**How does keyword matching work?**
+Each contest lists topics with keywords. The score goes up when a description mentions more of the topics and more of the words. It matches whole words, so "happy" doesn't count as "app".
+
+**What stops AI from saying something wrong on a card?**
+It never receives the student's age, grade or country. Its answer must match a set shape. `mergeFits()` throws away contests it made up, and swaps out notes that mention things like eligibility or winning.
+
+**What happens if AI breaks?**
+The results are already on screen from keyword matching. The page says AI didn't work and keeps those.
+
+**Where is student data stored?**
+In the student's browser. There's no database.
+
+## Known limits
+
+- All the contests are fake samples until real ones are checked by hand.
+- The validator can tell a quote is missing, but not that it's wrong.
+- The limit on AI requests is counted separately on each server, so it slows abuse but doesn't fully stop it. A spending limit on the API key is the real cap.
+- Keyword matching only knows the English words in the file.
