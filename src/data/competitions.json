@@ -11,38 +11,15 @@
     "topics": [
       {
         "name": "apps and websites",
-        "keywords": [
-          "app",
-          "website",
-          "web",
-          "code",
-          "software",
-          "javascript",
-          "python"
-        ]
+        "keywords": ["app", "website", "web", "code", "software", "javascript", "python"]
       },
       {
         "name": "community",
-        "keywords": [
-          "community",
-          "neighborhood",
-          "neighbor",
-          "volunteer",
-          "local",
-          "club",
-          "food bank"
-        ]
+        "keywords": ["community", "neighborhood", "neighbor", "volunteer", "local", "club", "food bank"]
       },
       {
         "name": "student life",
-        "keywords": [
-          "student",
-          "school",
-          "classmates",
-          "homework",
-          "lunch",
-          "tutoring"
-        ]
+        "keywords": ["student", "school", "classmates", "homework", "lunch", "tutoring"]
       }
     ],
     "officialUrl": "https://example.com/community-app-cup",
@@ -63,15 +40,7 @@
       "grade": {
         "known": true,
         "quote": "Fake rule: Open to grades 6 through 12.",
-        "allowed": [
-          "6",
-          "7",
-          "8",
-          "9",
-          "10",
-          "11",
-          "12"
-        ]
+        "allowed": ["6", "7", "8", "9", "10", "11", "12"]
       },
       "country": {
         "known": true,
@@ -122,13 +91,7 @@
       },
       {
         "name": "science",
-        "keywords": [
-          "science",
-          "experiment",
-          "sensor",
-          "data",
-          "research"
-        ]
+        "keywords": ["science", "experiment", "sensor", "data", "research"]
       }
     ],
     "officialUrl": "https://example.com/green-ideas-scholarship",
@@ -149,19 +112,12 @@
       "grade": {
         "known": true,
         "quote": "Fake rule: For high school students in grades 9 to 12.",
-        "allowed": [
-          "9",
-          "10",
-          "11",
-          "12"
-        ]
+        "allowed": ["9", "10", "11", "12"]
       },
       "country": {
         "known": true,
         "quote": "Fake rule: You must live in the United States.",
-        "allowed": [
-          "US"
-        ],
+        "allowed": ["US"],
         "except": []
       },
       "team": {
@@ -205,15 +161,7 @@
       },
       {
         "name": "making things",
-        "keywords": [
-          "built",
-          "wood",
-          "craft",
-          "sew",
-          "prototype",
-          "invention",
-          "design"
-        ]
+        "keywords": ["built", "wood", "craft", "sew", "prototype", "invention", "design"]
       }
     ],
     "officialUrl": "https://example.com/young-makers-fair",
@@ -266,38 +214,15 @@
     "topics": [
       {
         "name": "film and audio",
-        "keywords": [
-          "film",
-          "video",
-          "podcast",
-          "music",
-          "song",
-          "documentary",
-          "animation"
-        ]
+        "keywords": ["film", "video", "podcast", "music", "song", "documentary", "animation"]
       },
       {
         "name": "writing",
-        "keywords": [
-          "story",
-          "essay",
-          "poem",
-          "writing",
-          "book",
-          "novel",
-          "article"
-        ]
+        "keywords": ["story", "essay", "poem", "writing", "book", "novel", "article"]
       },
       {
         "name": "art and games",
-        "keywords": [
-          "game",
-          "art",
-          "photo",
-          "photography",
-          "drawing",
-          "comic"
-        ]
+        "keywords": ["game", "art", "photo", "photography", "drawing", "comic"]
       }
     ],
     "officialUrl": "https://example.com/story-and-media-prize",
@@ -323,12 +248,7 @@
       "country": {
         "known": true,
         "quote": "Fake rule: Open to the US, Canada, the UK and Ireland.",
-        "allowed": [
-          "US",
-          "CA",
-          "GB",
-          "IE"
-        ],
+        "allowed": ["US", "CA", "GB", "IE"],
         "except": []
       },
       "team": {
@@ -357,24 +277,11 @@
     "topics": [
       {
         "name": "coding",
-        "keywords": [
-          "code",
-          "app",
-          "website",
-          "software",
-          "python",
-          "javascript",
-          "ai",
-          "hackathon"
-        ]
+        "keywords": ["code", "app", "website", "software", "python", "javascript", "ai", "hackathon"]
       },
       {
         "name": "games",
-        "keywords": [
-          "game",
-          "roblox",
-          "unity"
-        ]
+        "keywords": ["game", "roblox", "unity"]
       }
     ],
     "officialUrl": "https://example.com/weekend-build-sprint",

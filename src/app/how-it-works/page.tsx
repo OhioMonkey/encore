@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { ClearButton } from "@/components/clear-button";
+import { aiIsOn } from "@/lib/ai-rank";
+import { STALE_AFTER_DAYS } from "@/lib/eligibility";
+
+export const metadata: Metadata = { title: "How it works and privacy" };
+
+export default function HowItWorks() {
+  return (
+    <div className="mx-auto grid max-w-2xl gap-8">
+      <h1>How it works and privacy</h1>
+      <section className="grid gap-3">
+        <h2>Who decides if you can enter</h2>
+        <p>
+          Plain code does, not AI. It checks your age, grade, country, team size and past entries against
+          rules a person copied from the official page. It also checks the deadline in the contest&apos;s own
+          time zone.
+        </p>
+        <p>
+          If any rule isn&apos;t confirmed, we say “Check first”. We also say that when we last read the rules
+          more than {STALE_AFTER_DAYS} days ago.
+        </p>
+        <p>We can get things wrong, and rules change. Read the official page before you enter.</p>
+      </section>
+      <section className="grid gap-3">
+        <h2>What AI does</h2>
+        {aiIsOn() ? (
+          <p>
+            If you leave the AI box checked, your project description is sent to Claude, an AI service made by
+            Anthropic. It compares your project with each theme, sets the order and writes the “why it fits”
+            note. Your age, grade, country and other answers aren&apos;t sent. Uncheck the box and we match
+            keywords on your device instead.
+          </p>
+        ) : (
+          <p>Nothing right now. AI ranking is off, so we match keywords on your device.</p>
+        )}
+      </section>
+      <section className="grid gap-3">
+        <h2>What we keep</h2>
+        <p>
+          Encore has no accounts and no database. We don&apos;t ask for your name, email or school, so please
+          leave them out of your description.
+        </p>
+        <p>
+          Your description and answers stay in this browser tab until you close it. Your saved list stays on
+          this device until you clear it. Our web host can see basic technical details, like your IP address,
+          as with any website.
+        </p>
+        <p>Encore is for students 13 and older.</p>
+        <div>
+          <ClearButton />
+        </div>
+      </section>
+    </div>
+  );
+}
