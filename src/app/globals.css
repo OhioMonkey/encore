@@ -98,6 +98,16 @@
     background: var(--color-amber);
     border-color: var(--color-amber);
     color: var(--color-page);
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--color-amber) 60%, black);
+  }
+  .btn-main:active {
+    box-shadow: none;
+    transform: translateY(3px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    box-shadow: none;
+    cursor: not-allowed;
   }
   .btn-main:hover {
     background: color-mix(in srgb, var(--color-amber) 82%, white);
@@ -155,6 +165,38 @@
   }
   .link:hover {
     text-decoration-thickness: 2px;
+  }
+}
+
+/* The logo's small entrance. It plays once per page load, takes under a second and never covers the page. */
+.logo-e {
+  stroke-dasharray: 100;
+  animation: logo-draw 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.logo-cap {
+  animation: logo-settle 0.4s 0.35s ease-out both;
+}
+.logo-tassel {
+  transform-origin: 648px 342px;
+  animation: logo-swing 0.55s 0.4s ease-out both;
+}
+@keyframes logo-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes logo-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+@keyframes logo-swing {
+  from {
+    transform: rotate(14deg);
+  }
+  55% {
+    transform: rotate(-6deg);
   }
 }
 

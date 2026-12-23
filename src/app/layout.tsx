@@ -3,7 +3,6 @@ import { Instrument_Sans, Poppins } from "next/font/google";
 import Link from "next/link";
 import { Helper } from "@/components/helper";
 import { Logo } from "@/components/icons";
-import { Intro } from "@/components/intro";
 import { Nav } from "@/components/nav";
 import { SearchDialog } from "@/components/search-dialog";
 import { Toaster } from "@/components/toast";
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </p>
         </footer>
         <Toaster />
-        <Intro />
       </body>
     </html>
   );
