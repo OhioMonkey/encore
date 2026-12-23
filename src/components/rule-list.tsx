@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { answersStore, useInBrowser, useNow } from "@/lib/browser-store";
+import { answersStore, confirmedStore, useInBrowser, useNow } from "@/lib/browser-store";
 import { judge } from "@/lib/eligibility";
 import type { Competition } from "@/lib/schema";
 import { ClosingSoonBadge, StatusBadge } from "./badges";
 import { Icon } from "./icons";
+import { YesNo } from "./quick-checks";
 
 const RESULT = {
   pass: { icon: "check", color: "text-enter", text: "Fits" },
@@ -16,6 +17,7 @@ const RESULT = {
 /** Every rule we checked against the student's answers, one by one. */
 export function RuleList({ c }: { c: Competition }) {
   const answers = answersStore.use();
+  const confirmed = confirmedStore.use();
   const now = useNow();
   if (!useInBrowser() || !now) return <p className="text-soft">Checking the rules…</p>;
   if (!answers)
@@ -27,7 +29,7 @@ export function RuleList({ c }: { c: Competition }) {
         </Link>
       </div>
     );
-  const verdict = judge(c, answers, now);
+  const verdict = judge(c, answers, now, confirmed);
   return (
     <>
       <div className="mb-3 flex flex-wrap gap-2">
@@ -36,13 +38,22 @@ export function RuleList({ c }: { c: Competition }) {
       </div>
       <ul className="grid gap-3">
         {verdict.checks.map((k) => (
-          <li key={k.rule} className="flex gap-2">
+          <li key={k.id} className="flex gap-2">
             <span className={RESULT[k.result].color}>
               <Icon name={RESULT[k.result].icon} />
             </span>
             <span>
               <strong>{k.label}</strong> <span className="sr-only">({RESULT[k.result].text})</span>
-              <span className="block">{k.message}</span>
+              {k.question ? (
+                <span className="mt-1 grid gap-2">
+                  <span>
+                    The rules say: <q>{k.question.quote}</q>
+                  </span>
+                  <YesNo c={c} id={k.id} ask={k.label} said={confirmed[`${c.id}.${k.id}`]} />
+                </span>
+              ) : (
+                <span className="block">{k.message}</span>
+              )}
             </span>
           </li>
         ))}

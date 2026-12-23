@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { answersStore, descriptionStore, useInBrowser } from "@/lib/browser-store";
+import { answersStore, confirmedStore, descriptionStore, useInBrowser } from "@/lib/browser-store";
 import { COUNTRIES } from "@/lib/countries";
 import { GRADES, type Answers, type YesNoUnsure } from "@/lib/types";
 
@@ -101,6 +101,8 @@ function Form() {
       setAttempts(attempts + 1);
       return;
     }
+    // "Is everyone a US citizen?" and the like need asking again if the people changed.
+    if (JSON.stringify(answersStore.read()) !== JSON.stringify(result.answers)) confirmedStore.clear();
     answersStore.write(result.answers);
     router.push("/results");
   }
@@ -305,13 +307,13 @@ function Choices<T extends string>(p: {
       )}
       <div className="flex flex-wrap gap-2">
         {p.options.map(([value, text], i) => (
-          <label key={value} className="btn has-checked:border-ink has-checked:bg-quiet">
+          <label key={value} className="btn has-checked:border-cyan has-checked:bg-quiet">
             <input
               type="radio"
               id={i === 0 ? p.id : undefined}
               name={p.id}
               value={value}
-              className="size-4 accent-ink"
+              className="size-4 accent-cyan"
               checked={p.value === value}
               onChange={() => p.onPick(value)}
             />

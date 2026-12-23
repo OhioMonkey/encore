@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { answersStore, compareStore, useInBrowser, useNow } from "@/lib/browser-store";
+import { answersStore, compareStore, confirmedStore, useInBrowser, useNow } from "@/lib/browser-store";
 import { getCompetition } from "@/lib/competitions";
 import { formatDate } from "@/lib/deadline";
 import { judge } from "@/lib/eligibility";
@@ -16,6 +16,7 @@ const ruleText = (rule: Competition["rules"][keyof Competition["rules"]]) =>
 export function CompareView() {
   const ids = compareStore.use();
   const answers = answersStore.use();
+  const confirmed = confirmedStore.use();
   const now = useNow();
   if (!useInBrowser() || !now) return <p className="text-soft">Opening your picks…</p>;
   const picked = ids.flatMap((id) => getCompetition(id) ?? []);
@@ -32,10 +33,9 @@ export function CompareView() {
 
   const rows: [string, (c: Competition) => React.ReactNode][] = [
     ...(answers
-      ? ([["Your answer", (c) => <StatusBadge status={judge(c, answers, now).status} />]] satisfies [
-          string,
-          (c: Competition) => React.ReactNode,
-        ][])
+      ? ([
+          ["Your answer", (c) => <StatusBadge status={judge(c, answers, now, confirmed).status} />],
+        ] satisfies [string, (c: Competition) => React.ReactNode][])
       : []),
     ["Deadline", (c) => <DeadlineText c={c} />],
     ["Prize", (c) => c.prize ?? "Not stated"],

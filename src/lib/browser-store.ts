@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { z } from "zod";
-import { GRADES, type Answers } from "./types";
+import { GRADES, type Answers, type Confirmed } from "./types";
 
 /**
  * Small pieces of memory that live only in the student's browser.
@@ -89,11 +89,20 @@ export const answersStore = createStore<Answers | null>(
   answersSchema.nullable(),
   null,
 );
+/** Answers to the contests' own questions, like "Can a teacher sponsor you?" */
+export const confirmedStore = createStore<Confirmed>(
+  "encore.confirmed",
+  "session",
+  z.record(z.string(), z.enum(["yes", "no"])),
+  {},
+);
 export const compareStore = createStore("encore.compare", "session", z.array(z.string()).max(3), []);
 export const savedStore = createStore<SavedItem[]>("encore.saved", "local", savedSchema, []);
 
 export function clearEverything() {
-  [descriptionStore, useAiStore, answersStore, compareStore, savedStore].forEach((s) => s.clear());
+  [descriptionStore, useAiStore, answersStore, confirmedStore, compareStore, savedStore].forEach((s) =>
+    s.clear(),
+  );
 }
 
 const noChanges = () => () => {};

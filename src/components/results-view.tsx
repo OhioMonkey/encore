@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { answersStore, descriptionStore, useAiStore, useInBrowser, useNow } from "@/lib/browser-store";
+import {
+  answersStore,
+  confirmedStore,
+  descriptionStore,
+  useAiStore,
+  useInBrowser,
+  useNow,
+} from "@/lib/browser-store";
 import { competitions } from "@/lib/competitions";
 import { deadlineWindow } from "@/lib/deadline";
 import { countryName, judge } from "@/lib/eligibility";
@@ -72,13 +79,14 @@ export function ResultsView({ aiOn }: { aiOn: boolean }) {
 function Matches(p: { answers: Answers; description: string; aiOn: boolean; now: Date }) {
   const { answers, description, now } = p;
   const { fits, note } = useFits(description, p.aiOn);
+  const confirmed = confirmedStore.use();
   const [show, setShow] = useState<Show>("all");
   const [kind, setKind] = useState("any");
   const [sort, setSort] = useState("fit");
 
   const all = competitions.map((c) => ({
     c,
-    verdict: judge(c, answers, now),
+    verdict: judge(c, answers, now, confirmed),
     fit: fits.find((f) => f.id === c.id)!,
   }));
   const matches = all.filter((m) => m.verdict.status !== "no");
@@ -136,6 +144,10 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
       </div>
       {all.some((m) => m.c.sample) && <SampleNotice />}
 
+      <p className="mb-6">
+        Answer the quick checks on a card and it turns into a yes or a no. Most take a few seconds.
+      </p>
+
       <div className="no-print mb-3 flex flex-wrap items-end gap-3">
         <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
           {chips.map(([id, text]) => (
@@ -160,7 +172,7 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
           </select>
         </label>
       </div>
-      <p role="status" className="mb-4 text-soft">
+      <p role="status" id="results-count" tabIndex={-1} className="mb-4 text-soft">
         Showing {shown.length} of {matches.length}. {note}
       </p>
 
@@ -177,7 +189,9 @@ function Matches(p: { answers: Answers; description: string; aiOn: boolean; now:
         <div className="panel">
           <p>
             {matches.length
-              ? "Nothing fits those filters."
+              ? show === "enter"
+                ? "Nothing here yet. Answer the quick checks on a card to settle it."
+                : "Nothing fits those filters."
               : "None of these fit right now. The list below says why for each one."}
           </p>
           {matches.length > 0 && (

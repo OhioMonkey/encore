@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { descriptionStore, useAiStore } from "@/lib/browser-store";
+import { confirmedStore, descriptionStore, useAiStore } from "@/lib/browser-store";
 import { MAX_DESCRIPTION } from "@/lib/ranking";
 
 const EXAMPLES = [
@@ -19,6 +19,12 @@ export function ProjectForm({ aiOn }: { aiOn: boolean }) {
   const [error, setError] = useState("");
   const [example, setExample] = useState(0);
 
+  function change(description: string) {
+    descriptionStore.write(description);
+    confirmedStore.clear(); // A different project needs its own yes and no answers.
+    setError("");
+  }
+
   function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!text.trim()) {
@@ -30,9 +36,8 @@ export function ProjectForm({ aiOn }: { aiOn: boolean }) {
   }
 
   function tryExample() {
-    descriptionStore.write(EXAMPLES[example % EXAMPLES.length]);
+    change(EXAMPLES[example % EXAMPLES.length]);
     setExample(example + 1);
-    setError("");
     box.current?.focus();
   }
 
@@ -42,7 +47,8 @@ export function ProjectForm({ aiOn }: { aiOn: boolean }) {
         What did you make?
       </label>
       <p id="project-hint" className="mt-1 text-soft">
-        Say what it does, who it helps and what you used. Leave out names, contact details and your school.
+        Tell it like you&apos;d tell a friend: what it does, who it helps and what you used. Leave out names,
+        contact details and your school.
       </p>
       <textarea
         ref={box}
@@ -53,10 +59,7 @@ export function ProjectForm({ aiOn }: { aiOn: boolean }) {
         aria-describedby={`${error ? "project-error " : ""}project-hint project-privacy`}
         aria-invalid={error ? true : undefined}
         value={text}
-        onChange={(e) => {
-          descriptionStore.write(e.target.value);
-          setError("");
-        }}
+        onChange={(e) => change(e.target.value)}
       />
       {error && (
         <p id="project-error" role="alert" className="mt-1 font-semibold text-closing">
@@ -81,7 +84,7 @@ export function ProjectForm({ aiOn }: { aiOn: boolean }) {
         <label className="mt-2 flex min-h-11 items-center gap-3">
           <input
             type="checkbox"
-            className="size-5 accent-ink"
+            className="size-5 accent-cyan"
             checked={useAi}
             onChange={(e) => useAiStore.write(e.target.checked)}
           />

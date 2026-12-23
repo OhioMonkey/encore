@@ -8,14 +8,16 @@ import {
   formatDaysLeft,
   formatDeadline,
   formatDeadlineLocal,
+  notOpenYet,
 } from "@/lib/deadline";
 import { pickQuote } from "@/lib/eligibility";
 import { fitLabel, type Fit } from "@/lib/ranking";
 import type { Competition } from "@/lib/schema";
 import type { Verdict } from "@/lib/types";
 import { CompareButton, SaveButton } from "./actions";
-import { ClosingSoonBadge, SampleBadge, StatusBadge } from "./badges";
+import { ClosingSoonBadge, OpensBadge, SampleBadge, StatusBadge } from "./badges";
 import { Icon } from "./icons";
+import { QuickChecks } from "./quick-checks";
 
 /** The deadline in the contest's time zone, then on the student's own clock. */
 export function DeadlineText({ c }: { c: Competition }) {
@@ -38,6 +40,7 @@ export function DeadlineText({ c }: { c: Competition }) {
             : formatDaysLeft(state.daysLeft)}
         </span>
       )}
+      {c.deadline.then && <span className="block">{c.deadline.then}</span>}
     </>
   );
 }
@@ -54,7 +57,7 @@ export function OfficialLink({ c }: { c: Competition }) {
 
 export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdict; fit?: Fit }) {
   const quote = pickQuote(c, verdict ?? null);
-  const open = verdict?.checks.filter((k) => k.result === "unknown") ?? [];
+  const open = verdict?.checks.filter((k) => k.result === "unknown" && !k.question) ?? [];
   const now = useNow();
   const closing = verdict ? verdict.closingSoon : !!now && deadlineState(c.deadline, now).closingSoon;
   return (
@@ -63,6 +66,7 @@ export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdi
         <div className="mb-2 flex flex-wrap gap-2">
           {verdict && <StatusBadge status={verdict.status} />}
           {closing && <ClosingSoonBadge />}
+          {c.opens && now && notOpenYet(c, now) && <OpensBadge date={c.opens.date} />}
           {c.sample && <SampleBadge />}
         </div>
         <h3 id={`${c.id}-name`} className="text-xl">
@@ -81,13 +85,15 @@ export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdi
           <p className="font-semibold">Find out first:</p>
           <ul className="mt-1 list-disc pl-5">
             {open.map((k) => (
-              <li key={k.rule}>
+              <li key={k.id}>
                 {k.label}: {k.message}
               </li>
             ))}
           </ul>
         </div>
       )}
+
+      {verdict && <QuickChecks c={c} verdict={verdict} />}
 
       <dl className="grid gap-3">
         {fit ? (
@@ -104,7 +110,7 @@ export function MatchCard({ c, verdict, fit }: { c: Competition; verdict?: Verdi
           </div>
         )}
         <div>
-          <dt className="text-sm font-semibold text-soft">Deadline</dt>
+          <dt className="text-sm font-semibold text-soft">{c.deadline.label ?? "Deadline"}</dt>
           <dd>
             <DeadlineText c={c} />
           </dd>
@@ -133,7 +139,7 @@ export function SampleNotice() {
   return (
     <p className="panel mb-6">
       <strong>These are made up.</strong> Every contest here is a fake sample for testing the site. You
-      can&apos;t enter them. We&apos;ll add real ones after checking each by hand.
+      can&apos;t enter them. They only show up while testing.
     </p>
   );
 }

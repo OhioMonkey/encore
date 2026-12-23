@@ -12,13 +12,18 @@ export default function HowItWorks() {
       <section className="grid gap-3">
         <h2>Who decides if you can enter</h2>
         <p>
-          Plain code does, not AI. It checks your age, grade, country, team size and past entries against
-          rules a person copied from the official page. It also checks the deadline in the contest&apos;s own
-          time zone.
+          Plain code does, not AI. It checks your age, grade, country, team size and past entries against each
+          contest&apos;s rules. Then it asks you anything else that contest cares about, like whether a
+          teacher can sponsor you. It also checks the deadline in the contest&apos;s own time zone.
         </p>
         <p>
           If any rule isn&apos;t confirmed, we say “Check first”. We also say that when we last read the rules
           more than {STALE_AFTER_DAYS} days ago.
+        </p>
+        <p>
+          The rules are quoted word for word from official pages. An AI tool, Claude, helped us read those
+          pages and fill in the list while we built Encore. A script then checked that every quote really is
+          on its page.
         </p>
         <p>We can get things wrong, and rules change. Read the official page before you enter.</p>
       </section>

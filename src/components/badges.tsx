@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/deadline";
 import type { Status } from "@/lib/types";
 import { Icon } from "./icons";
 
@@ -29,9 +30,18 @@ export function ClosingSoonBadge() {
   );
 }
 
+export function OpensBadge({ date }: { date: string }) {
+  return (
+    <span className={`${pill} text-cyan`}>
+      <Icon name="calendar" />
+      Opens {formatDate(date)}
+    </span>
+  );
+}
+
 export function SampleBadge() {
   return (
-    <span className="inline-flex rounded-full bg-ink px-3 py-1 text-sm font-semibold text-white">
+    <span className="inline-flex rounded-full bg-ink px-3 py-1 text-sm font-semibold text-page">
       Fake sample
     </span>
   );

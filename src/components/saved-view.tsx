@@ -86,6 +86,9 @@ function SavedCard({ item, c }: { item: SavedItem; c: Competition }) {
           </h3>
         </div>
         <p>
+          {c.deadline.label && (
+            <span className="block text-sm font-semibold text-soft">{c.deadline.label}</span>
+          )}
           <DeadlineText c={c} />
         </p>
         <label className="font-semibold">
@@ -109,7 +112,7 @@ function SavedCard({ item, c }: { item: SavedItem; c: Competition }) {
           <label key={id} className="flex min-h-11 items-center gap-3">
             <input
               type="checkbox"
-              className="size-5 shrink-0 accent-ink"
+              className="size-5 shrink-0 accent-cyan"
               checked={item.done.includes(id)}
               onChange={(e) =>
                 update(c.id, {

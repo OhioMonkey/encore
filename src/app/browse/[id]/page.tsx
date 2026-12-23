@@ -26,6 +26,23 @@ const RULE_NAMES = {
   reuse: "Reusing work",
 } as const;
 
+/** Exact words from the rules, with a link when they're on a different page from the main one. */
+function Quote({ text, url }: { text: string; url?: string }) {
+  return (
+    <>
+      <q>{text}</q>
+      {url && (
+        <>
+          {" "}
+          <a href={url} target="_blank" rel="noopener noreferrer" className="link">
+            Where it says this<span className="sr-only">, opens in a new tab</span>
+          </a>
+        </>
+      )}
+    </>
+  );
+}
+
 export default async function CompetitionPage({ params }: Props) {
   const c = getCompetition((await params).id);
   if (!c) notFound();
@@ -42,9 +59,15 @@ export default async function CompetitionPage({ params }: Props) {
       </p>
       <p className="mt-4 text-lg">{c.summary}</p>
       <p className="mt-4">
-        <span className="block text-sm font-semibold text-soft">Deadline</span>
+        <span className="block text-sm font-semibold text-soft">{c.deadline.label ?? "Deadline"}</span>
         <DeadlineText c={c} />
       </p>
+      {c.opens && (
+        <p className="mt-4">
+          <span className="block text-sm font-semibold text-soft">Entries open</span>
+          {formatDate(c.opens.date)}
+        </p>
+      )}
       <div className="mt-5 flex flex-wrap gap-2">
         <OfficialLink c={c} />
         <SaveButton c={c} />
@@ -69,7 +92,7 @@ export default async function CompetitionPage({ params }: Props) {
             <div>
               <dt className="font-semibold">Deadline</dt>
               <dd>
-                <q>{c.deadline.quote}</q>
+                <Quote text={c.deadline.quote} url={c.deadline.url} />
               </dd>
             </div>
           )}
@@ -78,7 +101,9 @@ export default async function CompetitionPage({ params }: Props) {
             return (
               <div key={key}>
                 <dt className="font-semibold">{name}</dt>
-                <dd>{rule.known ? <q>{rule.quote}</q> : <>Not confirmed. {rule.note}</>}</dd>
+                <dd>
+                  {rule.known ? <Quote text={rule.quote} url={rule.url} /> : <>Not confirmed. {rule.note}</>}
+                </dd>
               </div>
             );
           })}
