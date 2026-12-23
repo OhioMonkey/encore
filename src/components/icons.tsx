@@ -45,6 +45,8 @@ export function Logo({ className = "h-9 w-auto" }: { className?: string }) {
         className="stroke-amber"
         d="M375 385L325 356Q297 338 325 320L464 240Q480 231 496 240L635 320Q663 338 635 356L606 372"
       />
+      <path className="stroke-amber" strokeWidth="9" d="M648 342V404" />
+      <path className="fill-amber stroke-amber" strokeWidth="8" d="M648 404L636 446H660Z" />
       <path className="stroke-cyan" d="M411 406L470 439Q480 445 490 439L578 389A105 105 0 1 0 571 482" />
     </svg>
   );

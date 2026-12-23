@@ -88,7 +88,7 @@ function play() {
 
 const html = `<div class="intro" aria-hidden="true">
 <div class="intro-bg"></div><div class="intro-bits">${bits}</div>
-<svg class="intro-mark" viewBox="296 218 368 332"><path class="intro-cap" d="${cap}"/><g class="intro-e"><path class="intro-line" pathLength="100" d="${e}"/><path class="intro-tip" pathLength="100" d="${e}"/></g></svg>
+<svg class="intro-mark" viewBox="296 218 368 332"><g class="intro-cap"><path d="${cap}"/><g class="intro-tassel"><path stroke-width="9" d="M648 342V404"/><path stroke-width="8" fill="#ffb000" d="M648 404L636 446H660Z"/></g></g><g class="intro-e"><path class="intro-line" pathLength="100" d="${e}"/><path class="intro-tip" pathLength="100" d="${e}"/></g></svg>
 <div class="intro-word">${letters}</div>
 <div class="intro-tag">SCHOLARSHIPS &amp; COMPETITIONS</div>
 </div>`;

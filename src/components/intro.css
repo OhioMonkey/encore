@@ -46,7 +46,12 @@
   stroke: #ffb000;
   transform-box: fill-box;
   transform-origin: 50% 50%;
-  animation: intro-cap 0.95s 0.35s both;
+  animation: intro-cap 0.6s 0.55s both;
+}
+.intro-tassel {
+  transform-box: view-box;
+  transform-origin: 648px 342px;
+  animation: intro-tassel 1.2s 0.75s ease-in-out both;
 }
 .intro-bits i {
   position: absolute;
@@ -107,19 +112,37 @@
     opacity: 0;
   }
 }
-/* Tossed like a graduation cap: a full spin down, a knock, a small bounce. */
+/* Settles onto the "e" from just above it. No spin, no long fall. */
 @keyframes intro-cap {
   from {
-    transform: translateY(-520px) rotate(-400deg);
-    animation-timing-function: cubic-bezier(0.45, 0.1, 0.8, 0.75);
+    opacity: 0;
+    transform: translateY(-46px) rotate(-7deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
   }
-  62% {
-    transform: translateY(10px) rotate(0deg);
+  45% {
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(5px) rotate(1deg);
     animation-timing-function: ease-out;
   }
-  78% {
-    transform: translateY(-20px) rotate(4deg);
-    animation-timing-function: ease-in;
+  to {
+    transform: none;
+  }
+}
+/* The tassel keeps swinging a moment after the cap stops. */
+@keyframes intro-tassel {
+  from {
+    transform: rotate(24deg);
+  }
+  35% {
+    transform: rotate(-17deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+  80% {
+    transform: rotate(-5deg);
   }
   to {
     transform: none;
