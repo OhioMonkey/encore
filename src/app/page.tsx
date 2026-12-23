@@ -1,7 +1,7 @@
+import Image from "next/image";
 import { ProjectForm } from "@/components/project-form";
 import { StatusBadge } from "@/components/badges";
 import { ClosingNext } from "@/components/closing-next";
-import { Logo } from "@/components/icons";
 import { aiIsOn } from "@/lib/ai-rank";
 
 export default function Home() {
@@ -15,7 +15,15 @@ export default function Home() {
             can enter.
           </p>
         </div>
-        <Logo className="hidden w-44 shrink-0 sm:block" />
+        <Image
+          src="/owl.webp"
+          alt="Encore's owl mascot in a graduation cap, holding a star"
+          width={584}
+          height={594}
+          sizes="208px"
+          preload
+          className="hidden w-52 shrink-0 sm:block"
+        />
       </div>
       <div className="h-6" />
       <ProjectForm aiOn={aiIsOn()} />

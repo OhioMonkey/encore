@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Poppins } from "next/font/google";
 import Link from "next/link";
+import { Helper } from "@/components/helper";
 import { Logo } from "@/components/icons";
 import { Intro } from "@/components/intro";
 import { Nav } from "@/components/nav";
 import { SearchDialog } from "@/components/search-dialog";
 import { Toaster } from "@/components/toast";
+import { aiIsOn } from "@/lib/ai-rank";
 import "./globals.css";
 
 const headline = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["600", "700"] });
@@ -54,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
           </p>
         </footer>
+        <Helper aiOn={aiIsOn()} />
         <Toaster />
         <Intro />
       </body>

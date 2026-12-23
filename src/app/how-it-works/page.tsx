@@ -34,10 +34,14 @@ export default function HowItWorks() {
             If you leave the AI box checked, your project description is sent to Claude, an AI service made by
             Anthropic. It compares your project with each theme, sets the order and writes the “why it fits”
             note. Your age, grade, country and other answers aren&apos;t sent. Uncheck the box and we match
-            keywords on your device instead.
+            keywords on your device instead. The same goes for questions you type to the owl. Questions about
+            whether you can enter are always answered by plain code.
           </p>
         ) : (
-          <p>Nothing right now. AI ranking is off, so we match keywords on your device.</p>
+          <p>
+            Nothing right now. AI is off, so we match keywords on your device, and the owl looks answers up in
+            our own list.
+          </p>
         )}
       </section>
       <section className="grid gap-3">
